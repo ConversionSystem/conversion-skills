@@ -37,12 +37,12 @@ Plan a YouTube video ad campaign before a single dollar is spent. Pick formats, 
    Set the rule that moves a viewer to the next ad (watched, skipped, clicked) and a frequency cap.
 7. Draft the call to action and the landing destination. One ask per ad, matched to the page it points to. Note any tracking the media buyer must set up as a described step, not a credential.
 8. Write the budget split and flight. Divide the budget across campaign types, set a daily pace, name the flight window, and define a read date to judge results.
-9. Assemble the plan file. Solo or Team: write to Projects/{slug}/. Agency: write to Clients/{slug}/Projects/{slug}/ with confidential:true and only the active client in context.
+9. Assemble the plan file. Solo or Team: write to Projects/{slug}/. Agency: write to Clients/{slug}/work/{slug}/ with confidential:true and only the active client in context.
 10. If a target metric is named, append one row to Memory/kpi-ledger.md with confidence inferred. Never edit a prior row.
 
 ## Outputs
 - Solo or Team: Projects/{slug}/brief.md, the campaign plan (formats, targeting, three hooks, the sequence, budget split, flight, read date).
-- Agency: Clients/{slug}/Projects/{slug}/brief.md with confidential:true, scoped to the active client only.
+- Agency: Clients/{slug}/work/{slug}/brief.md with confidential:true, scoped to the active client only.
 - A new appended row in Memory/kpi-ledger.md when a target metric is set, columns | date | metric | baseline | current | target | source | confidence | note |, confidence inferred.
 - Draft ad scripts and hooks live under Projects/{slug}/data/ as named drafts. Nothing is published.
 

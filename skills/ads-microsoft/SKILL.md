@@ -35,10 +35,10 @@ Draft a Microsoft Advertising build or optimization: import from Google as a sta
 7. Set geo, schedule, and device bid adjustments from the inputs. Default to observation mode on new audiences so you gather data before you restrict.
 8. Write the draft to the output location below. Flag every item that needs a human to push it live in the platform. Change nothing in any live account.
 
-Solo and Team write to `Projects/{slug}/`. Agency writes to `Clients/{slug}/Projects/{slug}/` for the active client only, with `confidential: true` in the front matter.
+Solo and Team write to `Projects/{slug}/`. Agency writes to `Clients/{slug}/work/{slug}/` for the active client only, with `confidential: true` in the front matter.
 
 ## Outputs
-- `Projects/{slug}/brief.md` (Agency: `Clients/{slug}/Projects/{slug}/brief.md`): the plan, import-vs-build decision, and the difference fixes from step 3.
+- `Projects/{slug}/brief.md` (Agency: `Clients/{slug}/work/{slug}/brief.md`): the plan, import-vs-build decision, and the difference fixes from step 3.
 - `Projects/{slug}/final/microsoft-search-structure.md`: campaigns, ad groups, keywords with match types, negative lists.
 - `Projects/{slug}/final/microsoft-ads-copy.md`: responsive search ads and assets, ready to paste into the editor.
 - `Projects/{slug}/final/microsoft-audiences.md`: audience targeting plan and the LinkedIn profile setup steps.

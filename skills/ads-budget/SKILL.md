@@ -27,12 +27,12 @@ Rank campaigns by return, move spend off losers onto winners, and write a weekly
 5. Find waste. Flag every loser and every campaign spending above its cap for no return. Sum the dollars sitting in losers as the recoverable pool.
 6. Propose the shift. Move the recoverable pool toward winners that have room to scale, respecting caps and floors. Keep a reserve line (default 10 percent) for tests so you do not starve learning.
 7. Build the weekly pacing plan. Split the period budget into weekly targets per campaign, with a daily run-rate and a checkpoint date to re-pull and re-rank.
-8. Write the allocation to `Projects/{slug}/final/ad-budget-{date}.md` (Agency: `Clients/{slug}/final/ad-budget-{date}.md`): the bucketed table, the proposed shift with dollar deltas, the weekly pacing plan, and the assumptions.
+8. Write the allocation to `Projects/{slug}/final/ad-budget-{date}.md` (Agency: `Clients/{slug}/work/ad-budget-{date}.md`): the bucketed table, the proposed shift with dollar deltas, the weekly pacing plan, and the assumptions.
 9. Append ledger rows for each metric that moved (spend, cac, roas) to `Memory/kpi-ledger.md`, one row per metric, with the export as source and a confidence value.
 10. Stop at draft. List the exact changes for the operator to make by hand in the platform. Never touch a live budget or bid.
 
 ## Outputs
-- `Projects/{slug}/final/ad-budget-{date}.md` (Agency: `Clients/{slug}/final/ad-budget-{date}.md`): bucketed campaign table, recoverable waste total, proposed shift with dollar deltas, weekly pacing plan with daily run-rate and a re-pull checkpoint, and the assumptions and gaps.
+- `Projects/{slug}/final/ad-budget-{date}.md` (Agency: `Clients/{slug}/work/ad-budget-{date}.md`): bucketed campaign table, recoverable waste total, proposed shift with dollar deltas, weekly pacing plan with daily run-rate and a re-pull checkpoint, and the assumptions and gaps.
 - Appended rows in `Memory/kpi-ledger.md` for spend, cac, and roas, one per metric, columns exactly: date, metric, baseline, current, target, source, confidence, note. Confidence in {confirmed, reported, inferred, stale}. Prior rows are never edited.
 - A short operator checklist of manual platform changes to apply after approval.
 

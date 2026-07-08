@@ -15,12 +15,12 @@ Turn a use case plus your brand into a ready image, or a precise prompt and brie
 ## Inputs
 - Use case in one line (where the image goes, what it must do).
 - `Company/brand.md` for voice, palette, and visual rules. `Company/profile.md` and `Company/icp.md` for audience.
-- Agency mode: the active client's `Clients/{slug}/brand.md` and `Clients/{slug}/goals.md`, never a sibling client.
+- Agency mode: the active client's `Clients/{slug}/context/brand.md`, `Clients/{slug}/context/icp.md`, and `Clients/{slug}/goals.md`, never a sibling client.
 - Target folder, the `Content/{slug}-{date}/` or `Projects/{slug}/` the image belongs to.
 - `_system/connectors.md` to check for a registered image connector. Optional reference image as a file path.
 
 ## Process
-1. Read `Company/brand.md` (agency: `Clients/{slug}/brand.md`) for voice, palette, tone, and any visual do-not list. Read `Company/icp.md` for who the image speaks to.
+1. Read `Company/brand.md` (agency: `Clients/{slug}/context/brand.md`) for voice, palette, tone, and any visual do-not list. Read `Company/icp.md` (agency: `Clients/{slug}/context/icp.md`) for who the image speaks to.
 2. Pull the use case and the target folder. Confirm aspect ratio and dimensions from the use case (hero, square social, thumbnail, banner).
 3. Check `_system/connectors.md` for a registered image connector and its permitted scope in `_system/permissions.md`.
 4. Build the prompt: subject, composition, palette tied to brand, mood, style, what to exclude, plus the aspect ratio and dimensions. Keep it specific, numbers over adjectives.

@@ -22,7 +22,7 @@ Write a new piece or rework an existing one so it answers a target query and the
 - Optional: a SERP export, a competitor page, or a keyword export. Treat these as a provided file or a described setup, see _system/connectors.md. Never invent search volume or ranking positions.
 
 ## Process
-1. Set the slug and date. Solo or Team: create Content/{slug}-{date}/ with brief.md, data/, final/. Agency: create Clients/{slug}/Content/{query-slug}-{date}/ with the same three, and set confidential:true on every file.
+1. Set the slug and date. Solo or Team: create Content/{slug}-{date}/ with brief.md, data/, final/. Agency: create Clients/{slug}/work/{query-slug}-{date}/ with the same three, and set confidential:true on every file.
 2. Write brief.md: target query, secondary queries, the intent you read, the single conversion action, the metric you expect to move, and any source files dropped in data/.
 3. Read the intent honestly. Match the format to it: a how-to for informational, a comparison or buyer's guide for commercial, a product or pricing page for transactional. State the format and why in one line.
 4. Pull depth signals from data/ if present (SERP export, competitor page, keyword export). List the subtopics a ranking page covers. Where you have no data, write "no data" rather than guessing a number.
@@ -45,7 +45,7 @@ Write a new piece or rework an existing one so it answers a target query and the
 ## Outputs
 - Solo or Team: Content/{slug}-{date}/final/{slug}.md (the draft), Content/{slug}-{date}/final/links.md (anchor plus destination list), Content/{slug}-{date}/final/schema-note.md (the suggested type and fields), Content/{slug}-{date}/brief.md.
 - A scorecard in brief.md: the E-E-A-T score per dimension (Experience, Expertise, Authoritativeness, Trust, each 0 to 5) and the AI-citation-readiness score (0 to 5), each with the specific gaps to close to raise it.
-- Agency: the same files under Clients/{slug}/Content/{query-slug}-{date}/, each with confidential:true.
+- Agency: the same files under Clients/{slug}/work/{query-slug}-{date}/, each with confidential:true.
 - One appended row in Memory/kpi-ledger.md for the target traffic or conversion metric.
 
 ## Guardrails

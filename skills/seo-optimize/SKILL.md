@@ -39,7 +39,7 @@ Take one specific page and one target query, and produce an improved on-page dra
 ## Outputs
 - On-page draft + checklist, `status:draft`, written to:
   - Solo/Team: `Content/{slug}-{date}/final/seo-optimize-{page-slug}.md` (use the existing content folder if the page lives in one; otherwise create `Content/{page-slug}-{date}/`). For a project page, use `Projects/{slug}/final/seo-optimize-{page-slug}.md`.
-  - Agency: `Clients/{slug}/final/seo-optimize-{page-slug}.md` inside the ACTIVE client workspace, `confidential:true`.
+  - Agency: `Clients/{slug}/work/seo-optimize-{page-slug}.md` inside the ACTIVE client workspace, `confidential:true`.
   - Universal frontmatter on the file: `type: seo-optimization · status: draft · owner · date · reviewed · tags: [seo, on-page, ...] (>=2) · confidential · source: {target URL or file path} · generated: true`.
 - File body sections: Target query & intent · Current page snapshot · Gap analysis · Drafted title/meta/H1 · Revised outline · Internal link suggestions · Schema suggestion · Content gaps · Apply checklist · Sources.
 - Ledger row, APPEND-ONLY, exact columns `| date | metric | baseline | current | target | source | confidence | note |`:

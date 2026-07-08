@@ -27,11 +27,11 @@ Drafts ad creative in the brand voice across platforms and formats, with hooks, 
 4. Draft 3 to 5 distinct angles, not 5 rewrites of one. Cover at minimum: a pain-led hook, a proof-led hook, an offer-led hook, and a curiosity or pattern-break hook. State the angle above each block so the buyer knows what is being tested.
 5. For each angle and format, write the full asset set: hook or primary text, headline variants, description variants, and the call to action. Keep verbs first, numbers over adjectives, one idea per line. Run the brand check: no em-dashes, no blocklist words.
 6. Add a short test note per angle: what it tests, what a win looks like, which metric in Memory/kpi-ledger.md it should move. Do not predict results.
-7. Write the file. Solo/Team: Content/{slug}-{date}/final/ad-creative.md. Agency: Clients/{slug}/Content/{slug}-{date}/final/ad-creative.md with confidential:true in the frontmatter. Save the brief and any inputs alongside in the same folder under brief.md and data/.
+7. Write the file. Solo/Team: Content/{slug}-{date}/final/ad-creative.md. Agency: Clients/{slug}/work/{slug}-{date}/final/ad-creative.md with confidential:true in the frontmatter. Save the brief and any inputs alongside in the same folder under brief.md and data/.
 8. If a tracked metric moves because this creative shipped later, that is logged by the skill that confirms the result, not here. This skill drafts only.
 
 ## Outputs
-- Content/{slug}-{date}/final/ad-creative.md (Agency: Clients/{slug}/Content/{slug}-{date}/final/ad-creative.md, confidential:true): angles, full asset sets per platform and format, character counts, call to action, and per-angle test notes.
+- Content/{slug}-{date}/final/ad-creative.md (Agency: Clients/{slug}/work/{slug}-{date}/final/ad-creative.md, confidential:true): angles, full asset sets per platform and format, character counts, call to action, and per-angle test notes.
 - Content/{slug}-{date}/brief.md: the offer, audience, platform, and format the draft was built from.
 - No ledger row. This skill writes copy, it does not move a metric. A row is appended later by the skill that confirms a live result.
 

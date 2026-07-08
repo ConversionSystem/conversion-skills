@@ -25,11 +25,11 @@ Turn a concept, flow, or architecture into a hand-drawn style diagram saved as a
 4. Pick a layout from the hint or the shape of the graph: left to right for a sequence, top to bottom for a hierarchy, radial for a hub. Assign x and y so nodes do not overlap and arrows do not cross where it can be helped.
 5. Build the Excalidraw JSON: type "excalidraw", version 2, an elements array (rectangle, diamond, ellipse, text, and arrow objects with bound ids), and an appState with a neutral background. Use the hand-drawn roughness setting so it reads as sketched.
 6. Apply brand colors to fills and strokes; keep text dark and legible.
-7. Write the file. Solo and Team: Projects/{slug}/data/ or final/. Agency: Clients/{slug}/Projects/{project}/data/ for the active client only, marked confidential:true.
+7. Write the file. Solo and Team: Projects/{slug}/data/ or final/. Agency: Clients/{slug}/work/{project}/data/ for the active client only, marked confidential:true.
 8. Note that this is a draft spec to import into excalidraw.com or the Obsidian Excalidraw plugin, never published or sent on its own.
 
 ## Outputs
-- An importable diagram file: Projects/{slug}/final/{name}.excalidraw (Solo and Team) or Clients/{slug}/Projects/{project}/final/{name}.excalidraw (Agency).
+- An importable diagram file: Projects/{slug}/final/{name}.excalidraw (Solo and Team) or Clients/{slug}/work/{project}/final/{name}.excalidraw (Agency).
 - A short companion note listing nodes and edges in plain text next to the file, for review without the app.
 - No KPI ledger row. If the diagram backs a project whose status moved, that change is logged by the owning skill, not here.
 

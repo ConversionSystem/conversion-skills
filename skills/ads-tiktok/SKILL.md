@@ -34,11 +34,11 @@ Draft native TikTok creative angles, hooks, targeting, and Spark Ad setup, then 
 5. Draft targeting: 1 broad prospecting audience, 1 interest or behavior set, 1 retargeting set (site visitors, video viewers, engagers). Note that broad plus strong creative usually beats narrow targeting here.
 6. Draft the Spark Ads plan: which organic posts or creator handles to boost, the standard-versus-Spark test (Spark CTR near 3 percent versus 2 percent standard), and the authorization code step the user runs manually.
 7. Write a 5 to 7 day test plan: 3 to 5 hooks per concept, rotate every 5 to 7 days, kill a creative after 3 days under 0.5 percent CTR, scale a winner by duplicating rather than raising budget on the same ad.
-8. Write the output file. Solo or Team: `Projects/{slug}/final/tiktok-ads.md`. Agency: `Clients/{slug}/Projects/{slug}/final/tiktok-ads.md` with `confidential: true` in the frontmatter.
+8. Write the output file. Solo or Team: `Projects/{slug}/final/tiktok-ads.md`. Agency: `Clients/{slug}/work/{slug}/final/tiktok-ads.md` with `confidential: true` in the frontmatter.
 9. If a metric moved versus a prior run, append one row to `Memory/kpi-ledger.md` with the source and a confidence value.
 
 ## Outputs
-- `Projects/{slug}/final/tiktok-ads.md` (Agency: `Clients/{slug}/Projects/{slug}/final/tiktok-ads.md`), containing: health score by area (if an export was given), 3 to 5 creative angles with hooks and CTAs, targeting sets, Spark Ads plan, and the 5 to 7 day test plan.
+- `Projects/{slug}/final/tiktok-ads.md` (Agency: `Clients/{slug}/work/{slug}/final/tiktok-ads.md`), containing: health score by area (if an export was given), 3 to 5 creative angles with hooks and CTAs, targeting sets, Spark Ads plan, and the 5 to 7 day test plan.
 - A creative scorecard per ad: hook strength, safe-zone check, native feel, sound-on.
 - Quick wins sorted by impact at the top of the file.
 - One appended row in `Memory/kpi-ledger.md` when a tracked metric moves, columns: date, metric, baseline, current, target, source, confidence, note.

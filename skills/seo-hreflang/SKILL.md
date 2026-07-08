@@ -14,7 +14,7 @@ Read the site's locale structure and company context, build a language-and-regio
 
 ## Inputs
 - Locale set: the languages and regions the site serves, or a way to derive them (a list of URLs, a path prefix or subdomain or ccTLD pattern, or an existing sitemap). If unstated, infer from the supplied URLs and confirm the map in the output.
-- Page group: the set of equivalent pages to annotate (one canonical page and its per-locale twins), as URLs or paths to drafted pages (e.g. `Content/{slug}-{date}/final/`, `Projects/{slug}/final/`, or Agency `Clients/{slug}/final/`).
+- Page group: the set of equivalent pages to annotate (one canonical page and its per-locale twins), as URLs or paths to drafted pages (e.g. `Content/{slug}-{date}/final/`, `Projects/{slug}/final/`, or Agency `Clients/{slug}/work/`).
 - Business context: `Company/stack.md` (canonical domain, URL pattern for locales, served markets), `Company/profile.md` (primary market and default language), `Company/icp.md` (target regions, useful for choosing region codes). Agency: read the ACTIVE client's `Clients/{slug}/context/stack.md`, `context/profile.md`, and `context/icp.md` only; never read a sibling client.
 - Annotation method (optional): link tags in `<head>`, HTTP `Link` headers (for non-HTML files like PDFs), or XML sitemap entries. If unspecified, default to link tags for HTML and recommend sitemap entries for large page sets.
 - Optional: `_system/connectors.md` may register a crawler or a hreflang validation tool as an OPTIONAL upgrade; default to the supplied URLs plus the rules below.
@@ -33,7 +33,7 @@ Read the site's locale structure and company context, build a language-and-regio
 ## Outputs
 - Language-region map + paste-ready hreflang block(s) + placement note + validation checklist, `status:draft`, written to:
   - Solo/Team: `Content/{slug}-{date}/final/seo-hreflang-{group-slug}.md` (reuse the existing content folder if the page group lives in one; otherwise create `Content/{group-slug}-{date}/`). For a project, use `Projects/{slug}/final/seo-hreflang-{group-slug}.md`.
-  - Agency: `Clients/{slug}/final/seo-hreflang-{group-slug}.md` inside the ACTIVE client workspace, `confidential:true`.
+  - Agency: `Clients/{slug}/work/seo-hreflang-{group-slug}.md` inside the ACTIVE client workspace, `confidential:true`.
   - Universal frontmatter on the file: `type: seo-hreflang · status: draft · owner · date · reviewed · tags: [seo, hreflang, international] (>=2) · confidential · source: {sitemap, URL list, or file path} · generated: true`.
 - File body sections: Page group & method · Language-region map (locale -> code -> URL) · Hreflang block (paste-ready, canonical page) · Per-locale note (each twin self-references) · x-default choice & reason · The four rules check · Placement note · Validation checklist · Sources.
 - Ledger row, APPEND-ONLY, exact columns `| date | metric | baseline | current | target | source | confidence | note |`:

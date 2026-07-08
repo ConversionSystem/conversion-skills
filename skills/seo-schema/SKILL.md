@@ -13,7 +13,7 @@ Read a page and the company context, choose the right schema.org types, fill eve
 - Use this for one page or one content type at a time. For a full-site SEO health pass, use the audit skill; for on-page copy and structure improvements, use the optimize skill.
 
 ## Inputs
-- Target page: a URL, or a path to an existing draft (e.g. a `Content/{slug}-{date}/final/` page, a `Projects/{slug}/final/` page, or an Agency `Clients/{slug}/final/` page).
+- Target page: a URL, or a path to an existing draft (e.g. a `Content/{slug}-{date}/final/` page, a `Projects/{slug}/final/` page, or an Agency `Clients/{slug}/work/` page).
 - Schema intent (optional): a requested type (Article, Product, FAQPage, HowTo, LocalBusiness, Organization, BreadcrumbList, etc.). If unspecified, infer the right type(s) from the page content.
 - Business context for entity fields: `Company/profile.md` (legal/brand name, URL, logo, social profiles), `Company/offers.md` (product/service names and prices), `Company/stack.md` (canonical domain, locales). Agency: read the ACTIVE client's `Clients/{slug}/context/profile.md` and `Clients/{slug}/context/offers.md` only; never read a sibling client.
 - Optional: `_system/connectors.md` may register a paid crawl or validation tool as an OPTIONAL upgrade; default to fetched page HTML plus schema.org reasoning.
@@ -32,7 +32,7 @@ Read a page and the company context, choose the right schema.org types, fill eve
 ## Outputs
 - JSON-LD block + placement note + validation checklist, `status:draft`, written to:
   - Solo/Team: `Content/{slug}-{date}/final/seo-schema-{page-slug}.md` (use the existing content folder if the page lives in one; otherwise create `Content/{page-slug}-{date}/`). For a project page, use `Projects/{slug}/final/seo-schema-{page-slug}.md`.
-  - Agency: `Clients/{slug}/final/seo-schema-{page-slug}.md` inside the ACTIVE client workspace, `confidential:true`.
+  - Agency: `Clients/{slug}/work/seo-schema-{page-slug}.md` inside the ACTIVE client workspace, `confidential:true`.
   - Universal frontmatter on the file: `type: seo-schema · status: draft · owner · date · reviewed · tags: [seo, schema, structured-data] (>=2) · confidential · source: {target URL or file path} · generated: true`.
 - File body sections: Target page & chosen type(s) · Page snapshot (fields found) · JSON-LD block (paste-ready) · Field map (each field -> its real source) · Gaps (recommended fields with no source) · Placement note · Validation checklist · Sources.
 - Ledger row, APPEND-ONLY, exact columns `| date | metric | baseline | current | target | source | confidence | note |`:

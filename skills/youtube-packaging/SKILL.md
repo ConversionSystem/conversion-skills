@@ -16,7 +16,7 @@ Turn a finished or planned video into a package built for the click. Title optio
 - Topic, working title, and the core promise of the video (the one thing a viewer gets).
 - Target viewer, from `Company/icp.md`.
 - Brand voice, from `Library/styles/brand-voice.md` (agency: the active client's voice).
-- The channel's recent click-through rate, if known, for a baseline. Solo/Team: `Memory/kpi-ledger.md`. Agency: `Clients/{slug}/Memory/kpi-ledger.md` or the client brief.
+- The channel's recent click-through rate, if known, for a baseline. Solo/Team: `Memory/kpi-ledger.md`. Agency: `Clients/{slug}/goals.md` or the client brief.
 - Optional: thumbnail face or product shot as a provided file, plus any series naming rules.
 
 ## Process
@@ -31,8 +31,8 @@ Turn a finished or planned video into a package built for the click. Title optio
 
 ## Outputs
 - Solo/Team: `Content/{slug}-{date}/final/youtube-package.md` with title options and scores, the thumbnail brief, the description, and the click target. Working notes in `Content/{slug}-{date}/data/`.
-- Agency: `Clients/{slug}/Projects/{project-slug}/final/youtube-package.md`, set `confidential: true` in frontmatter.
-- Ledger row appended to `Memory/kpi-ledger.md` (agency: `Clients/{slug}/Memory/kpi-ledger.md`):
+- Agency: `Clients/{slug}/work/{project-slug}/final/youtube-package.md`, set `confidential: true` in frontmatter.
+- Ledger row appended to `Memory/kpi-ledger.md` (agency: `Clients/{slug}/goals.md`):
   `| {date} | youtube-ctr | {baseline or unknown} | {baseline or unknown} | {target} | {channel or video id} | inferred | packaging draft, pre-launch |`
 
 ## Guardrails
