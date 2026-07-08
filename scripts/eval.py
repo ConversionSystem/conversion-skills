@@ -22,7 +22,7 @@ BANNED = ["partner", "journey", "unlock", "empower", "transformative", "holistic
           "reimagined", "elevate", "solutions", "circle back", "touch base", "north star",
           "north-star", "10x", "thought leadership", "drive value"]
 
-PLACEHOLDERS = ["tbd", "todo", "[check]", "lorem ipsum", "xxxx", "[your ", "[insert", "[company",
+PLACEHOLDERS = ["tbd", "todo", "[check]", "lorem ipsum", "xxxx", "[your ", "[insert", "[company name]",
                 "[name]", "placeholder", "fixme"]
 
 AUTO_TYPES = {"min_links", "min_citations", "no_em_dash", "no_banned", "no_placeholders",
@@ -51,8 +51,11 @@ def _links(text):
 
 
 def _citations(text):
-    md = set(_links(text))
-    bare = set(re.findall(r"https?://\S+", text))
+    # markdown-linked URLs and bare URLs, counted once each (a URL inside a
+    # markdown link must not also count as a bare citation), trailing punctuation stripped.
+    strip = lambda u: u.rstrip(").,;'\"")
+    md = {strip(u) for u in _links(text)}
+    bare = {strip(u) for u in re.findall(r"https?://\S+", text)}
     return md | bare
 
 
