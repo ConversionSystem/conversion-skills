@@ -27,7 +27,7 @@ One orchestrated pass over a site: fan out the specialists, merge, judge, and re
    - a conversion lens (message match, the single action, proof, friction, from `offers.md` and `icp.md`).
 4. Merge. Assemble every specialist's findings into one scorecard, grouped by lens, severity-ranked. The main skill merges; specialists never call specialists.
 5. Judge. Spawn the `judge` on every finding. Cut the ones it refutes (thin or uncited).
-6. Decide. Compute a GO or NO-GO: NO-GO if any blocker (a Critical with cited evidence) survives the judge. List blockers first, then the ranked rest.
+6. Decide. Compute a GO or NO-GO: NO-GO if any blocker (a critical with cited evidence) survives the judge. List blockers first, then the ranked rest.
 7. Write `final/site-audit.md` (`status:draft`) with the verdict, the blockers, the scorecard, and the quick wins. Write `data/baseline.json`. Append a ledger row (`site-readiness`) with source and confidence.
 
 ## Outputs
@@ -43,7 +43,7 @@ One orchestrated pass over a site: fan out the specialists, merge, judge, and re
 - Never invent a number; label inferred versus measured.
 
 ## Red flags
-- Returning a GO with a Critical, cited blocker still open.
+- Returning a GO with a critical, cited blocker still open.
 - Merging specialist findings without running the judge, so a thin finding drives the verdict.
 - A specialist reading another lens's data, or writing the final report.
 - Scoring conversion before `offers.md` and `icp.md` are loaded.
@@ -52,7 +52,7 @@ One orchestrated pass over a site: fan out the specialists, merge, judge, and re
 ## Verification
 - [ ] Every lens ran and returned findings; none silently skipped.
 - [ ] The judge ran on every finding; refuted ones are excluded from the verdict.
-- [ ] The verdict is GO only if zero cited Critical blockers survive; blockers are listed first.
+- [ ] The verdict is GO only if zero cited critical blockers survive; blockers are listed first.
 - [ ] Every finding cites a URL, a file, or a ledger row.
 - [ ] `data/baseline.json` was written; a ledger row was appended with source and confidence.
 - [ ] Output is `status:draft`; nothing was changed on the live site.
@@ -61,7 +61,7 @@ One orchestrated pass over a site: fan out the specialists, merge, judge, and re
 ## Rationalizations
 | Rationalization | Reality |
 |---|---|
-| "Most of the site is fine, call it GO." | One cited Critical is a NO-GO. A GO over an open blocker is the verdict that gets quoted when it breaks. |
+| "Most of the site is fine, call it GO." | One cited critical is a NO-GO. A GO over an open blocker is the verdict that gets quoted when it breaks. |
 | "The findings look right, skip the judge." | Unjudged findings are plausible, not proven. The judge is the difference between a report and a guess. |
 | "I'll let the performance specialist also fix the schema." | Each specialist owns one lens. Cross-lane work is how findings get double-counted and the scorecard drifts. |
 | "No baseline this run, I am short on time." | No baseline means the re-run cannot show what cleared. The whole point is the delta. |
