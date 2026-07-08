@@ -1,6 +1,6 @@
 ---
 name: redesign
-description: Redesign a page or screen by auditing the current version then giving an improved direction with layout, type, color, and reasons, triggered by "redesign this page", "improve this screen", or "rework the UI"
+description: Redesign a page or screen by auditing the current version then giving an improved direction with layout, type, color, and reasons, triggered by /redesign, "redesign this page", "improve this screen", or "rework the UI"
 ---
 
 # Redesign

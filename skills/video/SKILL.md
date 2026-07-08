@@ -1,6 +1,6 @@
 ---
 name: video
-description: Turn a script into a short video by producing the shot list, asset list, captions, and either an assembled cut from a connector or a build-ready package, written to Content/ as a draft. Triggers on "make a video", "cut this script", "video from script", "shot list", "video package".
+description: Turn a script into a short video by producing the shot list, asset list, captions, and either an assembled cut from a connector or a build-ready package, written to Content/ as a draft. Triggers on /video, "make a video", "cut this script", "video from script", "shot list", "video package".
 ---
 
 # Video

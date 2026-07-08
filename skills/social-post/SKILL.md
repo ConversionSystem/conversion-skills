@@ -1,6 +1,6 @@
 ---
 name: social-post
-description: Draft hook-first social posts in brand voice as N variants per platform from an idea, lesson, published asset, or metric win, written as drafts you ship yourself when you say draft a social post, write a LinkedIn post, turn this into posts, or make social variants
+description: Draft hook-first social posts in brand voice as N variants per platform from an idea, lesson, published asset, or metric win, written as drafts you ship yourself when you say /social-post, draft a social post, write a LinkedIn post, turn this into posts, or make social variants
 ---
 
 # Social Post

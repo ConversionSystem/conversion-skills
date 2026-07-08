@@ -1,6 +1,6 @@
 ---
 name: meeting-capture
-description: Process a meeting transcript or notes into the vault · files the meeting record, routes decisions, actions, metrics, people and signals to their canonical homes, and logs to Daily · triggered by "capture meeting", "process this transcript", "log meeting notes", or "file these meeting notes"
+description: Process a meeting transcript or notes into the vault · files the meeting record, routes decisions, actions, metrics, people and signals to their canonical homes, and logs to Daily · triggered by /meeting-capture, "capture meeting", "process this transcript", "log meeting notes", or "file these meeting notes"
 ---
 
 # Meeting Capture

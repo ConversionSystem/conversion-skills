@@ -1,6 +1,6 @@
 ---
 name: trend-scan
-description: Research what people are actually saying about a topic, competitor, or market over the last N days across public communities and rank it by engagement, triggers "trend scan", "what are people saying about X", "scan the market", "X vs Y sentiment", "what's the buzz on", "community research"
+description: Research what people are actually saying about a topic, competitor, or market over the last N days across public communities and rank it by engagement, triggers "trend scan", "what are people saying about X", "scan the market", "X vs Y sentiment", "what's the buzz on", "community research". Run /trend-scan.
 ---
 
 # Trend Scan

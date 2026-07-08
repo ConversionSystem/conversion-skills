@@ -1,6 +1,6 @@
 ---
 name: taste
-description: Critiques a UI or page against design principles, scores hierarchy spacing contrast type and rhythm, and lists the specific fixes that raise it. Triggers on "taste check", "critique this design", "score this page", "is this UI any good", "what would make this look better".
+description: Critiques a UI or page against design principles, scores hierarchy spacing contrast type and rhythm, and lists the specific fixes that raise it. Triggers on /taste, "taste check", "critique this design", "score this page", "is this UI any good", "what would make this look better".
 ---
 
 # Taste

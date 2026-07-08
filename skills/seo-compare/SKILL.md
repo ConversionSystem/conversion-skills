@@ -1,6 +1,6 @@
 ---
 name: seo-compare
-description: Compares our page against named competitor pages for target queries and writes a gap analysis plus prioritized how-to-beat-them actions when you say compare my SEO, SEO competitor analysis, why do they outrank us, or beat their page
+description: Compares our page against named competitor pages for target queries and writes a gap analysis plus prioritized how-to-beat-them actions when you say /seo-compare, compare my SEO, SEO competitor analysis, why do they outrank us, or beat their page
 ---
 
 # SEO Compare

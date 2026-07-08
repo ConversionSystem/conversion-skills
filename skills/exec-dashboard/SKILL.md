@@ -1,6 +1,6 @@
 ---
 name: exec-dashboard
-description: Build a self-contained brand HTML executive dashboard snapshot from the vault when you say generate exec dashboard, executive snapshot, KPI dashboard, or show me the numbers
+description: Build a self-contained brand HTML executive dashboard snapshot from the vault when you say /exec-dashboard, generate exec dashboard, executive snapshot, KPI dashboard, or show me the numbers
 ---
 
 # Executive Dashboard

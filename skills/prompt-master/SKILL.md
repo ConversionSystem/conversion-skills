@@ -1,6 +1,6 @@
 ---
 name: prompt-master
-description: Write or sharpen a reusable prompt for any task with role, context, constraints, output shape, and a test case, saved to your library. Use when you say write me a prompt, improve this prompt, or make a reusable prompt.
+description: Write or sharpen a reusable prompt for any task with role, context, constraints, output shape, and a test case, saved to your library. Use when you say /prompt-master, write me a prompt, improve this prompt, or make a reusable prompt.
 ---
 
 # Prompt Master

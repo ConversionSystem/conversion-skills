@@ -1,6 +1,6 @@
 ---
 name: seo-audit
-description: Audits a website or page for technical and on-page SEO from fetched public HTML and writes a prioritized findings report when you say audit my SEO, run an SEO audit, check site SEO, or technical SEO review
+description: Audits a website or page for technical and on-page SEO from fetched public HTML and writes a prioritized findings report when you say /seo-audit, audit my SEO, run an SEO audit, check site SEO, or technical SEO review
 ---
 
 # SEO Audit

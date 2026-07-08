@@ -1,6 +1,6 @@
 ---
 name: seo-schema
-description: Generates valid JSON-LD structured data for a page from its real content and writes the schema block plus a placement note and validation checklist when you say add schema to this page, generate JSON-LD, structured data markup, rich results markup, or schema.org for this page
+description: Generates valid JSON-LD structured data for a page from its real content and writes the schema block plus a placement note and validation checklist when you say /seo-schema, add schema to this page, generate JSON-LD, structured data markup, rich results markup, or schema.org for this page
 ---
 
 # SEO Schema

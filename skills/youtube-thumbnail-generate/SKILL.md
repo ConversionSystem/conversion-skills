@@ -1,6 +1,6 @@
 ---
 name: youtube-thumbnail-generate
-description: Draft a YouTube thumbnail concept (composition, text, faces, contrast) and either generate the image via a registered image connector or write a precise designer brief, triggered by "youtube thumbnail", "thumbnail concept", or "make a thumbnail"
+description: Draft a YouTube thumbnail concept (composition, text, faces, contrast) and either generate the image via a registered image connector or write a precise designer brief, triggered by /youtube-thumbnail-generate, "youtube thumbnail", "thumbnail concept", or "make a thumbnail"
 ---
 
 # YouTube Thumbnail

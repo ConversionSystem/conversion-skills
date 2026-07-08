@@ -1,6 +1,6 @@
 ---
 name: lead-enrich
-description: Enrich a prospect or account with firmographic and contact context from public sources and write the enriched fields back to its Pipeline file with a confidence note and cited sources, triggered by "enrich this lead", "enrich this account", "fill in this prospect", "add company context", or "enrich the prospect file"
+description: Enrich a prospect or account with firmographic and contact context from public sources and write the enriched fields back to its Pipeline file with a confidence note and cited sources, triggered by /lead-enrich, "enrich this lead", "enrich this account", "fill in this prospect", "add company context", or "enrich the prospect file"
 ---
 
 # Lead Enrich

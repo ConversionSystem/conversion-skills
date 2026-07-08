@@ -1,6 +1,6 @@
 ---
 name: gif-creator
-description: Build a short looping gif from a sequence of screens, frames, or a described animation, producing a storyboard plus either the rendered file via a connector or a precise render spec. Triggers on "make a gif", "looping gif", "animate these screens", "turn these frames into a gif".
+description: Build a short looping gif from a sequence of screens, frames, or a described animation, producing a storyboard plus either the rendered file via a connector or a precise render spec. Triggers on /gif-creator, "make a gif", "looping gif", "animate these screens", "turn these frames into a gif".
 ---
 
 # GIF Creator

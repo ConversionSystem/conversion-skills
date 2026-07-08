@@ -1,6 +1,6 @@
 ---
 name: seo-technical
-description: Runs a technical SEO audit from fetched HTML, robots, and sitemap signals and writes prioritized fixes for indexability, canonicals, redirects, speed signals, and structured data when you say technical SEO, crawl issues, indexability check, fix canonicals, or why is this page not indexed
+description: Runs a technical SEO audit from fetched HTML, robots, and sitemap signals and writes prioritized fixes for indexability, canonicals, redirects, speed signals, and structured data when you say /seo-technical, technical SEO, crawl issues, indexability check, fix canonicals, or why is this page not indexed
 ---
 
 # SEO Technical

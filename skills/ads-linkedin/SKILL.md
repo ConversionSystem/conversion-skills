@@ -1,6 +1,6 @@
 ---
 name: ads-linkedin
-description: Build or optimize LinkedIn Ads for account-based marketing with title and seniority and company targeting, ad formats, bids, and lead-gen forms, drafts only when you say build LinkedIn ads, optimize LinkedIn campaigns, or set up ABM on LinkedIn
+description: Build or optimize LinkedIn Ads for account-based marketing with title and seniority and company targeting, ad formats, bids, and lead-gen forms, drafts only when you say /ads-linkedin, build LinkedIn ads, optimize LinkedIn campaigns, or set up ABM on LinkedIn
 ---
 
 # LinkedIn Ads

@@ -1,6 +1,6 @@
 ---
 name: content-plan
-description: Plans top-of-funnel marketing content from company truth and recent performance then scaffolds draft content briefs tied to measurable targets, triggered by "content plan", "plan our content", "what should we post", or "build a content calendar"
+description: Plans top-of-funnel marketing content from company truth and recent performance then scaffolds draft content briefs tied to measurable targets, triggered by /content-plan, "content plan", "plan our content", "what should we post", or "build a content calendar"
 ---
 
 # Content Plan

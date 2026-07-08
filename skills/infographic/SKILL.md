@@ -1,6 +1,6 @@
 ---
 name: infographic
-description: Designs an infographic from one idea and cited data points then either renders it through a registered image connector or writes a build-ready spec, triggered by "make an infographic", "design an infographic", "turn this into a graphic", or "visualize this data"
+description: Designs an infographic from one idea and cited data points then either renders it through a registered image connector or writes a build-ready spec, triggered by /infographic, "make an infographic", "design an infographic", "turn this into a graphic", or "visualize this data"
 ---
 
 # Infographic

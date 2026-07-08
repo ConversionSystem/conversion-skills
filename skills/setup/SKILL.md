@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Turn an empty folder into a personalized governed Conversion Skills vault with a 10-minute first win, triggered by setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace.
+description: Turn an empty folder into a personalized governed Conversion Skills vault with a 10-minute first win, triggered by /setup, setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace.
 ---
 
 # Conversion Skills Setup

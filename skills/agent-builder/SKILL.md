@@ -1,6 +1,6 @@
 ---
 name: agent-builder
-description: Design an AI agent from a job description with its role, reads, writes, budget, escalation contact, and guardrails, written as an agent brief plus a config skeleton when you say build an agent or design a sub-agent
+description: Design an AI agent from a job description with its role, reads, writes, budget, escalation contact, and guardrails, written as an agent brief plus a config skeleton when you say /agent-builder, build an agent or design a sub-agent
 ---
 
 # Agent Builder

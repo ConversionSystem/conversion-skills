@@ -1,6 +1,6 @@
 ---
 name: lead-qualify
-description: Score a lead or prospect against your ICP and return a qualified, not-qualified, or needs-info verdict with reasons, fit score, and the next human action when asked to qualify a lead, score a prospect, or check if a lead is a fit
+description: Score a lead or prospect against your ICP and return a qualified, not-qualified, or needs-info verdict with reasons, fit score, and the next human action when asked to /lead-qualify, qualify a lead, score a prospect, or check if a lead is a fit
 ---
 
 # Lead Qualify

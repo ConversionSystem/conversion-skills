@@ -1,6 +1,6 @@
 ---
 name: wp-refresh
-description: Refresh a decayed published post by fetching the live URL and diffing it against current company truth, newer ledger numbers, broken links, and outdated claims, then producing an updated draft and staging it as a WordPress draft revision when triggered by "refresh this post", "update an old article", "this post has gone stale", or "wp refresh"
+description: Refresh a decayed published post by fetching the live URL and diffing it against current company truth, newer ledger numbers, broken links, and outdated claims, then producing an updated draft and staging it as a WordPress draft revision when triggered by /wp-refresh, "refresh this post", "update an old article", "this post has gone stale", or "wp refresh"
 ---
 
 # WordPress Refresh

@@ -1,6 +1,6 @@
 ---
 name: doubt-check
-description: Adversarial check on a hard-to-reverse decision before you commit, extract and challenge every assumption then STOP or GO, triggers doubt check, stress test this decision, should we really do this, sanity check before launch
+description: Adversarial check on a hard-to-reverse decision before you commit, extract and challenge every assumption then STOP or GO, triggers doubt check, stress test this decision, should we really do this, sanity check before launch. Run /doubt-check.
 ---
 
 # Doubt Check

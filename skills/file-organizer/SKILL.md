@@ -1,6 +1,6 @@
 ---
 name: file-organizer
-description: Sort a messy folder into the vault's correct homes by classifying each file, proposing routes from the root router map, and moving only on approval. Triggers on "organize this folder", "clean up my files", "sort my inbox", "route these files", "where does this file go".
+description: Sort a messy folder into the vault's correct homes by classifying each file, proposing routes from the root router map, and moving only on approval. Triggers on /file-organizer, "organize this folder", "clean up my files", "sort my inbox", "route these files", "where does this file go".
 ---
 
 # File Organizer

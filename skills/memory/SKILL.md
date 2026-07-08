@@ -1,6 +1,6 @@
 ---
 name: memory
-description: Persistent business memory operations · append KPI ledger rows, record decisions, capture lessons, define glossary terms, and retrieve what we know about a metric or what moved; invoke when logging results or asking what do we know about X.
+description: Persistent business memory operations · append KPI ledger rows, record decisions, capture lessons, define glossary terms, and retrieve what we know about a metric or what moved; invoke when /memory, logging results or asking what do we know about X.
 ---
 
 # Conversion Memory

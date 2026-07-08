@@ -1,6 +1,6 @@
 ---
 name: business-review
-description: Roll up a monthly or quarterly KPI scorecard with by-area movement, narrative, and next moves · run when someone says business review, monthly review, quarterly review, KPI rollup, or how are we tracking against targets.
+description: Roll up a monthly or quarterly KPI scorecard with by-area movement, narrative, and next moves · run when someone says /business-review, business review, monthly review, quarterly review, KPI rollup, or how are we tracking against targets.
 ---
 
 # Business Review

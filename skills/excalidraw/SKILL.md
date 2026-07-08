@@ -1,6 +1,6 @@
 ---
 name: excalidraw
-description: Draw a hand-sketched diagram of a concept or flow as an importable Excalidraw file with nodes, edges, and layout, triggered by "diagram this", "draw the flow", or "excalidraw"
+description: Draw a hand-sketched diagram of a concept or flow as an importable Excalidraw file with nodes, edges, and layout, triggered by /excalidraw, "diagram this", "draw the flow", or "excalidraw"
 ---
 
 # Excalidraw Diagram

@@ -1,6 +1,6 @@
 ---
 name: decision-map
-description: Build and drive a stateful map for a complex engagement or strategic question that needs more than one work session, decompose it into typed investigation tickets with dependencies and work them one at a time to a decision, triggers decision map, map this decision, multi-session plan, investigation plan, sequence these open questions
+description: Build and drive a stateful map for a complex engagement or strategic question that needs more than one work session, decompose it into typed investigation tickets with dependencies and work them one at a time to a decision, triggers decision map, map this decision, multi-session plan, investigation plan, sequence these open questions. Run /decision-map.
 ---
 
 # Decision Map

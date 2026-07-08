@@ -1,6 +1,6 @@
 ---
 name: website-launch-kit
-description: Build a launch kit for a website with the pre-launch checklist (content, SEO, analytics, performance, legal), the launch steps, and post-launch checks, when someone says launch a website, website go-live checklist, or pre-launch QA
+description: Build a launch kit for a website with the pre-launch checklist (content, SEO, analytics, performance, legal), the launch steps, and post-launch checks, when someone says /website-launch-kit, launch a website, website go-live checklist, or pre-launch QA
 ---
 
 # Website Launch Kit

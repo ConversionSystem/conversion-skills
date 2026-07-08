@@ -1,6 +1,6 @@
 ---
 name: churn-watch
-description: Scans customers and accounts for churn-risk signals and produces a ranked save list with recommended plays · run when someone says churn watch, who's at risk, retention check, which accounts might cancel, renewal risk, or which clients are slipping.
+description: Scans customers and accounts for churn-risk signals and produces a ranked save list with recommended plays · run when someone says /churn-watch, churn watch, who's at risk, retention check, which accounts might cancel, renewal risk, or which clients are slipping.
 ---
 
 # Churn Watch

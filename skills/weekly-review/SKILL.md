@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Roll up the past week into Daily/YYYY-Www-review.md leading with what is behind, then surface next-week Top 3 candidates and a follow-up nudge, when asked to run a weekly review or close out the week
+description: Roll up the past week into Daily/YYYY-Www-review.md leading with what is behind, then surface next-week Top 3 candidates and a follow-up nudge, when asked to /weekly-review, run a weekly review or close out the week
 ---
 
 # Weekly Review

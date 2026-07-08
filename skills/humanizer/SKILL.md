@@ -1,6 +1,6 @@
 ---
 name: humanizer
-description: Rewrite machine-sounding text into the business's own voice from Library/styles/brand-voice.md, cut the AI tells, keep every fact, and return a draft
+description: Rewrite machine-sounding text into the business's own voice from Library/styles/brand-voice.md, cut the AI tells, keep every fact, and return a draft. Run /humanizer.
 ---
 
 # Humanizer

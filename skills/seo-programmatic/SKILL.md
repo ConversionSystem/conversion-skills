@@ -1,6 +1,6 @@
 ---
 name: seo-programmatic
-description: Plans and scaffolds programmatic SEO pages at scale from a dataset and one page template, defining the URL pattern, on-page template, and anti-thin guardrails, then drafts a sample of generated pages when you say programmatic SEO, pSEO, scale SEO pages, generate location pages, or build pages from a dataset
+description: Plans and scaffolds programmatic SEO pages at scale from a dataset and one page template, defining the URL pattern, on-page template, and anti-thin guardrails, then drafts a sample of generated pages when you say /seo-programmatic, programmatic SEO, pSEO, scale SEO pages, generate location pages, or build pages from a dataset
 ---
 
 # SEO Programmatic

@@ -1,6 +1,6 @@
 ---
 name: n8n
-description: Build an n8n automation from a described workflow with trigger, nodes, data mapping, and importable JSON when you say build an n8n workflow or automate this in n8n
+description: Build an n8n automation from a described workflow with trigger, nodes, data mapping, and importable JSON when you say /n8n, build an n8n workflow or automate this in n8n
 ---
 
 # n8n Workflow

@@ -1,6 +1,6 @@
 ---
 name: brutalist-ui
-description: Draft a brutalist UI design spec with raw structure, monospace and heavy type, hard edges, high contrast, and a sample layout, triggered by "brutalist UI", "brutalist design", "raw UI spec", or "industrial layout"
+description: Draft a brutalist UI design spec with raw structure, monospace and heavy type, hard edges, high contrast, and a sample layout, triggered by /brutalist-ui, "brutalist UI", "brutalist design", "raw UI spec", or "industrial layout"
 ---
 
 # Brutalist UI

@@ -1,6 +1,6 @@
 ---
 name: monitor
-description: Turn a one-off check into a standing watch with zero infrastructure, snapshot the result, diff it against the last run, and draft an alert only when something material changed, triggers "set up a monitor", "watch this for me", "what changed since last time", "alert me when X moves", "keep an eye on", "standing watch"
+description: Turn a one-off check into a standing watch with zero infrastructure, snapshot the result, diff it against the last run, and draft an alert only when something material changed, triggers "set up a monitor", "watch this for me", "what changed since last time", "alert me when X moves", "keep an eye on", "standing watch". Run /monitor.
 ---
 
 # Monitor

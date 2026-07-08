@@ -1,6 +1,6 @@
 ---
 name: project-update
-description: Refreshes a project's brief status acceptance and baseline, logs progress, appends ledger rows for moved metrics, surfaces blockers and the next step, and hands off published work · invoked by "update project", "project update", "log project progress", or "refresh project status".
+description: Refreshes a project's brief status acceptance and baseline, logs progress, appends ledger rows for moved metrics, surfaces blockers and the next step, and hands off published work · invoked by "update project", "project update", "log project progress", or "refresh project status". Run /project-update.
 ---
 
 # Project Update

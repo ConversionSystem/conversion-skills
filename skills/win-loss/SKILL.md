@@ -1,6 +1,6 @@
 ---
 name: win-loss
-description: Analyze why deals were won or lost to find win-rate patterns and lift conversion when you run win-loss, ask why we lose deals, review closed deals, or want a win-loss report
+description: Analyze why deals were won or lost to find win-rate patterns and lift conversion when you run win-loss, ask why we lose deals, review closed deals, or want a win-loss report. Run /win-loss.
 ---
 
 # Win/Loss Analysis

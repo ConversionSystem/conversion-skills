@@ -1,6 +1,6 @@
 ---
 name: seo-optimize
-description: Optimizes a specific page for a target query by drafting an improved title, meta, headings, internal links, schema, and content-gap fixes when you say optimize this page for, improve SEO on, rank this page for, or on-page SEO
+description: Optimizes a specific page for a target query by drafting an improved title, meta, headings, internal links, schema, and content-gap fixes when you say /seo-optimize, optimize this page for, improve SEO on, rank this page for, or on-page SEO
 ---
 
 # SEO Optimize

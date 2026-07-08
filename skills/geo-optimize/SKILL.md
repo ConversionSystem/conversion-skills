@@ -1,6 +1,6 @@
 ---
 name: geo-optimize
-description: Optimize a page or topic to get cited by AI answer engines and generative search (GEO) with an extractable-claims audit, an improvement draft, and a checklist when you say geo optimize, optimize for AI search, get cited by ChatGPT or Perplexity, generative engine optimization, or AI answer visibility
+description: Optimize a page or topic to get cited by AI answer engines and generative search (GEO) with an extractable-claims audit, an improvement draft, and a checklist when you say /geo-optimize, geo optimize, optimize for AI search, get cited by ChatGPT or Perplexity, generative engine optimization, or AI answer visibility
 ---
 
 # GEO Optimize

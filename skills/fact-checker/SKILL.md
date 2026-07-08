@@ -1,6 +1,6 @@
 ---
 name: fact-checker
-description: Verify claims against sources and assign a verdict, evidence, and confidence to each, used when you say "fact-check this", "verify these claims", or "check the sources"
+description: Verify claims against sources and assign a verdict, evidence, and confidence to each, used when you say /fact-checker, "fact-check this", "verify these claims", or "check the sources"
 ---
 
 # Fact Checker

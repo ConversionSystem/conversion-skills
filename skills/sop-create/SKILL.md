@@ -1,6 +1,6 @@
 ---
 name: sop-create
-description: Turn a described or observed process into a reusable runnable SOP saved under Operations/sops/ when you say create an SOP, document this process, write a standard operating procedure, or turn this workflow into an SOP
+description: Turn a described or observed process into a reusable runnable SOP saved under Operations/sops/ when you say /sop-create, create an SOP, document this process, write a standard operating procedure, or turn this workflow into an SOP
 ---
 
 # SOP Create

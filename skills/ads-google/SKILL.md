@@ -1,6 +1,6 @@
 ---
 name: ads-google
-description: Build or optimize a Google Ads account from an export or described setup, structuring Search and Performance Max, keywords, negatives, match types, asset coverage, and conversion tracking into prioritized draft recommendations, triggered by "google ads", "build a google ads account", "optimize google ads", or "performance max campaign"
+description: Build or optimize a Google Ads account from an export or described setup, structuring Search and Performance Max, keywords, negatives, match types, asset coverage, and conversion tracking into prioritized draft recommendations, triggered by /ads-google, "google ads", "build a google ads account", "optimize google ads", or "performance max campaign"
 ---
 
 # Google Ads

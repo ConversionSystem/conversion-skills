@@ -1,6 +1,6 @@
 ---
 name: seo-sitemap
-description: Generate or validate an XML sitemap and robots.txt from a site's URLs with structure, priority, lastmod, and exclusions, plus a validation checklist. Triggers on "build a sitemap", "sitemap.xml", "robots.txt", "validate my sitemap", "sitemap audit".
+description: Generate or validate an XML sitemap and robots.txt from a site's URLs with structure, priority, lastmod, and exclusions, plus a validation checklist. Triggers on /seo-sitemap, "build a sitemap", "sitemap.xml", "robots.txt", "validate my sitemap", "sitemap audit".
 ---
 
 # SEO Sitemap

@@ -1,6 +1,6 @@
 ---
 name: grill
-description: Relentless one-question-at-a-time interrogation of a new plan before any spend, walks every branch to sharpen it then returns GO REWORK or STOP, triggers grill this plan, pressure test before we build, poke holes in this, sharpen this plan, interrogate this idea
+description: Relentless one-question-at-a-time interrogation of a new plan before any spend, walks every branch to sharpen it then returns GO REWORK or STOP, triggers grill this plan, pressure test before we build, poke holes in this, sharpen this plan, interrogate this idea. Run /grill.
 ---
 
 # Grill

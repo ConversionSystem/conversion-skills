@@ -1,6 +1,6 @@
 ---
 name: ads-tiktok
-description: Build or improve TikTok Ads with native creative angles, targeting, Spark Ads, and a strong first-three-seconds hook, all draft only, triggered by "tiktok ads", "spark ad", or "make a tiktok ad".
+description: Build or improve TikTok Ads with native creative angles, targeting, Spark Ads, and a strong first-three-seconds hook, all draft only, triggered by /ads-tiktok, "tiktok ads", "spark ad", or "make a tiktok ad".
 ---
 
 # TikTok Ads
