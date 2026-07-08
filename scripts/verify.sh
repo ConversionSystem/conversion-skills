@@ -19,6 +19,9 @@ echo "== paths: agency vault paths follow the client canon =="
 echo "== refs: every /command in a skill body resolves =="
 "$ROOT/scripts/check-refs.sh"
 
+echo "== firewall self-test: a planted cross-client leak is caught =="
+"$ROOT/scripts/test-firewall.sh"
+
 echo "== agents validate =="
 python3 - <<'PY'
 import glob, sys
