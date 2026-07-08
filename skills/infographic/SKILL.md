@@ -11,6 +11,7 @@ Design one infographic: name the single idea, gather cited data points, structur
 - The user asks to "make an infographic", "design an infographic", or "turn this into a graphic" from a topic, a report, or a set of numbers.
 - A piece of content, case study, or KPI movement has a clear single idea that a visual would carry better than prose.
 - You want a structured, cited visual brief that a designer or an image tool can build from without inventing data.
+- NOT for a single decorative or hero image (use `/generate-visual`); this builds a data-cited infographic spec.
 
 ## Inputs
 - `Library/styles/brand-voice.md` · tone, voice, and any naming constraints for on-graphic copy. For Agency runs, use the active client's voice file under `Clients/{slug}/`.

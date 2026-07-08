@@ -11,6 +11,7 @@ Turn a use case plus your brand into a ready image, or a precise prompt and brie
 - You need a hero image, social graphic, thumbnail, diagram base, or illustration for a piece of content or a project asset.
 - You want the visual to match brand voice, palette, and the audience for the use case.
 - You have an image connector registered, or you want a tight prompt and brief to run by hand in an external tool.
+- NOT for a data-driven infographic with cited stats (use `/infographic`); this makes a single image or hero graphic.
 
 ## Inputs
 - Use case in one line (where the image goes, what it must do).

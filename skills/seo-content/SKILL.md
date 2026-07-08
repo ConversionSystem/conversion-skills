@@ -12,6 +12,7 @@ Write a new piece or rework an existing one so it answers a target query and the
 - An existing page ranks on page two, or ranks but converts poorly, and you want it restructured.
 - The content plan handed you a brief and you need the full draft, not just an outline.
 - You want internal links and a schema type chosen for you before you hand the page to a writer or to wp-publish.
+- NOT for optimizing an existing live page against one query (use `/seo-optimize`) or a long-form editorial blog post (use `/blog-post`); this builds a new query-targeted content piece.
 
 ## Inputs
 - Target query, plus 2-5 secondary queries if you have them.

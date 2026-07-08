@@ -12,6 +12,7 @@ Compare our page(s) against named competitor pages for a set of target queries, 
 - Before an SEO content or optimization push, to see exactly what the top pages do that ours does not.
 - A target query is stuck on page two and the user wants a concrete plan to overtake specific URLs.
 - A new client or project needs a competitive SEO baseline against known competitors.
+- NOT for dissecting the specific pages that rank for your target queries (use `/seo-competitor-pages`); this compares your SEO against named competitors at the domain level.
 
 ## Inputs
 - Target queries: the search terms to compete on. The one thing you ask for when nothing is on disk.

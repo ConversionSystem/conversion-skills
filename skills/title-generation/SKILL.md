@@ -11,6 +11,7 @@ Draft a set of titles for a video, post, or page, optimized for the click agains
 - A piece of content (video, blog post, landing page, email subject) needs a title and you want options, not one guess.
 - A published piece is under-performing on click rate and you want fresh angles to test.
 - You have a working title but want to pressure-test it against alternatives before locking it.
+- NOT for the full package of one chosen video (title, thumbnail, and description together); use `/youtube-packaging`. This generates title options for any surface.
 
 ## Inputs
 - The content itself or a tight summary: topic, the promise, the payoff a reader gets.
