@@ -12,6 +12,7 @@ Take a set of claims, test each one against its sources, and record the verdict,
 - You receive claims from a third party (a vendor, a prospect, a competitor page) and want to know which ones hold up.
 - A document under review cites metrics, dates, or statements you want traced back to a source.
 - Before anything outbound or published, to catch invented numbers or unsupported claims.
+- NOT for open-ended market or topic research (use `/deep-research`); this verifies claims already in a document.
 
 ## Inputs
 - The claims to check: a list, or a document whose assertions you extract first.

@@ -12,6 +12,7 @@ Score a UI or page against five design principles, then hand back the exact chan
 - A draft from another skill (a landing page, an email, a one-pager) needs a design pass before it ships.
 - You are choosing between two layouts and want a scored comparison, not a vibe.
 - A page converts poorly and you suspect the look is the leak, not the copy.
+- NOT for a full rebuild direction (use `/redesign`); this scores the current design and names the fixes.
 
 ## Inputs
 - The artifact to critique: a screenshot path, an image, a URL, or a file in Projects/{slug}/.

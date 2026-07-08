@@ -1,6 +1,6 @@
 ---
 name: free-audit
-description: Runs a fast scoped audit of a prospect's site SEO or ads from public data and packages 3-5 specific findings plus the obvious next step into a branded lead-magnet deliverable when you say make a free audit audit this prospect run a teardown or build a lead magnet for outreach
+description: Runs a fast scoped audit of a prospect's site SEO or ads from public data and packages 3-5 specific findings plus the obvious next step into a branded lead-magnet deliverable, triggered by /free-audit, "make a free audit", "audit this prospect", "run a teardown", or "build a lead magnet for outreach"
 ---
 
 # Free Audit

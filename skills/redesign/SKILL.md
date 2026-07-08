@@ -13,6 +13,7 @@ Audit a page or screen as it stands today, then propose a stronger direction wit
 - You want a second read on hierarchy, readability, or visual weight before a rebuild.
 - A stakeholder asks "make this look better" and you need a concrete, defensible plan.
 - You have a screenshot, a URL, or raw markup and want a structured redo, not vibes.
+- NOT for a quick scored critique of the current look (use `/taste`); this produces a structured redo direction.
 
 ## Inputs
 

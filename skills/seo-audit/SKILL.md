@@ -12,6 +12,7 @@ Audit a website or page for technical and on-page SEO health, then deliver a pri
 - A new client or project needs an SEO baseline before content or optimization work begins.
 - A prior audit exists and the user wants a re-run to measure what moved.
 - Before an SEO content or optimization push, to find the highest-leverage fixes first.
+- NOT for an isolated technical or indexability deep-dive (use `/seo-technical`); this is the broad on-page plus technical baseline.
 
 ## Inputs
 - Target URL(s): a domain, a set of pages, or a single page. The only thing you ask for when nothing is on disk.

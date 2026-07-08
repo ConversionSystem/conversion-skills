@@ -13,6 +13,7 @@ Turn a single source into hook-first social post variants in the business's voic
 - You published an asset (blog post, case study, newsletter, landing page) and want top-of-funnel posts that drive back to it.
 - A metric moved (a win, a milestone, a result) and you want to talk about it without inventing numbers.
 - You need several angles to A/B or to schedule across a week, per platform.
+- NOT for one polished LinkedIn post (use `/linkedin-writer`) or fanning a single asset across many channels (use `/repurpose`); this batches short posts, usually multi-platform.
 
 ## Inputs
 - Source (one of): a plain idea/angle from the user; a lesson reference like `Memory/lessons.md#some-lesson`; a published asset path (e.g. `Content/{slug}-{date}/final/...`, `Operations/case-studies/...`, `Projects/{slug}/final/...`); or a metric win (point at the ledger row).
