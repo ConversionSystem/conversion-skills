@@ -33,7 +33,7 @@ Take a narrative (or a source document) and render it as a single self-contained
 ## Outputs
 - A self-contained `.html` deck, `status:draft`, written to:
   - Solo/Team: `Content/{slug}-{date}/final/{slug}-slides.html` when the deck is content; or `Projects/{slug}/final/{slug}-slides.html` when it belongs to a project. Use the existing folder if the source already lives in one.
-  - Agency: `Clients/{slug}/final/{slug}-slides.html` inside the ACTIVE client workspace, `confidential:true`.
+  - Agency: `Clients/{slug}/work/{slug}-slides.html` inside the ACTIVE client workspace, `confidential:true`.
 - A companion `{slug}-slides.md` in the same `final/` folder holding the outline, the slide copy, and the source map, with frontmatter: `type: slides · status: draft · owner · date · reviewed · tags: [slides, deck, presentation] (>=2) · confidential · source: {source file path or "chat"} · generated: true`.
 - Ledger row, APPEND-ONLY, exact columns `| date | metric | baseline | current | target | source | confidence | note |`:
   - Solo/Team: append to `Memory/kpi-ledger.md`.

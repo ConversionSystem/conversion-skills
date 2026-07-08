@@ -13,6 +13,9 @@ git diff --exit-code -- SKILLS.md docs/commands.md \
 echo "== counts: skill and gate counts consistent across shipped surfaces =="
 "$ROOT/scripts/check-counts.sh"
 
+echo "== paths: agency vault paths follow the client canon =="
+"$ROOT/scripts/check-paths.sh"
+
 echo "== agents validate =="
 python3 - <<'PY'
 import glob, sys

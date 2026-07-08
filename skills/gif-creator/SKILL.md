@@ -24,7 +24,7 @@ Turn a sequence of screens, frames, or a described motion into a short looping g
 1. Read the intent and confirm the one thing the gif must show. Write it as a single line.
 2. Gather frames. If files exist, list them in order and note width, height, and count. If only a description exists, break the motion into 4 to 12 discrete frames, each one line.
 3. Set the loop plan: frames per second, total seconds, loop style, pixel width, and a target file size ceiling (default 5 MB for email and post use). Keep total seconds at or under 6 for a clean loop.
-4. Write the storyboard to `Projects/{slug}/data/gif-storyboard.md` (Solo and Team), or `Clients/{slug}/Projects/{slug}/data/gif-storyboard.md` (Agency, active client only). One row per frame: frame number, source file or drawn description, on-frame caption if any, hold time in milliseconds, and a transition note.
+4. Write the storyboard to `Projects/{slug}/data/gif-storyboard.md` (Solo and Team), or `Clients/{slug}/work/{slug}/data/gif-storyboard.md` (Agency, active client only). One row per frame: frame number, source file or drawn description, on-frame caption if any, hold time in milliseconds, and a transition note.
 5. Caption check: any on-frame text follows brand voice, carries no blocklist words, and cites a source if it states a metric. Never invent a number for a frame.
 6. Check `_system/connectors.md` for a registered render tool.
    - If present: pass the ordered frames and loop plan to the connector, save the returned file to `Projects/{slug}/final/{slug}.gif` (Agency: the client path), and record the actual frame count, dimensions, duration, and file size.
@@ -33,7 +33,7 @@ Turn a sequence of screens, frames, or a described motion into a short looping g
 8. Stop at draft. Never post, send, or publish the gif or attach it to a live channel.
 
 ## Outputs
-- `Projects/{slug}/data/gif-storyboard.md` (Agency: `Clients/{slug}/Projects/{slug}/data/gif-storyboard.md`): the frame-by-frame plan.
+- `Projects/{slug}/data/gif-storyboard.md` (Agency: `Clients/{slug}/work/{slug}/data/gif-storyboard.md`): the frame-by-frame plan.
 - One of: `Projects/{slug}/final/{slug}.gif` (when a render connector ran) or `Projects/{slug}/final/gif-spec.md` (the precise render spec).
 - A render log line inside the storyboard recording final dimensions, duration, and file size when a file was produced.
 - One appended row in `Memory/kpi-ledger.md` marking the draft.

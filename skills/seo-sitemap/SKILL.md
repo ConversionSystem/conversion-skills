@@ -30,11 +30,11 @@ Build or check an XML sitemap and a matching robots.txt from the site's URL list
 6. Generate the sitemap XML. Use the `http://www.sitemaps.org/schemas/sitemap/0.9` namespace, one `<url>` per kept page, XML-escape every loc, and order URLs for readable diffs.
 7. Generate robots.txt. State allow and disallow groups, keep crawlable content reachable, block the excluded private paths, and add a `Sitemap:` line with the absolute sitemap URL. If a robots.txt was supplied, produce a diff and call out any rule that would block a page you just included.
 8. Validate. Run the checklist in Outputs against the generated files: well-formed XML, count and size within limits, no excluded URL present, no included URL blocked by robots, every loc absolute and canonical-host, lastmod parseable.
-9. Write outputs to the correct location. Solo and Team: `Projects/{slug}/final/`. Agency: `Clients/{slug}/Projects/{slug}/final/`, with `confidential: true` on each file. Leave the files as drafts for the user to review and upload. Never publish, push, or submit to any search engine.
+9. Write outputs to the correct location. Solo and Team: `Projects/{slug}/final/`. Agency: `Clients/{slug}/work/{slug}/final/`, with `confidential: true` on each file. Leave the files as drafts for the user to review and upload. Never publish, push, or submit to any search engine.
 10. If a tracked SEO metric (indexed pages, sitemap URL count, coverage errors) has a fresh number from the source, append one row to `Memory/kpi-ledger.md`. Never edit a prior row.
 
 ## Outputs
-- `Projects/{slug}/final/sitemap.xml` (or `sitemap-index.xml` plus child files when split). Agency: same names under `Clients/{slug}/Projects/{slug}/final/`, `confidential: true`.
+- `Projects/{slug}/final/sitemap.xml` (or `sitemap-index.xml` plus child files when split). Agency: same names under `Clients/{slug}/work/{slug}/final/`, `confidential: true`.
 - `Projects/{slug}/final/robots.txt` (or the agency path), with the `Sitemap:` line and a diff block if an existing file was supplied.
 - `Projects/{slug}/final/sitemap-checklist.md`: the validation results, the normalized-vs-original URL diff, the exclusions list with a reason per URL, and the metadata defaults used. Agency path mirrors the above with `confidential: true`.
 - One appended row in `Memory/kpi-ledger.md` only when a sitemap or coverage metric has a confirmed or reported number. Columns exactly: | date | metric | baseline | current | target | source | confidence | note |.

@@ -38,7 +38,7 @@ Draft a Meta Ads build or optimization brief: campaign structure, audience appro
 
 ## Outputs
 - Solo/Team: `Projects/{slug}/final/meta-ads-brief.md` with the campaign structure, per ad set audience approach, Advantage+ notes, creative concepts, and the tracking check table. Supporting export goes in `Projects/{slug}/data/`.
-- Agency: `Clients/{slug}/Projects/{slug}/final/meta-ads-brief.md`, marked `confidential: true`, scoped to the active client only.
+- Agency: `Clients/{slug}/work/{slug}/final/meta-ads-brief.md`, marked `confidential: true`, scoped to the active client only.
 - KPI ledger: when a metric moves, one appended row in `Memory/kpi-ledger.md` using the exact columns | date | metric | baseline | current | target | source | confidence | note |. Never edit a prior row.
 - Open questions and assumptions listed at the top of the brief.
 

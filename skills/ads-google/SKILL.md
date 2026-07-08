@@ -35,7 +35,7 @@ Audit and restructure a Google Ads account from an export or a described setup, 
 11. Draft, never apply. Write a numbered change list a person can execute step by step in Google Ads Editor or the UI. Mark it draft only. Append a KPI ledger row when a tracked metric (cost per acquisition, conversion rate, wasted spend) is measured at audit time so re-audits chart against it.
 
 ## Outputs
-- `Projects/{slug}/final/ads-google-audit.md` (Agency: `Clients/{slug}/final/ads-google-audit.md`, `confidential: true`): account map, graded findings, and the prioritized change list marked draft only.
+- `Projects/{slug}/final/ads-google-audit.md` (Agency: `Clients/{slug}/work/ads-google-audit.md`, `confidential: true`): account map, graded findings, and the prioritized change list marked draft only.
 - `Projects/{slug}/final/negatives-list.md` (Agency: under the client): drafted negative keyword lists with target list and match type per line.
 - `Projects/{slug}/final/asset-gaps.md` (Agency: under the client): per ad and per asset group coverage gaps with exact counts.
 - `Projects/{slug}/data/` holds the raw export unchanged for reproducibility.

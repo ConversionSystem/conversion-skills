@@ -27,11 +27,11 @@ Pull the pages ranking for your target queries, score their intent coverage, dep
 5. Build the subtopic matrix: list every subtopic any top page covers down the rows, queries across the columns, mark who covers what. The gaps the leaders all miss are your wedge.
 6. For each competitor page, write a beat-this line: the one thing they lack (a missing subtopic, weak structure, stale data, thin proof) and the concrete move to outrank it.
 7. Synthesize a page spec to beat the set: the intent to serve, the heading outline, the must-cover subtopics, the proof and original data to add, internal links to place, and word-count range anchored to the SERP, not padded.
-8. Solo/Team: write outputs under `Projects/{slug}/`. Agency: write under `Clients/{slug}/Projects/{slug}/` for the active client only, never read a sibling, mark client outputs `confidential:true`.
+8. Solo/Team: write outputs under `Projects/{slug}/`. Agency: write under `Clients/{slug}/work/{slug}/` for the active client only, never read a sibling, mark client outputs `confidential:true`.
 9. If a tracked metric moves (for example a target page's rank for a query), append one row to `Memory/kpi-ledger.md`. Never edit prior rows.
 
 ## Outputs
-- `Projects/{slug}/data/competitor-pages.md` (agency: `Clients/{slug}/Projects/{slug}/data/competitor-pages.md`): per-query ranking table, per-page scorecards, and the source for every figure.
+- `Projects/{slug}/data/competitor-pages.md` (agency: `Clients/{slug}/work/{slug}/data/competitor-pages.md`): per-query ranking table, per-page scorecards, and the source for every figure.
 - `Projects/{slug}/data/subtopic-matrix.md` (agency path mirrors above): subtopics by query with coverage marks and the identified gaps.
 - `Projects/{slug}/final/beat-plan.md` (agency path mirrors above): the beat-this line per competitor plus the page spec to outrank the set.
 - A new row in `Memory/kpi-ledger.md` only when a tracked metric moves, exact columns `| date | metric | baseline | current | target | source | confidence | note |`.

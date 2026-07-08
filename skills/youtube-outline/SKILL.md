@@ -30,10 +30,10 @@ Turn a video brief into a filmable outline: the hook, the beats, the retention t
 8. List the visual needs. Collect every diagram, slide, or visual aid: what it shows, where it appears, a complexity estimate. This feeds a visual or diagram skill later.
 9. Mark the demo and example checklist. For each section, call out which points need a live demo, a use case, or a resource, so nothing is vague before scripting.
 10. Write the payoff and the call to action. State the resolution that closes the promise from the hook. Draft one call to action in the brand voice, tied to one next step. Draft only, never publish or post.
-11. Write the outline to `Content/{slug}-{date}/final/outline.md` (Solo and Team). Agency: write to `Clients/{slug}/Content/{date}/final/outline.md` with `confidential: true`, and read only the active client.
+11. Write the outline to `Content/{slug}-{date}/final/outline.md` (Solo and Team). Agency: write to `Clients/{slug}/work/{date}/final/outline.md` with `confidential: true`, and read only the active client.
 
 ## Outputs
-- `Content/{slug}-{date}/final/outline.md` (Solo and Team), or `Clients/{slug}/Content/{date}/final/outline.md` (Agency): hook options, beat structure with durations, retention turns, on screen plan, visual needs list, demo and example checklist, payoff, and call to action.
+- `Content/{slug}-{date}/final/outline.md` (Solo and Team), or `Clients/{slug}/work/{date}/final/outline.md` (Agency): hook options, beat structure with durations, retention turns, on screen plan, visual needs list, demo and example checklist, payoff, and call to action.
 - A frontmatter `status: draft` on the outline file.
 - If this outline sets or revises a target view or watch time number, append one row to `Memory/kpi-ledger.md` with the exact columns; never edit a prior row.
 

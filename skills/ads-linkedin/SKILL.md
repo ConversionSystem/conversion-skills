@@ -32,10 +32,10 @@ Draft and tune LinkedIn Ads campaigns for B2B and account-based marketing. Targe
 9. Write the campaign draft, the targeting and bid plan, and a short test plan. If you are optimizing, write a findings list scored pass, watch, or fix, with the highest-impact changes first.
 10. If a metric in an export moves a tracked KPI, append one row to Memory/kpi-ledger.md. Never edit a prior row.
 
-Solo and Team write to Projects/{slug}/ . Agency writes to Clients/{slug}/Projects/{slug}/ for the active client only, with confidential:true on every output.
+Solo and Team write to Projects/{slug}/ . Agency writes to Clients/{slug}/work/{slug}/ for the active client only, with confidential:true on every output.
 
 ## Outputs
-- Projects/{slug}/final/linkedin-campaign.md (or Clients/{slug}/Projects/{slug}/final/linkedin-campaign.md): objective, audience, formats, ad copy, lead-form spec, bids, and budget, marked DRAFT.
+- Projects/{slug}/final/linkedin-campaign.md (or Clients/{slug}/work/{slug}/final/linkedin-campaign.md): objective, audience, formats, ad copy, lead-form spec, bids, and budget, marked DRAFT.
 - Projects/{slug}/final/linkedin-targeting.md: title, seniority, company, and ABM tier breakdown.
 - Projects/{slug}/data/linkedin-findings.md (optimization runs only): checks scored pass, watch, or fix, with a ranked action list.
 - A test plan block inside the campaign file: what varies, success metric, and read date.
