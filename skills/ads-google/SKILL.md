@@ -39,7 +39,7 @@ Audit and restructure a Google Ads account from an export or a described setup, 
 - `Projects/{slug}/final/negatives-list.md` (Agency: under the client): drafted negative keyword lists with target list and match type per line.
 - `Projects/{slug}/final/asset-gaps.md` (Agency: under the client): per ad and per asset group coverage gaps with exact counts.
 - `Projects/{slug}/data/` holds the raw export unchanged for reproducibility.
-- A `Memory/kpi-ledger.md` row per metric measured at audit time, append only, columns: | date | metric | baseline | current | target | source | confidence | note |.
+- A `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) row per metric measured at audit time, append only, columns: | date | metric | baseline | current | target | source | confidence | note |.
 
 ## Guardrails
 - Draft only. Never publish, pause, enable, edit budgets or bids, or change anything in the live account. Every output is a recommendation a person applies by hand.

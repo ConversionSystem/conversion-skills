@@ -44,7 +44,7 @@ Take a written script and produce everything a short video needs: a numbered sho
 - `Content/{slug}-{date}/data/on-screen-text.md` · non-spoken on-screen text.
 - With a connector: `Content/{slug}-{date}/final/cut-draft.{ext}` plus `final/cut-notes.md`.
 - Without a connector: `Content/{slug}-{date}/final/edit-decision-list.md` and `final/build-guide.md`, alongside the captions and on-screen text.
-- Append a `Memory/kpi-ledger.md` row only if this run moves a tracked metric (for example a published-asset count); otherwise append no ledger row.
+- Append a `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) row only if this run moves a tracked metric (for example a published-asset count); otherwise append no ledger row.
 
 ## Guardrails
 

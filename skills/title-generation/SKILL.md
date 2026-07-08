@@ -28,11 +28,11 @@ Draft a set of titles for a video, post, or page, optimized for the click agains
 6. Score each on a 1 to 5 click pull and a 1 to 5 honesty-to-content. Drop anything that scores high on pull but low on honesty.
 7. Pick one to test first. Say why it wins for this audience on this surface, and name the runner-up to test against it.
 8. Write the file. For Solo or Team, write to `Content/{slug}-{date}/final/titles.md` when the piece lives in `Content/`, or to `Projects/{slug}/final/titles.md` when it lives in `Projects/`. For an agency client, write to `Clients/{slug}/work/{project}/final/titles.md` with `confidential: true` in the frontmatter.
-9. If this title replaces a live one and you have a click-rate baseline, append one row to `Memory/kpi-ledger.md` recording the metric, baseline, and target. Never edit a prior row.
+9. If this title replaces a live one and you have a click-rate baseline, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) recording the metric, baseline, and target. Never edit a prior row.
 
 ## Outputs
 - A titles file at `Content/{slug}-{date}/final/titles.md` or `Projects/{slug}/final/titles.md` (Solo or Team), or `Clients/{slug}/work/{project}/final/titles.md` with `confidential: true` (Agency). It contains: the core promise, the angle list, the scored variants with their tags, the pick to test first with the runner-up, and the source of the audience read.
-- One appended row in `Memory/kpi-ledger.md` only when a live title is being replaced and a click-rate baseline exists, using the exact columns: | date | metric | baseline | current | target | source | confidence | note |.
+- One appended row in `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) only when a live title is being replaced and a click-rate baseline exists, using the exact columns: | date | metric | baseline | current | target | source | confidence | note |.
 
 ## Guardrails
 - Draft only. Never publish, schedule, or push a title live. Hand the file to the user.

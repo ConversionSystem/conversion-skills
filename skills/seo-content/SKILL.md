@@ -40,13 +40,13 @@ Write a new piece or rework an existing one so it answers a target query and the
    - AI-citation-readiness, a second short check, is the page built so an answer engine can quote it. Score 0 to 5 against five marks: a direct answer near the top, each factual claim tied to a source, scannable headings, self-contained passages that still make sense when quoted alone, and structured data where it fits. Note which marks are missing.
    - For each rubric, write the score and the specific gaps to close to raise it: the named section to rewrite, the source to add, the author bio to attach, the passage to make self-contained. Gaps are concrete edits, not adjectives. Cite, never invent: if a claim has no source, the fix is to find one or cut the claim, not to fabricate a citation.
 11. If optimizing an existing piece, keep what ranks, mark added and cut sections, and note the before state so the metric move is attributable.
-12. Append one row to Memory/kpi-ledger.md for the metric this piece targets (organic sessions, ranking position, or assisted conversions), baseline = current state, confidence per the source (confirmed, reported, inferred, or stale). Never edit a prior row.
+12. Append one row to Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md) for the metric this piece targets (organic sessions, ranking position, or assisted conversions), baseline = current state, confidence per the source (confirmed, reported, inferred, or stale). Never edit a prior row.
 
 ## Outputs
 - Solo or Team: Content/{slug}-{date}/final/{slug}.md (the draft), Content/{slug}-{date}/final/links.md (anchor plus destination list), Content/{slug}-{date}/final/schema-note.md (the suggested type and fields), Content/{slug}-{date}/brief.md.
 - A scorecard in brief.md: the E-E-A-T score per dimension (Experience, Expertise, Authoritativeness, Trust, each 0 to 5) and the AI-citation-readiness score (0 to 5), each with the specific gaps to close to raise it.
 - Agency: the same files under Clients/{slug}/work/{query-slug}-{date}/, each with confidential:true.
-- One appended row in Memory/kpi-ledger.md for the target traffic or conversion metric.
+- One appended row in Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md) for the target traffic or conversion metric.
 
 ## Guardrails
 - Draft only. Never publish, push to a CMS, or schedule. Hand the file to wp-publish or the user.
@@ -58,5 +58,5 @@ Write a new piece or rework an existing one so it answers a target query and the
 ## References
 - Library/styles/brand-voice.md
 - Company/offers/ (for the conversion action and internal link target)
-- Memory/kpi-ledger.md (append-only)
+- Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md) (append-only)
 - _system/connectors.md (optional SERP, crawler, or keyword export setup)

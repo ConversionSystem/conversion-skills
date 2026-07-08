@@ -35,7 +35,7 @@ Turn a video brief into a filmable outline: the hook, the beats, the retention t
 ## Outputs
 - `Content/{slug}-{date}/final/outline.md` (Solo and Team), or `Clients/{slug}/work/{date}/final/outline.md` (Agency): hook options, beat structure with durations, retention turns, on screen plan, visual needs list, demo and example checklist, payoff, and call to action.
 - A frontmatter `status: draft` on the outline file.
-- If this outline sets or revises a target view or watch time number, append one row to `Memory/kpi-ledger.md` with the exact columns; never edit a prior row.
+- If this outline sets or revises a target view or watch time number, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) with the exact columns; never edit a prior row.
 
 ## Guardrails
 - DRAFT-ONLY. Never publish, schedule, post, or contact anyone.
@@ -46,4 +46,4 @@ Turn a video brief into a filmable outline: the hook, the beats, the retention t
 
 ## References
 - `Company/icp.md`, `Company/strategy.md`, `Library/styles/brand-voice.md`
-- `Memory/kpi-ledger.md` (append-only)
+- `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) (append-only)

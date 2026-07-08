@@ -31,14 +31,14 @@ Turn a topic and a target audience into a structured course: the one outcome lea
 7. Set targets. Tie the course to the one KPI it should move (completion rate, activation, upsell) with a measurable target and exactly how it gets measured. Targets are concrete numbers.
 8. Present the outline for approval. Summarize the outcome, proof of completion, module map, lesson objectives, asset list, and KPI target. Get human confirmation before writing files.
 9. Scaffold the course. Create `Content/{slug}-{date}/` with a kebab-case slug and ISO date (use `Projects/{slug}/` instead when the course is a client or one-off deliverable). Write `brief.md` with universal frontmatter and the full outline, write `data/baseline.json` capturing the starting KPI values and measurement source, and create an empty `final/` directory for the eventual built lessons.
-10. Log the plan. Append one summarizing row to `Memory/kpi-ledger.md` recording the target for the KPI this course is meant to move. Never edit or reorder prior rows.
+10. Log the plan. Append one summarizing row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) recording the target for the KPI this course is meant to move. Never edit or reorder prior rows.
 
 ## Outputs
 - One course directory under `Content/{slug}-{date}/` (or `Projects/{slug}/` for client or one-off work), containing:
   - `brief.md` · the course outline with universal frontmatter (`type:course-outline`, `status:draft`, `owner`, `date`, `reviewed`, `tags` >=2, `confidential`, `source`, `generated:false`), the audience and outcome, the proof of completion, the module map, each lesson's objective, the per-lesson asset list, sequence and sizing, and the KPI target with its measurement.
   - `data/baseline.json` · starting KPI values and the measurement source for this course.
   - `final/` · empty directory for the eventual built lessons and assets.
-- One appended row in `Memory/kpi-ledger.md` using the exact columns `| date | metric | baseline | current | target | source | confidence | note |`, recording the course KPI target, with `confidence` in {confirmed,reported,inferred,stale}.
+- One appended row in `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) using the exact columns `| date | metric | baseline | current | target | source | confidence | note |`, recording the course KPI target, with `confidence` in {confirmed,reported,inferred,stale}.
 - A course outline summary returned to the user: outcome, proof of completion, modules, lesson objectives, assets, and KPI target.
 
 ## Guardrails

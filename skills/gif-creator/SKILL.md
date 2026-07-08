@@ -29,14 +29,14 @@ Turn a sequence of screens, frames, or a described motion into a short looping g
 6. Check `_system/connectors.md` for a registered render tool.
    - If present: pass the ordered frames and loop plan to the connector, save the returned file to `Projects/{slug}/final/{slug}.gif` (Agency: the client path), and record the actual frame count, dimensions, duration, and file size.
    - If absent: write a render spec to `Projects/{slug}/final/gif-spec.md` with the exact ordered frame list, per-frame durations, fps, loop style, output dimensions, color note, and a ready-to-run command line a person or a connector can execute later. Do not fabricate a rendered file.
-7. Append a ledger row to `Memory/kpi-ledger.md` noting the asset was drafted (metric: gif drafted, source: this skill).
+7. Append a ledger row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) noting the asset was drafted (metric: gif drafted, source: this skill).
 8. Stop at draft. Never post, send, or publish the gif or attach it to a live channel.
 
 ## Outputs
 - `Projects/{slug}/data/gif-storyboard.md` (Agency: `Clients/{slug}/work/{slug}/data/gif-storyboard.md`): the frame-by-frame plan.
 - One of: `Projects/{slug}/final/{slug}.gif` (when a render connector ran) or `Projects/{slug}/final/gif-spec.md` (the precise render spec).
 - A render log line inside the storyboard recording final dimensions, duration, and file size when a file was produced.
-- One appended row in `Memory/kpi-ledger.md` marking the draft.
+- One appended row in `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) marking the draft.
 
 ## Guardrails
 - Draft only. Never publish, send, post, or attach the gif to a client or a live channel.
@@ -48,4 +48,4 @@ Turn a sequence of screens, frames, or a described motion into a short looping g
 ## References
 - `Library/styles/brand-voice.md` for caption voice.
 - `_system/connectors.md` for render tool status.
-- `Memory/kpi-ledger.md` for the append-only draft log.
+- `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) for the append-only draft log.

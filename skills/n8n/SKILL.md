@@ -35,7 +35,7 @@ Turn a described automation into an importable n8n workflow JSON, with the trigg
 - `Projects/{slug}/workflow-map.md` · the node list in run order with one data-mapping table per node.
 - `Projects/{slug}/run-notes.md` · import steps, credentials to attach, nodes to enable, sample test payload.
 - `_system/connectors.md` · appended row naming each required connector and its auth type (no secrets).
-- `Memory/kpi-ledger.md` · one APPEND-ONLY row when the workflow goes live, e.g. `| {date} | runs/week (n8n {slug}) | 0 | 0 | {target} | n8n executions | low | drafted, not yet enabled |`.
+- `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) · one APPEND-ONLY row when the workflow goes live, e.g. `| {date} | runs/week (n8n {slug}) | 0 | 0 | {target} | n8n executions | low | drafted, not yet enabled |`.
 
 ## Guardrails
 - DRAFT-ONLY. The JSON is a draft. Outbound and publishing nodes ship disabled so an import cannot send or post on its own.

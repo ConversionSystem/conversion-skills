@@ -26,13 +26,13 @@ Design one infographic: name the single idea, gather cited data points, structur
 4. Set visual direction. From `Company/brand.md` (or the client's brand for Agency), specify palette, type, layout grid, aspect ratio for the target channel, iconography style, and on-graphic copy written to `brand-voice.md`. Keep copy terse: numbers over adjectives, verbs over nouns.
 5. Check the connector. Read `_system/connectors.md`. If an image connector is registered, prepare its inputs (prompt or layout payload, dimensions, brand assets) and render to `Content/{slug}-{date}/final/`. If none is registered, write the build-ready spec only and name the connector the user could register to render it.
 6. Write the deliverable. Create or reuse `Content/{slug}-{date}/` with a kebab-case slug and ISO date. Write `brief.md` (the one idea, the cited data table, the structure, the visual direction) and `data/sources.json` (each data point with value, source, confidence). Place any rendered image or the build-ready `spec.md` in `final/`.
-7. Log any moved metric. If the infographic states a KPI that changed, append one row to `Memory/kpi-ledger.md`. Never edit prior rows.
+7. Log any moved metric. If the infographic states a KPI that changed, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`). Never edit prior rows.
 
 ## Outputs
 - `Content/{slug}-{date}/brief.md` · the infographic brief with universal frontmatter (`type:content-brief`, `status:draft`, `owner`, `date`, `reviewed`, `tags` >=2, `confidential`, `source`, `generated:false`), the one idea, the cited data table, the structure, and the visual direction. For Agency runs set `confidential:true`.
 - `Content/{slug}-{date}/data/sources.json` · every data point with its value, source, and confidence in {confirmed,reported,inferred,stale}.
 - `Content/{slug}-{date}/final/` · the rendered image when an image connector ran, or `spec.md`, a build-ready specification (layout, dimensions, palette, type, per-block chart and copy) when no connector is registered.
-- One appended row in `Memory/kpi-ledger.md` using the exact columns `| date | metric | baseline | current | target | source | confidence | note |`, only when the graphic states a metric that moved.
+- One appended row in `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) using the exact columns `| date | metric | baseline | current | target | source | confidence | note |`, only when the graphic states a metric that moved.
 
 ## Guardrails
 - Draft-only. Never publish, post, or send the infographic; it stays `status:draft` in `final/` for human action.
