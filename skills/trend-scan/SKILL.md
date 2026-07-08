@@ -34,7 +34,7 @@ description: Research what people are actually saying about a topic, competitor,
 6. Weight prediction markets as a distinct evidence class. When a topic has a live market (Polymarket, Kalshi, Manifold), treat the market odds and the traded volume as money-backed signal, a higher-weight evidence class than opinion, not just one more community item. Weight each market by its liquidity and volume: a thin, low-volume market is weak evidence and a deep, high-volume one is strong. For an ambiguous single-word or single-token topic, disambiguate by keyword before pulling markets so you do not match the wrong market. When you cite a market, state the odds, the traded volume, and the date, and never present a market price as a settled fact; it is a probability, mark it inferred.
 7. Cluster the same story across platforms. Group items that describe the same event, complaint, launch, or claim into one theme even when they sit on different platforms. Name each cluster in plain language and note which platforms carried it and how loud each was.
 8. Synthesize. For each major theme, write what people are saying, weave in 2 or more verbatim community quotes with attribution (handle or username, platform, date, link), then state the pattern and the implication for the business. In comparison mode, merge the per-entity themes into a head-to-head with a short verdict per dimension.
-9. Write the deliverable. Create `Projects/trend-scan-{slug}-{date}/` (under the active client if a slug is set) and write `findings.md` with the sections below. Append one ledger row to `Memory/kpi-ledger.md`.
+9. Write the deliverable. Create `Projects/trend-scan-{slug}-{date}/` (under the active client if a slug is set) and write `findings.md` with the sections below. Append one ledger row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`).
 
 ## Outputs
 - `Projects/trend-scan-{slug}-{date}/findings.md` containing:
@@ -46,7 +46,7 @@ description: Research what people are actually saying about a topic, competitor,
   - Feeds: a short note on which skills to hand this to next (content-plan, seo-content, lead-research, ads-competitor).
   - Sources: every URL cited, grouped by platform.
 - `Projects/trend-scan-{slug}-{date}/sources.md` listing all fetched URLs with their captured metric and fetch date.
-- Ledger row appended to `Memory/kpi-ledger.md`:
+- Ledger row appended to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`):
   `| {date} | trend-scan-items-{slug} | {prior count or 0} | {items ranked} | {target or n/a} | Projects/trend-scan-{slug}-{date}/findings.md | reported | window {N}d, {platforms} |`
 
 ## Guardrails
@@ -63,6 +63,6 @@ description: Research what people are actually saying about a topic, competitor,
 - `_system/connectors.md` for optional source connectors and their scope.
 - `Company/profile.md`, `Company/competitors.md`, `Company/strategy.md` for entity and market context.
 - `Clients/{slug}/` for active-client context under the agency firewall.
-- `Memory/kpi-ledger.md` for the append-only metric ledger.
+- `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) for the append-only metric ledger.
 - `Library/styles/brand-voice.md` for the synthesis voice.
 - Feeds content-plan, seo-content, lead-research, and ads-competitor.

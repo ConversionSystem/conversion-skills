@@ -28,7 +28,7 @@ Pull the pages ranking for your target queries, score their intent coverage, dep
 6. For each competitor page, write a beat-this line: the one thing they lack (a missing subtopic, weak structure, stale data, thin proof) and the concrete move to outrank it.
 7. Synthesize a page spec to beat the set: the intent to serve, the heading outline, the must-cover subtopics, the proof and original data to add, internal links to place, and word-count range anchored to the SERP, not padded.
 8. Solo/Team: write outputs under `Projects/{slug}/`. Agency: write under `Clients/{slug}/work/{slug}/` for the active client only, never read a sibling, mark client outputs `confidential:true`.
-9. If a tracked metric moves (for example a target page's rank for a query), append one row to `Memory/kpi-ledger.md`. Never edit prior rows.
+9. If a tracked metric moves (for example a target page's rank for a query), append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`). Never edit prior rows.
 
 ## Outputs
 - `Projects/{slug}/data/competitor-pages.md` (agency: `Clients/{slug}/work/{slug}/data/competitor-pages.md`): per-query ranking table, per-page scorecards, and the source for every figure.

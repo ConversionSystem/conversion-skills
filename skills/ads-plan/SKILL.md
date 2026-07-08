@@ -33,12 +33,12 @@ Turn Company files into a ready-to-build paid-ads campaign plan: one objective, 
 8. Add a measurement plan: the one primary metric, two guardrail metrics, the conversion event to optimize toward, and a check-in cadence (for example day 3, day 7, day 14).
 9. List launch prerequisites the operator owns: tracking or pixel in place, payment method, landing page live, and any connector setup. Mark each as a to-do, never as done.
 10. Assemble the plan and write it. Solo/Team: `Projects/ads-plan-{date}/brief.md`. Agency: the active client workspace at `Clients/{slug}/work/ads-plan-{date}/brief.md` with `confidential: true` in the frontmatter. Agency firewall: read only the active client, never a sibling.
-11. If a target metric is set or revised from a known baseline, append one row to `Memory/kpi-ledger.md` recording the target. Never edit a prior row.
+11. If a target metric is set or revised from a known baseline, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) recording the target. Never edit a prior row.
 
 ## Outputs
 - `Projects/ads-plan-{date}/brief.md` (Solo/Team) or `Clients/{slug}/work/ads-plan-{date}/brief.md` (Agency, `confidential: true`), containing: objective and target, channel choice, account structure with naming convention, budget split (percent and currency), targeting per ad set, three creative angles, measurement plan, and launch prerequisites.
 - Supporting notes or supplied benchmark exports saved to `Projects/ads-plan-{date}/data/` (Agency: under the client workspace).
-- One appended row in `Memory/kpi-ledger.md` when a target is set from a baseline, columns `| date | metric | baseline | current | target | source | confidence | note |`.
+- One appended row in `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) when a target is set from a baseline, columns `| date | metric | baseline | current | target | source | confidence | note |`.
 
 ## Guardrails
 - DRAFT-ONLY: write the plan file only. Never create or edit campaigns, set bids or budgets in any tool, publish, or contact a client.

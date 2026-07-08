@@ -47,7 +47,7 @@ To the mode's folder:
 - `final/images.md`: one row per image with old vs new file name, new alt text, format and size target, export dimensions, and any ImageObject block in a code fence with where to paste it.
 - `data/baseline.json`: the coverage map (image -> fixed alt, fixed name, hit size target, schema present or placeholder), so the re-run charts progress.
 - Ledger row appended to `goals.md`, exact format `- YYYY-MM-DD | {goal-id} | {value} | {note}`, e.g. `- 2026-06-18 | images-fixed | 12 | 12 of 18 images, 3 alt placeholders`. If no `images-fixed` goal exists, create the definition (unit `count`, direction `up`) and flag it for confirmation. Standalone omits this.
-- If a measured metric moves (for example total image weight on the page), append a row to `Memory/kpi-ledger.md` with a source and a confidence value. Never edit a prior row.
+- If a measured metric moves (for example total image weight on the page), append a row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) with a source and a confidence value. Never edit a prior row.
 - One activity line to today's `Daily/` note under `## Activity` (not in standalone).
 
 ## Guardrails

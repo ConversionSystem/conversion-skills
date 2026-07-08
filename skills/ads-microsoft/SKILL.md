@@ -43,7 +43,7 @@ Solo and Team write to `Projects/{slug}/`. Agency writes to `Clients/{slug}/work
 - `Projects/{slug}/final/microsoft-ads-copy.md`: responsive search ads and assets, ready to paste into the editor.
 - `Projects/{slug}/final/microsoft-audiences.md`: audience targeting plan and the LinkedIn profile setup steps.
 - `Projects/{slug}/data/import-diff.md`: what the Google import carried over, changed, or dropped.
-- Append 1 row to `Memory/kpi-ledger.md` only when a real metric moves (for example a first cost-per-conversion reads back from the platform). Use the exact columns: | date | metric | baseline | current | target | source | confidence | note |. Set confidence to `inferred` for projections and `confirmed` only for platform-reported numbers. Never edit a prior row.
+- Append 1 row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) only when a real metric moves (for example a first cost-per-conversion reads back from the platform). Use the exact columns: | date | metric | baseline | current | target | source | confidence | note |. Set confidence to `inferred` for projections and `confirmed` only for platform-reported numbers. Never edit a prior row.
 
 ## Guardrails
 - DRAFT-ONLY. Never publish, launch, pause, change a bid or budget, or touch a live account. Every output is a draft a human reviews and pushes.

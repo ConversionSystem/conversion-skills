@@ -29,7 +29,7 @@ Turn a raw meeting (pasted transcript, typed notes, or uploaded file) into a fil
 5. Extract actions to `Operations/tasks.md` (or `Clients/{slug}/tasks.md` equivalent home on Agency):
    - OUR actions: one task line each with owner and due date (ISO).
    - THEIR actions (client or third-party commitments): one line each flagged `waiting-on` with the responsible party.
-6. Extract metrics. For every metric or number mentioned, append one row per metric to `Memory/kpi-ledger.md` using the exact columns `| date | metric | baseline | current | target | source | confidence |  note |`. APPEND-ONLY · never edit or reorder prior rows. Set `source` to this meeting record and `confidence` to {confirmed, reported, inferred, stale} based on how the number was stated.
+6. Extract metrics. For every metric or number mentioned, append one row per metric to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) using the exact columns `| date | metric | baseline | current | target | source | confidence | note |`. APPEND-ONLY · never edit or reorder prior rows. Set `source` to this meeting record and `confidence` to {confirmed, reported, inferred, stale} based on how the number was stated.
 7. Route people and signals. New people, account intel, competitor mentions, or strategy signals go to their canonical homes · `Pipeline/accounts/`, `Pipeline/prospects/`, `Company/competitors/`, `Company/market.md`, `Memory/lessons.md`, or the relevant `Clients/{slug}/` file on Agency. If a fact has no clear home, drop a note in `Inbox/`.
 8. Log to Daily. Append a one-line entry to `Daily/YYYY-MM-DD.md` (today's note) summarizing the meeting and linking the meeting record.
 9. Respect approval gates. Any outbound follow-up drafted from the meeting (emails, client messages) is written as `status: draft` only · never sent, published, or shared. Escalate sends to the contact in `_system/config.md`.
@@ -38,7 +38,7 @@ Turn a raw meeting (pasted transcript, typed notes, or uploaded file) into a fil
 - Meeting record: `Operations/meetings/YYYY-MM-DD-{topic}.md` (internal) or `Clients/{slug}/meetings/YYYY-MM-DD-{topic}.md` (Agency, confidential).
 - Decision files: `Memory/decisions/YYYY-MM-DD-{decision-slug}.md`, one per decision, with confidence.
 - Action lines appended to `Operations/tasks.md`: OUR actions with owner + due, THEIR actions flagged `waiting-on`.
-- Ledger rows appended to `Memory/kpi-ledger.md`, one per mentioned metric, with `source` set to the meeting record.
+- Ledger rows appended to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`), one per mentioned metric, with `source` set to the meeting record.
 - Routed facts/signals written to their canonical context files (e.g. `Pipeline/accounts/`, `Company/competitors/`, `Memory/lessons.md`) or `Inbox/` when ambiguous.
 - One-line entry appended to `Daily/YYYY-MM-DD.md` linking the meeting record.
 
@@ -52,6 +52,6 @@ Turn a raw meeting (pasted transcript, typed notes, or uploaded file) into a fil
 
 ## References
 - `Library/templates/` (meeting template)
-- `Memory/kpi-ledger.md` (append-only ledger and column spec)
+- `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) (append-only ledger and column spec)
 - `_system/config.md` (escalation contact for approval gates)
 - `_system/rules.md`, `_system/permissions.md` (routing and access rules)

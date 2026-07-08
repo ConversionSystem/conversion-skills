@@ -33,7 +33,7 @@ Turns an approved outline into a complete, shootable script in the channel's voi
 ## Outputs
 - `Content/{slug}-{date}/final/script.md`: the full script, each section showing SPOKEN lines, an ON-SCREEN note, and a B-ROLL cue, plus hook, retention beats, call to action, and sign-off. Marked DRAFT.
 - A short header block in the same file: working title, runtime target vs estimate, audience, the one viewer action, and any assumptions made.
-- A ledger row in `Memory/kpi-ledger.md` only if this script ships and a tracked metric (for example, planned video count or content output) moves. Append, never edit a prior row: `| date | metric | baseline | current | target | source | confidence | note |`.
+- A ledger row in `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) only if this script ships and a tracked metric (for example, planned video count or content output) moves. Append, never edit a prior row: `| date | metric | baseline | current | target | source | confidence | note |`.
 
 ## Guardrails
 - Draft only. Never publish, upload, schedule, or send. The creator records and posts.
