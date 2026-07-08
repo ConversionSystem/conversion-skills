@@ -21,7 +21,7 @@ Score a UI or page against five design principles, then hand back the exact chan
 
 ## Process
 1. Restate the goal of the page in one sentence. If none was given, infer it from the content and note the assumption.
-2. Capture the artifact. For a URL or live page, use the browse skill to take a full screenshot at desktop and mobile widths. For a file, read it. Save reference shots to Projects/{slug}/data/.
+2. Capture the artifact. For a file or a provided screenshot, read it directly. For a live URL, use a registered browser connector from `_system/connectors.md` to capture desktop and mobile screenshots; if none is registered, ask the user to paste a screenshot and say so. Save reference shots to Projects/{slug}/data/.
 3. Score each of the five principles 0 to 10, with a one-line reason per score:
    - Hierarchy: does the eye land on the most important thing first, then move in the intended order.
    - Spacing: is whitespace used to group and separate, or is everything cramped or floating.
@@ -51,4 +51,4 @@ Score a UI or page against five design principles, then hand back the exact chan
 - Library/styles/brand-voice.md
 - Company/brand.md
 - Memory/kpi-ledger.md
-- browse skill, for capturing live pages
+- a registered browser connector from `_system/connectors.md` (optional), for capturing live pages

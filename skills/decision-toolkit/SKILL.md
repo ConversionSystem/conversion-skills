@@ -1,6 +1,6 @@
 ---
 name: decision-toolkit
-description: Run a structured decision (frame, options, criteria, trade-offs, recommendation) and record it to Memory/decisions with a confidence, triggered by /decision, "help me decide", "decision toolkit", or "should I".
+description: Run a structured decision (frame, options, criteria, trade-offs, recommendation) and record it to Memory/decisions with a confidence, triggered by /decision-toolkit, "help me decide", "decision toolkit", or "should I".
 ---
 # Decision Toolkit
 Work a significant choice through frame, options, criteria, trade-offs, and a recommendation, then write the verdict to the decision log with a confidence score.
@@ -8,7 +8,7 @@ Work a significant choice through frame, options, criteria, trade-offs, and a re
 ## When to use
 - A choice has more than one real option and the stakes (time, money, focus, reputation) are high enough to think on paper.
 - You want a record of why a call was made, so future-you (or a teammate) can audit the reasoning.
-- Trigger phrases: /decision, "help me decide", "decision toolkit", "should I", "weigh these options", "make a call on this".
+- Trigger phrases: /decision-toolkit, "help me decide", "decision toolkit", "should I", "weigh these options", "make a call on this".
 - Not for: trivial or reversible choices, emergencies, or cases where you only need a fact (use a research skill instead).
 
 ## Inputs

@@ -47,4 +47,4 @@ Pull the pages ranking for your target queries, score their intent coverage, dep
 ## References
 - `Company/profile.md`, `Company/icp.md`, `Company/offers.md` for relevance scoring.
 - `_system/connectors.md` for any SERP or crawler setup.
-- `/seo-plan` for target queries, `/seo-content` and `/seo-page` for turning the beat plan into a draft.
+- `/seo-plan` for target queries, `/seo-content` and `/seo-optimize` for turning the beat plan into a draft.
