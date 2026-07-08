@@ -19,7 +19,7 @@ Before a high-stakes, hard-to-reverse call: a price change, a discount, a launch
 1. CLAIM. Write the decision in one sentence and the outcome it assumes in one sentence. Example: "Raise the plan price 20 percent" assumes "revenue rises because fewer than 1 in 6 buyers leave." State the assumed payoff as a number, not a feeling.
 2. EXTRACT. List every assumption the claim rests on, the ones that must all hold for the payoff to land. Cover demand (will buyers stay), supply (can you deliver), timing (is now right), and second order effects (what breaks downstream). Number them. A claim with zero listed assumptions is not done; dig until you have at least four.
 3. DOUBT. For each assumption, write the one question that would break it if the answer goes the wrong way, and name the evidence that would settle the question. Mark each assumption shakiest, shaky, or solid based on how thin the evidence is.
-4. JUDGE. Take the two or three shakiest assumptions and call the judge agent (`_system/agents/judge.md`) to refute each one: have it argue the assumption is false and state what it would take to be sure. Record what it found. If the judge breaks an assumption the whole claim needs, that is your answer.
+4. JUDGE. Take the two or three shakiest assumptions and call the judge agent (`agents/judge.md`) to refute each one: have it argue the assumption is false and state what it would take to be sure. Record what it found. If the judge breaks an assumption the whole claim needs, that is your answer.
 5. RECONCILE. Pull the real numbers. For every assumption, write what the ledger and the baseline actually say versus what the claim hoped. Flag each gap. Cite the source row; never fill a gap with a guessed number, mark it unknown and treat unknown as a risk.
 6. VERDICT. Weigh it. STOP if a load-bearing assumption is shaky or unknown and the decision is hard to reverse. GO if the load-bearing assumptions are solid and the downside of being wrong is survivable. Set a confidence in {confirmed, reported, inferred, stale} and write the one number or test that would flip the verdict.
 7. RECORD. Write the decision, the assumptions, the doubts, the reconciliation, and the verdict to `Memory/decisions/YYYY-MM-DD-{slug}.md`. Append a row to `Memory/kpi-ledger.md` only if the check produced a measurable baseline or target.
@@ -41,5 +41,5 @@ Before a high-stakes, hard-to-reverse call: a price change, a discount, a launch
 - `Memory/kpi-ledger.md` for the real numbers, append-only.
 - `Memory/decisions/` for prior calls and how they aged.
 - `Memory/lessons.md` for bets that taught something.
-- `_system/agents/judge.md` for the refutation pass.
+- `agents/judge.md` for the refutation pass.
 - `Company/strategy.md`, `Company/offers.md`, `Company/icp.md` for context.

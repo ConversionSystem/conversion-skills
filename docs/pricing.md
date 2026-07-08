@@ -4,7 +4,7 @@ Fixed prices. Named. You keep your files either way. Numbers are a starting poin
 
 ## Self-Serve · $497 one time
 For an operator who runs it themselves.
-- The full plugin: 44 skills, 3 example vaults, every template.
+- The full plugin: 112 skills, 3 example vaults, every template.
 - Lifetime updates to v2.
 - Setup in 10 minutes. No call.
 

@@ -10,7 +10,7 @@ layers:
 - A deterministic layer (`scripts/eval.py`), which validates the fixture corpus and scores a
   recorded output against machine-checkable quality rules. This runs free in CI.
 - A judge layer, a set of subjective dimensions scored 0 to 5 by a person or by the judge agent
-  (`_system/agents/judge.md`). This is manual by default, run it when you change a heavy skill.
+  (`agents/judge.md`). This is manual by default, run it when you change a heavy skill.
 
 See `docs/eval.md` for the full method.
 

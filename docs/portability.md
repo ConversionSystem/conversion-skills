@@ -20,8 +20,8 @@ packaging job, not a rewrite, because the rules below keep the skills host-neutr
 - Zero-infra default. Every skill works with the model alone plus WebSearch and WebFetch. A connector
   or a bundled script is an optional accelerator named in `_system/connectors.md`, never a hard
   dependency. When an optional input is missing, the skill degrades loud and says so.
-- Reference shared agents by their in-vault path. The judge agent is `_system/agents/judge.md`, the
-  path it lives at once a vault is set up, not a host-specific location.
+- Reference shared agents by their plugin path. The judge agent is `agents/judge.md`, the path it
+  ships at in the plugin, resolved the same way on any host that loads the plugin.
 - Vault-coupled by design. Skills read `Company/`, the active `Clients/{slug}/`, and `Memory/`, and
   write to `Projects/` or `Content/`. That coupling is the product, not an accident. A port carries
   the vault with it.

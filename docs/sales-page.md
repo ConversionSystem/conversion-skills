@@ -7,13 +7,13 @@ The wordmark `CONVERSION / SYSTEM` with `an AI agency`. Links: Product, Pricing,
 
 ## Hero
 - Headline (Inter Tight, large): "Your tools forget. Conversion Skills don't."
-- Subhead (one line): "99 Claude skills that audit, prospect, write, and brief your business, and chart what moved each month. Plain markdown you own. No database."
+- Subhead (one line): "112 Claude skills that audit, prospect, write, and brief your business, and chart what moved each month. Plain markdown you own. No database."
 - Two buttons: Orange "Get Conversion Skills", Ink outline "Read the docs".
 
 ## Receipts band (Ink background, JetBrains Mono numbers)
 Four receipts. Each a number, a context, a named source where you have one.
-- `44` skills, one install.
-- `5` gates, green on every push.
+- `112` skills, one install.
+- `6` gates, green on every push.
 - `10 min` from empty folder to a working vault.
 - `0` cross-client leaks, proven by the firewall test.
 
@@ -27,7 +27,7 @@ One short block on the append-only ledger. The visual: a ledger row growing mont
 | Trait | A folder of notes | A CRM | Conversion Skills |
 |-------|-------------------|-------|---------------|
 | Memory | You reread it | Records, not context | Compounding ledger |
-| Does the work | No | No | 44 skills |
+| Does the work | No | No | 112 skills |
 | Proof | None | Vanity dashboards | The trend, from real rows |
 | You own it | Yes | No, it is their database | Yes, plain files |
 

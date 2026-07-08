@@ -6,6 +6,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 echo "== gates =="
 "$ROOT/scripts/sync-skills.sh"
 
+echo "== no-drift: generated catalogs match the committed copies =="
+git diff --exit-code -- SKILLS.md docs/commands.md \
+  || { echo "  FAIL: SKILLS.md or docs/commands.md is stale. Run scripts/sync-skills.sh and commit the result."; exit 1; }
+
+echo "== counts: skill and gate counts consistent across shipped surfaces =="
+"$ROOT/scripts/check-counts.sh"
+
 echo "== agents validate =="
 python3 - <<'PY'
 import glob, sys
