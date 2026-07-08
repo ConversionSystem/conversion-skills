@@ -102,6 +102,6 @@ Fan out one `agents/portfolio-client` per connected client, each reading only it
 - `_system/config.md` (firm context, escalation contact)
 - `_system/rules.md` (routing + frontmatter, Solo/Team vs Agency)
 - `Clients/{slug}/profile.md` and `Clients/{slug}/goals.md` (per-client status, value, renewal, metric trend)
-- `Clients/{slug}/Operations/reviews/{date}-churn-watch.md` (inherited per-client risk signals, where present)
+- `Clients/{slug}/reports/{date}-churn-watch.md` (inherited per-client risk signals, where present)
 - `Memory/kpi-ledger.md` (firm append-only ledger; confidence in confirmed/reported/inferred/stale)
 - `Operations/reviews/{prev-date}-portfolio.md` (prior board, for change-since-last)
