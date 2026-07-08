@@ -1,7 +1,7 @@
 ---
 name: ads-audit-meta
 description: Meta Ads paid-media specialist that scores pixel and CAPI tracking, creative, account structure and learning phase, and audience and targeting from the data/ exports, spawned by the ads-audit skill
-tools: Read, Bash, Glob, Grep, Write
+tools: Read, WebFetch, Bash, Glob, Grep, Write
 ---
 
 # Meta Ads Specialist

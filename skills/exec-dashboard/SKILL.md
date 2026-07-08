@@ -23,7 +23,7 @@ Render one self-contained, plugin-free HTML snapshot of where the business stand
 1. Resolve profile and business name from `_system/config.md`. Agency: operate inside the active client only. Mark the file confidential if any source is.
 2. Read the latest row per metric (scan the ledger from the bottom). Read pipeline, recent decisions and meetings, and today's Top 3. Read only. Never write a source file.
 3. Compose ONE HTML document, all CSS inline in a `<style>` block. No external stylesheet, no script, no CDN. Inline the brand tokens:
-   - colors: Paper `#ffffff`, Ink `#0a0a0a`, Indigo `#1a0f6a`, Orange `#ff5a1f`, Solar `#ffd91a`, Cobalt `#1f4cff`, Paper-2 `#f4f4f0`, Mute `#8a8a8a`.
+   - colors, exactly as in `assets/brand-tokens.css`: Paper `#ffffff`, Ink `#0a0a0a`, Indigo `#1a0f6a`, Orange `#ff5a1f`, Solar `#ffd91a`, Cobalt `#1f4cff`; text shades Mute `#5e5e5e` and Dim `#8a8a8a`; callout Court `#ff7a3a`.
    - fonts: `font-family:'Inter Tight',system-ui,sans-serif` for everything, `'JetBrains Mono',ui-monospace,monospace` for every number. Brand fonts first, system fallback, so it stays self-contained.
 4. Header: an Indigo bar carrying the wordmark `CONVERSION / SYSTEM` (slash in Orange, the rest Paper), the descriptor `an AI agency` in small caps, the business name, and the snapshot date in JetBrains Mono.
 5. Receipts band (Ink background): the 3 or 4 headline KPIs as receipts. A receipt is a big JetBrains Mono number, a one-line verb-context, and the named source with its date (the ledger row `source` and `date`). Names or it did not happen. Show current against target.
