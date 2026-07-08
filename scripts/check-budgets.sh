@@ -18,7 +18,7 @@ done < <(find examples -name CLAUDE.md)
 # context docs (Company/*.md) <=150
 while IFS= read -r f; do
   lines=$(wc -l < "$f" | tr -d ' ')
-  if [ "$lines" -gt 150 ]; then echo "BUDGET WARN: context doc $f has $lines lines (max 150)"; fi
+  if [ "$lines" -gt 150 ]; then echo "BUDGET FAIL: context doc $f has $lines lines (max 150)"; fail=$((fail+1)); fi
 done < <(find examples -path '*/Company/*.md' -not -name CLAUDE.md)
 if [ "$fail" -gt 0 ]; then echo "Budget check FAILED."; exit 1; fi
 echo "Budget check passed."

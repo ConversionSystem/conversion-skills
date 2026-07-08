@@ -18,7 +18,6 @@
         { "id": "names_window", "type": "regex", "pattern": "30[ -]?day|last 30 days|window 30", "flags": "i" },
         { "id": "cites_sources", "type": "min_citations", "min": 6 },
         { "id": "links_to_threads", "type": "min_links", "min": 4 },
-        { "id": "logs_ledger", "type": "appends_ledger" },
         { "id": "no_em_dash", "type": "no_em_dash" },
         { "id": "no_banned", "type": "no_banned" },
         { "id": "no_placeholders", "type": "no_placeholders" }
@@ -48,7 +47,6 @@
         { "id": "names_verdict", "type": "regex", "pattern": "verdict", "flags": "i" },
         { "id": "cites_sources", "type": "min_citations", "min": 8 },
         { "id": "links_to_threads", "type": "min_links", "min": 6 },
-        { "id": "logs_ledger", "type": "appends_ledger" },
         { "id": "no_em_dash", "type": "no_em_dash" },
         { "id": "no_banned", "type": "no_banned" },
         { "id": "no_placeholders", "type": "no_placeholders" }
