@@ -12,6 +12,7 @@ Turn Pipeline data and a CRM export into a sourced read on who is closing, where
 - A quarter or month closed and you need a performance review backed by the actual deals.
 - A rep is underperforming and you want concrete coaching points, not a gut call.
 - You are prepping a one-on-one or a forecast and need to know where the pipeline leaks.
+- NOT for whole-pipeline health or a forecast (use `/pipeline-review`); this scores per-rep performance.
 
 ## Inputs
 - `Pipeline/` deal files (Solo and Team profiles), one record per deal with owner, stage, amount, open date, close date, and outcome.

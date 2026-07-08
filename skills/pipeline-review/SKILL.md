@@ -12,6 +12,7 @@ Assess the HEALTH of the pipeline (not just its data) and produce a forecast plu
 - A deal slipped, a quarter is closing, or coverage feels thin and you need a forecast you can trust.
 - You want to know where the leak is: which stage converts poorly, which deals are aging, where revenue is concentrated, and which sources are actually producing.
 - Run pipeline-update first if the data is stale; this skill reads, it does not refresh.
+- NOT for per-rep performance scoring (use `/sales-rep-analyzer`); this reads pipeline health and forecast.
 
 ## Inputs
 - `Pipeline/deals.md` · the deal list with stage, value, owner, source, and dates (the spine of the analysis).

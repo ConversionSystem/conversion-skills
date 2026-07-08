@@ -1,6 +1,6 @@
 ---
 name: optimizer
-description: Audits and hygiene-fixes a growing vault to keep it fast cheap and trustworthy run on a schedule like monthly when asked to optimize the vault audit structure clean up dead links check freshness enforce budgets verify the firewall or run a vault audit
+description: Audits and hygiene-fixes a growing vault to keep it fast, cheap, and trustworthy, run on a schedule like monthly, triggered by /optimizer, "optimize the vault", "audit structure", "clean up dead links", "check freshness", "enforce budgets", "verify the firewall", or "run a vault audit"
 ---
 
 # Conversion Optimizer

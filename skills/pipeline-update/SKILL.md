@@ -1,6 +1,6 @@
 ---
 name: pipeline-update
-description: Refreshes the sales pipeline from CRM exports call notes or user input by moving deal stages updating values and next steps adding prospects recomputing pipeline value and surfacing stalled deals when you say update the pipeline log a won deal or refresh deals
+description: Refreshes the sales pipeline from CRM exports, call notes, or user input by moving deal stages, updating values and next steps, adding prospects, recomputing pipeline value, and surfacing stalled deals, triggered by /pipeline-update, "update the pipeline", "log a won deal", or "refresh deals"
 ---
 
 # Pipeline Update

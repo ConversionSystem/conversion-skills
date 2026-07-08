@@ -12,6 +12,7 @@ Fan out across many sources, read them, verify the load-bearing claims, and writ
 - A claim, number, or vendor assertion needs verification against independent sources.
 - You are mapping a market, a competitor, or a topic and want sourced evidence, not vibes.
 - Do not use for single-source lookups or for anything where you already hold the answer in the vault. Check Memory/ and Company/ first.
+- NOT for verifying the claims in one existing document (use `/fact-checker`); this fans out to build a new multi-source brief.
 
 ## Inputs
 - The research question, refined to one sentence. If it is underspecified (no scope, no region, no timeframe), ask 2 or 3 narrowing questions first, then proceed with the tightened version.

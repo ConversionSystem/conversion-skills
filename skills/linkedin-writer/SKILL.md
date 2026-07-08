@@ -13,6 +13,7 @@ Turn one source (an idea, a lesson, a result, or an offer) into a hook-first Lin
 - A result or KPI move from Memory/kpi-ledger.md is post-worthy.
 - You want to announce or re-angle an offer from Company/offers.md.
 - You want a main post plus two variants to pick from or A/B over time.
+- NOT for a multi-platform batch of posts (use `/social-post`); this writes one LinkedIn post plus two variants.
 
 ## Inputs
 - The source: an idea string, a lesson line, a result, or an offer name.
