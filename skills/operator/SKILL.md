@@ -29,7 +29,7 @@ Phase 1 · Startup read-routine:
 4. Read the latest `Daily/YYYY-MM-DD.md` and the tail of `Memory/kpi-ledger.md` to establish yesterday's state and avoid duplicate work.
 
 Phase 2 · Pull from ENABLED connectors only, within budget:
-5. From `_system/connectors.md`, take only connectors marked enabled. Pull each category · meetings/transcripts, Slack, email, calendar, CRM, PM · strictly within its budget cap in `_system/config.md`.
+5. From `_system/connectors.md`, take only connectors with `status: active` (the connect skill's status vocabulary is {active, paused, draft, unavailable, revoked}). Pull each category · meetings/transcripts, Slack, email, calendar, CRM, PM · strictly within its budget cap in `_system/config.md`.
 6. When a category cap is hit, STOP that category cleanly and record `ran out of budget on {category}` in the synthesis. Never exceed a cap to "finish." Agency profile: never read across into a sibling `Clients/{slug}/`.
 
 Phase 3 · Synthesize the day:
@@ -64,7 +64,7 @@ Phase 6 · Draft-only for outbound:
 - Dedupe escalations against `_system/state/escalations.md` so the same issue never re-pings.
 
 ## Red flags
-- Pulling from a connector that is not marked enabled in `_system/connectors.md`, or pulling a category past its budget cap in `_system/config.md` to "finish it off."
+- Pulling from a connector whose `status` is not `active` in `_system/connectors.md`, or pulling a category past its budget cap in `_system/config.md` to "finish it off."
 - Writing a synthesis claim into the Daily with no transcript, message, or CRM record behind it, or appending a kpi-ledger row with a blank `source` or `confidence`.
 - Dumping decisions, metrics, or meeting notes inline in the Daily instead of routing them to `Memory/`, `Operations/`, or `Pipeline/`.
 - Editing, reordering, or back-filling an existing kpi-ledger row instead of appending a new one.
@@ -72,7 +72,7 @@ Phase 6 · Draft-only for outbound:
 - Guessing a client or contact for an ambiguous entity instead of dropping it in `Inbox/`, or (Agency) reading across into a sibling `Clients/{slug}/`.
 
 ## Verification
-- [ ] Every connector pulled was marked enabled in `_system/connectors.md`; no disabled source was touched.
+- [ ] Every connector pulled had `status: active` in `_system/connectors.md`; no paused, draft, unavailable, or revoked source was touched.
 - [ ] No category exceeded its cap; any stop is logged as `ran out of budget on {category}` in the synthesis.
 - [ ] Every synthesis claim traces to a specific pulled record (transcript, message, email, CRM/PM item); nothing asserted from memory.
 - [ ] Every kpi-ledger row was APPENDED with all columns filled, including `source` and `confidence` from {confirmed, reported, inferred, stale}; no prior row was edited.

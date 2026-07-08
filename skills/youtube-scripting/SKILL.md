@@ -13,7 +13,7 @@ Turns an approved outline into a complete, shootable script in the channel's voi
 - You are extending a content piece from beat sheet to finished script before a shoot.
 
 ## Inputs
-- The outline at `Content/{slug}-{date}/data/outline.md` (or a pasted outline if no file exists yet).
+- The outline at `Content/{slug}-{date}/final/outline.md` (or a pasted outline if no file exists yet).
 - The video brief at `Content/{slug}-{date}/brief.md` for goal, audience, length target, and call to action.
 - Voice reference: `Library/styles/brand-voice.md` (Solo/Team). Agency: the client's voice file under `Clients/{slug}/` or the project brief.
 - Optional: prior scripts in `Content/` to match cadence, recurring segments, and sign-off.
@@ -43,6 +43,6 @@ Turns an approved outline into a complete, shootable script in the channel's voi
 - Keep on-screen notes and b-roll cues visually distinct from spoken lines so an editor or host can scan the page fast.
 
 ## References
-- `Content/{slug}-{date}/data/outline.md`
+- `Content/{slug}-{date}/final/outline.md`
 - `Content/{slug}-{date}/brief.md`
 - `Library/styles/brand-voice.md`

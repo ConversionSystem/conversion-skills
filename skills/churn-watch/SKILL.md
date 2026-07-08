@@ -18,7 +18,7 @@ Sweep the active book of accounts for early warning signs of churn · usage drop
 - Agency: the ACTIVE client only · `Clients/{slug}/` (context, goals, meetings); never a sibling client.
 - KPI source: `Memory/kpi-ledger.md` (Solo/Team) OR `Clients/{slug}/goals.md` (Agency) · for missed goals, stale metrics, and current-vs-target gaps.
 - Recent `Operations/meetings/` notes (Solo/Team) or `Clients/{slug}/` meeting notes (Agency) · for last meaningful contact and open escalations.
-- `Operations/reviews/{prev-date}-churn-watch.md`, if one exists · the prior risk list, to show what changed since last watch.
+- The prior churn-watch report for this scope, if one exists (`Operations/reviews/{prev-date}-churn-watch.md` Solo/Team, `Clients/{slug}/reports/{prev-date}-churn-watch.md` Agency) · the prior risk list, to show what changed since last watch.
 - `_system/config.md` · the escalation contact for high-risk accounts.
 - `_system/rules.md` · routing, frontmatter, and Solo/Team vs Agency conventions.
 
@@ -28,7 +28,7 @@ Sweep the active book of accounts for early warning signs of churn · usage drop
 1. Determine profile and scope. Solo/Team: enumerate every file in `Pipeline/accounts/`. Agency: confirm the ACTIVE client slug, then operate only inside `Clients/{slug}/` · never read a sibling client.
 2. Read the ledger source for the scope: `Memory/kpi-ledger.md` (Solo/Team) or `Clients/{slug}/goals.md` (Agency). Note each tracked metric's latest `current`, `target`, `source`, and `confidence`. Never edit it.
 3. Read recent meeting notes for the scope (`Operations/meetings/` or `Clients/{slug}/`). Record each account's last meaningful contact date and any open or unresolved escalation.
-4. If a prior `Operations/reviews/{prev-date}-churn-watch.md` exists, load it so the new report can lead with what changed (newly at-risk, recovered, worsened).
+4. If a prior churn-watch report for this scope exists (`Operations/reviews/` Solo/Team, `Clients/{slug}/reports/` Agency), load it so the new report can lead with what changed (newly at-risk, recovered, worsened).
 
 ### Phase 2 · SCORE
 5. For each account, evaluate the churn signals and cite the evidence (path + date) behind each:
@@ -42,7 +42,7 @@ Sweep the active book of accounts for early warning signs of churn · usage drop
 8. Compute the roll-up: `at-risk-count` (high + medium) and `at-risk-value` (sum of those accounts' values), each tagged with its `source` and a `confidence`.
 
 ### Phase 3 · WRITE + ESCALATE
-9. Write the report to `Operations/reviews/{date}-churn-watch.md` with `generated: true` and universal frontmatter. Sections in order: CHANGE-SINCE-LAST (re-run only), RISK LIST (one table: `account | risk level | signals/evidence | recommended save play`), then HIGH-RISK CALLOUTS.
+9. Write the report with `generated: true` and universal frontmatter. Solo/Team writes `Operations/reviews/{date}-churn-watch.md`; Agency writes the active client's `Clients/{slug}/reports/{date}-churn-watch.md` (slug-scoped so per-client runs never collide, and the report stays inside the client's firewall). Sections in order: CHANGE-SINCE-LAST (re-run only), RISK LIST (one table: `account | risk level | signals/evidence | recommended save play`), then HIGH-RISK CALLOUTS.
 10. Append rows to the ledger source (`Memory/kpi-ledger.md` Solo/Team, or `Clients/{slug}/goals.md` Agency) for `at-risk-count` and `at-risk-value`, using the exact column order and a `confidence` from {confirmed, reported, inferred, stale}. Append only · never edit or reorder prior rows.
 11. Escalate every `high`-risk account to the contact in `_system/config.md`: surface the account, its signals, and the recommended save play as a flagged callout. Do not contact the customer.
 12. Append a one-line entry to today's `Daily/YYYY-MM-DD.md` noting the watch ran, the at-risk count/value, and the high-risk names.
