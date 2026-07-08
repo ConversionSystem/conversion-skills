@@ -54,7 +54,7 @@ Phase 3 · SILENT SCAFFOLD (write the locked taxonomy)
 12. Seed `Company/*` from confirmed answers and imports. Write only what is known · no bracket placeholders; omit empty sections entirely. One concept per file, kebab-case slugs, ISO dates.
 13. Seed `Memory/kpi-ledger.md` with the exact header row, then append the user's first baseline rows (each with `source` and `confidence`); use the top goal as the `target`.
 14. Create today's Daily note at `Daily/YYYY-MM-DD.md` (use the current date).
-15. Copy only the templates this profile needs from the plugin's templates into `Library/templates/` (e.g. daily note, KPI row, decision record, SOP, content brief; plus client and team templates for Agency/Team).
+15. Copy only the templates this profile needs from the plugin's templates into `Library/templates/` (e.g. daily note, KPI row, decision record, SOP; plus client and team templates for Agency/Team). Also seed `Library/styles/brand-voice.md` from the `brand-voice` template and `Company/brand.md` · every content, decision, and research skill reads this file first, so it must exist after setup.
 16. Put universal frontmatter on every `.md` written: `type`, `status`, `owner`, `date`, `reviewed`, `tags` (>=2), `confidential`, `source`, `generated`.
 
 Phase 4 · FIRST DELIVERABLE + REPORT CARD
@@ -79,7 +79,7 @@ Phase 4 · FIRST DELIVERABLE + REPORT CARD
 - Human-approval gates: never autonomously send external messages/email/DM, delete files, publish content, change pricing/offers, edit permissions, or contact clients. Any outbound is drafted `status:draft` and escalated to the contact in `_system/config.md`.
 - Existing-vault safety: never overwrite an existing vault; detect first, repair only missing pieces, confirm before writing.
 - Firewall (Agency): never read a sibling `Clients/{slug}/`; every client file is `confidential:true`. Ambiguous entity → file to `Inbox/`, never guess.
-- KPI ledger is APPEND-ONLY with exact columns `| date | metric | baseline | current | target | source | confidence |  note |`; `confidence` in {confirmed, reported, inferred, stale}. Never edit, reorder, or delete prior rows.
+- KPI ledger is APPEND-ONLY with exact columns `| date | metric | baseline | current | target | source | confidence | note |`; `confidence` in {confirmed, reported, inferred, stale}. Never edit, reorder, or delete prior rows.
 - Universal frontmatter on every `.md` (`type`, `status`, `owner`, `date`, `reviewed`, `tags` >=2, `confidential`, `source`, `generated`); `source` + `confidence` required on ledger rows and decision files.
 - Route every fact to its canonical home per the root router; one concept per file; kebab-case slugs; ISO dates.
 - Size budgets: root `CLAUDE.md` <=150 lines, folder `CLAUDE.md` <=60, context docs <=150.

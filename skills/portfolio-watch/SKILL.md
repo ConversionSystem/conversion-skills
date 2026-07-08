@@ -18,7 +18,7 @@ Aggregate the whole client book into a single owner-only health board · per-cli
 - `_system/permissions.md` · REQUIRED gate. Confirm the requester is `owner` with `clients: all` before reading across clients. If not owner, refuse and stop.
 - `Clients/{slug}/profile.md` for every client · name, status, plan, value/MRR, renewal date, owner-side lead.
 - `Clients/{slug}/goals.md` for every client · the per-client append-only ledger; read each tracked metric's latest `current`, `target`, `source`, `confidence`, and the prior row to compute trend.
-- `Clients/{slug}/` recent reports, especially the latest `Operations/reviews/{date}-churn-watch.md` written within that client's scope (if present) · to inherit risk signals rather than re-derive them.
+- `Clients/{slug}/` recent reports, especially the latest `Clients/{slug}/reports/{date}-churn-watch.md` for that client (if present) · to inherit risk signals rather than re-derive them.
 - `Operations/reviews/{prev-date}-portfolio.md`, if one exists · the prior board, so the new one can lead with what changed.
 - `_system/config.md` · firm context and the escalation contact.
 - `_system/rules.md` · routing, frontmatter, and Solo/Team vs Agency conventions.

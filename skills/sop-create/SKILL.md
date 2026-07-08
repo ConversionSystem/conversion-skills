@@ -15,7 +15,7 @@ Capture a process once and turn it into a clear, runnable SOP that someone new c
 
 ## Inputs
 - A described or observed process: paste a transcript, a chat log, a recording summary, or just talk through the steps.
-- Optional source material: an existing checklist, email thread, or a `Daily/YYYY-MM-DD.md` entry where the process happened.
+- Optional source material: an existing checklist, email thread, a `Daily/YYYY-MM-DD.md` entry where the process happened, or a captured process at `Operations/processes/{slug}.md` (the handoff from process-interviewer).
 - The owner of the process (a person, or a `Team/{person}/` if Team or Agency).
 - The trigger that should start this SOP (an event, a schedule, or a request).
 - The folder this SOP belongs to (which department or workflow it serves).
