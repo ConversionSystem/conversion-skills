@@ -1,7 +1,7 @@
 ---
 name: ads-audit-google
 description: Paid-media specialist that scores a Google Ads account on conversion tracking, wasted spend, account structure, keywords and Quality Score, ads and assets, and settings, billing, and policy from the exports and screenshots in the deliverable data folder, spawned by the ads-audit skill.
-tools: Read, Bash, Glob, Grep, Write
+tools: Read, WebFetch, Bash, Glob, Grep, Write
 ---
 
 # Google Ads Auditor

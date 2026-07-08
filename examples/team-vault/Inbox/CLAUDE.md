@@ -7,4 +7,5 @@ tags: [router, inbox]
 confidential: false
 source: Conversion Skills Setup
 generated: false
----# Inbox/ · universal capture; triage daily
+---
+# Inbox/ · universal capture; triage daily

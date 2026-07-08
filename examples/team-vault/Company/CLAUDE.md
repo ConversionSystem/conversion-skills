@@ -7,5 +7,6 @@ tags: [router, company]
 confidential: false
 source: Conversion Skills Setup
 generated: false
----# Company/ · local rules
+---
+# Company/ · local rules
 Purpose: identity + department charters under departments/.
