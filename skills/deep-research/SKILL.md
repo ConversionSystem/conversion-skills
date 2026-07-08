@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Run a multi-source research task, fan out, read sources, verify key claims, and write a cited report with per-claim confidence, for "deep research", "research this", "fact-check this topic", or "find sources on"
+description: Run a multi-source research task, fan out, read sources, verify key claims, and write a cited report with per-claim confidence, for "deep research", "research this", "fact-check this topic", or "find sources on". Run /deep-research.
 ---
 
 # Deep Research

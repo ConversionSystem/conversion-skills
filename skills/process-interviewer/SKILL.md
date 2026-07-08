@@ -1,6 +1,6 @@
 ---
 name: process-interviewer
-description: Interview the user step by step to capture how a process actually runs, then hand a clean process to sop-create, triggered by "interview me on this process", "document my workflow", or "capture this process"
+description: Interview the user step by step to capture how a process actually runs, then hand a clean process to sop-create, triggered by /process-interviewer, "interview me on this process", "document my workflow", or "capture this process"
 ---
 
 # Process Interviewer

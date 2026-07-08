@@ -1,6 +1,6 @@
 ---
 name: stitch
-description: Assemble a full page from sections and components in the right order with consistent transitions and a system that holds them together, run it when you say stitch the page, assemble the page, or put the sections together
+description: Assemble a full page from sections and components in the right order with consistent transitions and a system that holds them together, run it when you say /stitch, stitch the page, assemble the page, or put the sections together
 ---
 
 # Stitch

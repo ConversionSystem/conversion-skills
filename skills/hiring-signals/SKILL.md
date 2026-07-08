@@ -1,6 +1,6 @@
 ---
 name: hiring-signals
-description: Read a target or competitor's public careers page and ATS board as a strategic-intent signal, then return open roles, the ranked signals, the data-quality tier, and the sales hook, triggers on "hiring signals", "what are they hiring for", "read their careers page", "jobs as a signal", "are they expanding", "check their ATS board"
+description: Read a target or competitor's public careers page and ATS board as a strategic-intent signal, then return open roles, the ranked signals, the data-quality tier, and the sales hook, triggers on /hiring-signals, "hiring signals", "what are they hiring for", "read their careers page", "jobs as a signal", "are they expanding", "check their ATS board"
 ---
 
 # Hiring Signals

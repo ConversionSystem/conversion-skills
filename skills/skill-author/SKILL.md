@@ -1,6 +1,6 @@
 ---
 name: skill-author
-description: Author a new Conversion Skills skill or sharpen an existing one in the house style then run the gates, reads CONTRIBUTING.md, BRAND.md, and GLOSSARY.md for the rules and writes skills/{name}/SKILL.md · triggers on "write a skill", "author a skill", "new skill", "add a skill", "fix this skill", "sharpen this skill", "skill author".
+description: Author a new Conversion Skills skill or sharpen an existing one in the house style then run the gates, reads CONTRIBUTING.md, BRAND.md, and GLOSSARY.md for the rules and writes skills/{name}/SKILL.md · triggers on /skill-author, "write a skill", "author a skill", "new skill", "add a skill", "fix this skill", "sharpen this skill", "skill author".
 ---
 
 # Skill Author

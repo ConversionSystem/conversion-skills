@@ -1,6 +1,6 @@
 ---
 name: email-personalize
-description: Personalize one outbound email to a single prospect from their Pipeline profile, research, offers, and brand voice when asked to personalize an email, write a one-to-one cold email, or tailor outreach to a specific person
+description: Personalize one outbound email to a single prospect from their Pipeline profile, research, offers, and brand voice when asked to /email-personalize, personalize an email, write a one-to-one cold email, or tailor outreach to a specific person
 ---
 
 # Email Personalize

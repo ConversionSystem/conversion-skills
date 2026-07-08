@@ -1,6 +1,6 @@
 ---
 name: ads-meta
-description: Build or optimize Meta Ads with campaign structure, audience choices, creative formats, Advantage+ notes, and pixel or CAPI tracking checks, when you say "build Meta ads", "optimize Facebook ads", or "check my Meta tracking"
+description: Build or optimize Meta Ads with campaign structure, audience choices, creative formats, Advantage+ notes, and pixel or CAPI tracking checks, when you say /ads-meta, "build Meta ads", "optimize Facebook ads", or "check my Meta tracking"
 ---
 
 # Meta Ads

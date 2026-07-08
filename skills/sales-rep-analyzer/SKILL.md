@@ -1,6 +1,6 @@
 ---
 name: sales-rep-analyzer
-description: Analyze sales performance from Pipeline and a CRM export to surface conversion by stage and rep, cycle time, win rate, and coaching points when you ask to review sales reps, analyze the pipeline, or score rep performance
+description: Analyze sales performance from Pipeline and a CRM export to surface conversion by stage and rep, cycle time, win rate, and coaching points when you ask to /sales-rep-analyzer, review sales reps, analyze the pipeline, or score rep performance
 ---
 
 # Sales Rep Analyzer

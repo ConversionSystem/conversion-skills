@@ -1,6 +1,6 @@
 ---
 name: youtube-packaging
-description: Package a video for the click with title options, a thumbnail concept, and a description, tied to a click-through metric, when you say package this video, write a YouTube title, or design a thumbnail concept
+description: Package a video for the click with title options, a thumbnail concept, and a description, tied to a click-through metric, when you say /youtube-packaging, package this video, write a YouTube title, or design a thumbnail concept
 ---
 
 # YouTube Packaging

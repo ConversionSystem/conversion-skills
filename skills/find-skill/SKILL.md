@@ -1,6 +1,6 @@
 ---
 name: find-skill
-description: Map a plain-English goal to the right Conversion Skill across the full catalog, match by what the skill does not just keyword, return the best one to three with their exact commands, triggers which skill do I use, find a skill, what command for this, how do I do X here, is there a skill for
+description: Map a plain-English goal to the right Conversion Skill across the full catalog, match by what the skill does not just keyword, return the best one to three with their exact commands, triggers which skill do I use, find a skill, what command for this, how do I do X here, is there a skill for. Run /find-skill.
 ---
 
 # Find Skill

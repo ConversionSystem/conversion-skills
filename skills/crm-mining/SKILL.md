@@ -1,6 +1,6 @@
 ---
 name: crm-mining
-description: Mine the pipeline and CRM export for stalled deals, dormant accounts, upsell and expansion candidates, and cold prospects, then produce a prioritized revival action list · triggers on "mine the CRM", "find hidden opportunities", "revive stalled deals", "dormant accounts", "upsell candidates", "what deals went cold", "CRM cleanup"
+description: Mine the pipeline and CRM export for stalled deals, dormant accounts, upsell and expansion candidates, and cold prospects, then produce a prioritized revival action list · triggers on /crm-mining, "mine the CRM", "find hidden opportunities", "revive stalled deals", "dormant accounts", "upsell candidates", "what deals went cold", "CRM cleanup"
 ---
 
 # CRM Mining

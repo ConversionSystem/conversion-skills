@@ -1,6 +1,6 @@
 ---
 name: customer-onboarding
-description: Builds a dated onboarding plan and checklist that gets a new customer or client to first value fast and sets the first success metric as a ledger target · triggered by "onboard this customer", "create an onboarding plan", "new client onboarding", "kickoff plan", or "get them to first value"
+description: Builds a dated onboarding plan and checklist that gets a new customer or client to first value fast and sets the first success metric as a ledger target · triggered by /customer-onboarding, "onboard this customer", "create an onboarding plan", "new client onboarding", "kickoff plan", or "get them to first value"
 ---
 
 # Customer Onboarding

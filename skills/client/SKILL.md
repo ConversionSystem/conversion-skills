@@ -1,6 +1,6 @@
 ---
 name: client
-description: Manage firewalled per-client agency workspaces under Clients/{slug}/ · onboard a new client, pull a strategist brief, log a client meeting, draft a deliverable, build a client report, run a health check, or archive and offboard. Triggers on phrases like onboard client, new client, client brief, log client meeting, draft for client, client report, client health, offboard client, archive client.
+description: Manage firewalled per-client agency workspaces under Clients/{slug}/ · onboard a new client, pull a strategist brief, log a client meeting, draft a deliverable, build a client report, run a health check, or archive and offboard. Triggers on /client, phrases like onboard client, new client, client brief, log client meeting, draft for client, client report, client health, offboard client, archive client.
 ---
 
 # Conversion Client OS

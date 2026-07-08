@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Save the thread so the next session or a teammate picks up cleanly, captures the next goal and points at canonical vault files by path, triggers hand off, handoff, continue in a fresh session, save context for the next session, brief the next operator
+description: Save the thread so the next session or a teammate picks up cleanly, captures the next goal and points at canonical vault files by path, triggers hand off, handoff, continue in a fresh session, save context for the next session, brief the next operator. Run /handoff.
 ---
 
 # Handoff

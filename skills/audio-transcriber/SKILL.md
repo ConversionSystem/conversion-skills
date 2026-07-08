@@ -1,6 +1,6 @@
 ---
 name: audio-transcriber
-description: Transcribe an audio or video file into clean text then route it, sending a meeting to Operations/meetings/ with decisions, actions, and metrics pulled out, when asked to transcribe a recording, turn audio into notes, or write up a meeting
+description: Transcribe an audio or video file into clean text then route it, sending a meeting to Operations/meetings/ with decisions, actions, and metrics pulled out, when asked to /audio-transcriber, transcribe a recording, turn audio into notes, or write up a meeting
 ---
 
 # Audio Transcriber

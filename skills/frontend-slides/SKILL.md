@@ -1,6 +1,6 @@
 ---
 name: frontend-slides
-description: Builds a self-contained HTML slide deck in the Conversion System brand from a narrative or source doc, one idea per slide, numbers in JetBrains Mono, and writes it as a draft when you say make slides, build a deck, turn this into a presentation, slide deck, or present this.
+description: Builds a self-contained HTML slide deck in the Conversion System brand from a narrative or source doc, one idea per slide, numbers in JetBrains Mono, and writes it as a draft when you say /frontend-slides, make slides, build a deck, turn this into a presentation, slide deck, or present this.
 ---
 
 # Frontend Slides

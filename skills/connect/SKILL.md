@@ -1,6 +1,6 @@
 ---
 name: connect
-description: Connector layer that registers external tools, ingests inbound data into canonical homes, serves the vault to external agents within scope, audits every external read and write, and degrades gracefully when a connector is down · invoke for connect a tool, register a connector, ingest meetings or chat or email or CRM or calendar, serve the vault, token scope, MCP bus, connector offline, or audit external access.
+description: Connector layer that registers external tools, ingests inbound data into canonical homes, serves the vault to external agents within scope, audits every external read and write, and degrades gracefully when a connector is down · invoke for connect a tool, register a connector, ingest meetings or chat or email or CRM or calendar, serve the vault, token scope, MCP bus, connector offline, or audit external access. Run /connect.
 ---
 # Conversion MCP / Connector Layer
 Our own clean-room I/O bus that lets AI tools and agents read and write the OS across tools, workflows, and autonomous routines.

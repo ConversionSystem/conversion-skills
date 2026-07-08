@@ -1,6 +1,6 @@
 ---
 name: soft-ui
-description: Draft a soft UI design spec with gentle depth, rounded forms, calm color, and a sample layout when you say make it soft, soften the UI, or neumorphic design
+description: Draft a soft UI design spec with gentle depth, rounded forms, calm color, and a sample layout when you say /soft-ui, make it soft, soften the UI, or neumorphic design
 ---
 
 # Soft UI

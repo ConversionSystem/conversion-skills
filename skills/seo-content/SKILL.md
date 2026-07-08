@@ -1,6 +1,6 @@
 ---
 name: seo-content
-description: Write or optimize a content piece for a target query and its search intent with structure, depth, internal links, and a schema suggestion, triggered by "write SEO content", "optimize this article for", "rank for this keyword", or "match search intent"
+description: Write or optimize a content piece for a target query and its search intent with structure, depth, internal links, and a schema suggestion, triggered by /seo-content, "write SEO content", "optimize this article for", "rank for this keyword", or "match search intent"
 ---
 
 # SEO Content

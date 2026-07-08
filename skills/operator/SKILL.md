@@ -1,6 +1,6 @@
 ---
 name: operator
-description: Daily autonomous operator that reads the OS, pulls enabled connectors within budget, synthesizes the day into the Daily note, routes durable facts to canonical homes, and escalates human decisions · triggers include run the operator, daily run, sync my day, catch me up, and schedule the operator.
+description: Daily autonomous operator that reads the OS, pulls enabled connectors within budget, synthesizes the day into the Daily note, routes durable facts to canonical homes, and escalates human decisions · triggers include /operator, run the operator, daily run, sync my day, catch me up, and schedule the operator.
 ---
 
 # Conversion Operator

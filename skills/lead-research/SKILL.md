@@ -1,6 +1,6 @@
 ---
 name: lead-research
-description: Research a target account or prospect from public sources and write a fit-scored profile with outreach hooks, triggered by "research this lead", "research this account", "look up this prospect", "build a prospect profile", or "who are they and how do we get in"
+description: Research a target account or prospect from public sources and write a fit-scored profile with outreach hooks, triggered by /lead-research, "research this lead", "research this account", "look up this prospect", "build a prospect profile", or "who are they and how do we get in"
 ---
 
 # Lead Research

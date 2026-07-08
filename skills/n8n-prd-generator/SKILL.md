@@ -1,6 +1,6 @@
 ---
 name: n8n-prd-generator
-description: Write a product requirements doc for one n8n automation covering the job, trigger, steps, data, guardrails, and success metric, saved as a draft brief when you say write an n8n PRD, spec an automation, plan an n8n workflow, or document this automation before I build it
+description: Write a product requirements doc for one n8n automation covering the job, trigger, steps, data, guardrails, and success metric, saved as a draft brief when you say /n8n-prd-generator, write an n8n PRD, spec an automation, plan an n8n workflow, or document this automation before I build it
 ---
 
 # n8n PRD

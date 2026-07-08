@@ -1,6 +1,6 @@
 ---
 name: repurpose
-description: Take one source asset and spin it into N derivative formats in brand voice as channel-labeled drafts you ship yourself, each noting the top-of-funnel metric it serves, when you say repurpose this, turn this into posts and an email, atomize this newsletter, or make derivatives from this asset
+description: Take one source asset and spin it into N derivative formats in brand voice as channel-labeled drafts you ship yourself, each noting the top-of-funnel metric it serves, when you say /repurpose, repurpose this, turn this into posts and an email, atomize this newsletter, or make derivatives from this asset
 ---
 
 # Repurpose

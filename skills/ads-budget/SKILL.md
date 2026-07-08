@@ -1,6 +1,6 @@
 ---
 name: ads-budget
-description: Allocate and pace ad budget across campaigns by return, find waste, shift spend to winners, and set a weekly pacing plan, run when asked to "allocate budget", "pace spend", "where is my ad budget leaking", or "rebalance campaigns"
+description: Allocate and pace ad budget across campaigns by return, find waste, shift spend to winners, and set a weekly pacing plan, run when asked to /ads-budget, "allocate budget", "pace spend", "where is my ad budget leaking", or "rebalance campaigns"
 ---
 
 # Ad Budget

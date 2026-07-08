@@ -1,6 +1,6 @@
 ---
 name: pipeline-review
-description: Diagnose sales pipeline health (coverage, conversion, aging, weighted forecast, concentration, source mix) and recommend the highest-leverage actions when you ask to review the pipeline, check pipeline health, forecast the quarter, or find where deals are stalling.
+description: Diagnose sales pipeline health (coverage, conversion, aging, weighted forecast, concentration, source mix) and recommend the highest-leverage actions when you ask to /pipeline-review, review the pipeline, check pipeline health, forecast the quarter, or find where deals are stalling.
 ---
 
 # Pipeline Review

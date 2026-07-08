@@ -1,6 +1,6 @@
 ---
 name: minimalist-ui
-description: Draft a minimalist UI design spec with restraint rules, type scale, spacing, color set, and a sample layout, when you say design a clean UI, minimalist interface, or build a quiet UI spec
+description: Draft a minimalist UI design spec with restraint rules, type scale, spacing, color set, and a sample layout, when you say /minimalist-ui, design a clean UI, minimalist interface, or build a quiet UI spec
 ---
 
 # Minimalist UI

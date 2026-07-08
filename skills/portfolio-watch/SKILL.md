@@ -1,6 +1,6 @@
 ---
 name: portfolio-watch
-description: Owner-only agency roll-up that aggregates every client's health, trend, risk, and renewal into one portfolio board · run when the owner says portfolio watch, how's the whole book doing, client health board, which accounts are at risk across all clients, renewal radar, or give me the agency overview.
+description: Owner-only agency roll-up that aggregates every client's health, trend, risk, and renewal into one portfolio board · run when /portfolio-watch, the owner says portfolio watch, how's the whole book doing, client health board, which accounts are at risk across all clients, renewal radar, or give me the agency overview.
 
 ---
 

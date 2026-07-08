@@ -1,6 +1,6 @@
 ---
 name: seo-competitor-pages
-description: Find and dissect the pages that rank for your target queries and write a beat-each-one plan, triggers include "competitor pages", "who outranks me", "SERP analysis", "how to beat the top result"
+description: Find and dissect the pages that rank for your target queries and write a beat-each-one plan, triggers include /seo-competitor-pages, "competitor pages", "who outranks me", "SERP analysis", "how to beat the top result"
 ---
 # SEO Competitor Pages
 

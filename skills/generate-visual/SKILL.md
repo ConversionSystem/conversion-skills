@@ -1,6 +1,6 @@
 ---
 name: generate-visual
-description: Build an image prompt from your brand voice and use case then generate it through a registered image connector or hand back a precise prompt and brief, triggered by "generate visual", "make an image", "create a graphic", or "draft a hero image"
+description: Build an image prompt from your brand voice and use case then generate it through a registered image connector or hand back a precise prompt and brief, triggered by /generate-visual, "generate visual", "make an image", "create a graphic", or "draft a hero image"
 ---
 
 # Generate Visual

@@ -1,6 +1,6 @@
 ---
 name: output-enforcement
-description: Check a design or content output against a written standard and pass or fail each rule with the exact fix, triggers on "enforce the brand", "QA this output", "check against spec", "does this pass"
+description: Check a design or content output against a written standard and pass or fail each rule with the exact fix, triggers on /output-enforcement, "enforce the brand", "QA this output", "check against spec", "does this pass"
 ---
 
 # Output Enforcement

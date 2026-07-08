@@ -1,6 +1,6 @@
 ---
 name: copy-optimize
-description: Optimization loop that improves one piece of marketing copy by generating variants, scoring each against a rubric, refuting any claim with the judge, and revising until the top score plateaus, triggers copy optimize, optimize this headline, improve this subject line, tighten this CTA, make this hero stronger
+description: Optimization loop that improves one piece of marketing copy by generating variants, scoring each against a rubric, refuting any claim with the judge, and revising until the top score plateaus, triggers copy optimize, optimize this headline, improve this subject line, tighten this CTA, make this hero stronger. Run /copy-optimize.
 ---
 
 # Copy Optimize

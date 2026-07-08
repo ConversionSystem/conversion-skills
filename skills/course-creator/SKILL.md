@@ -1,6 +1,6 @@
 ---
 name: course-creator
-description: Builds a course from a topic and audience into the outcome, module map, per-lesson objectives, and the assets each lesson needs, triggered by "create a course", "course creator", "build a curriculum", or "turn this into a course"
+description: Builds a course from a topic and audience into the outcome, module map, per-lesson objectives, and the assets each lesson needs, triggered by /course-creator, "create a course", "course creator", "build a curriculum", or "turn this into a course"
 ---
 
 # Course Creator

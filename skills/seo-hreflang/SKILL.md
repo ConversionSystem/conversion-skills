@@ -1,6 +1,6 @@
 ---
 name: seo-hreflang
-description: Plans and drafts hreflang annotations for an international site, building the language-region map, the paste-ready tags, and a validation checklist, when you say add hreflang, international SEO tags, set up language targeting, fix duplicate-language ranking, or map locales for this site
+description: Plans and drafts hreflang annotations for an international site, building the language-region map, the paste-ready tags, and a validation checklist, when you say /seo-hreflang, add hreflang, international SEO tags, set up language targeting, fix duplicate-language ranking, or map locales for this site
 ---
 
 # SEO Hreflang

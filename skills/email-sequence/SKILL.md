@@ -1,6 +1,6 @@
 ---
 name: email-sequence
-description: Draft a 3-6 email outbound or nurture sequence from offers, ICP, and brand voice when asked to write an email sequence, cold outreach drip, or nurture flow
+description: Draft a 3-6 email outbound or nurture sequence from offers, ICP, and brand voice when asked to /email-sequence, write an email sequence, cold outreach drip, or nurture flow
 ---
 
 # Email Sequence

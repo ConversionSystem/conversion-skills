@@ -1,6 +1,6 @@
 ---
 name: ads-youtube
-description: Plan YouTube video ad campaigns with in-stream, in-feed, and Shorts formats, targeting, a five-second hook, and an ad sequence, draft only. Triggers on "YouTube ads", "video ad plan", "in-stream ads", "Shorts ads".
+description: Plan YouTube video ad campaigns with in-stream, in-feed, and Shorts formats, targeting, a five-second hook, and an ad sequence, draft only. Triggers on /ads-youtube, "YouTube ads", "video ad plan", "in-stream ads", "Shorts ads".
 ---
 
 # YouTube Ads

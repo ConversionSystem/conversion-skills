@@ -1,6 +1,6 @@
 ---
 name: mcp-builder
-description: Scaffold a runnable MCP server from a described capability with typed tools, transport, and skeleton code, triggered by "build an MCP", "scaffold MCP server", or "wrap this API as a tool"
+description: Scaffold a runnable MCP server from a described capability with typed tools, transport, and skeleton code, triggered by /mcp-builder, "build an MCP", "scaffold MCP server", or "wrap this API as a tool"
 ---
 
 # MCP Builder

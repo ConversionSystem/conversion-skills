@@ -1,6 +1,6 @@
 ---
 name: ads-audit
-description: Audit a paid-ads account or set of campaigns for waste and lift from a CSV export or a described setup, producing a prioritized findings report · triggers on "audit my ads", "ads audit", "Google Ads audit", "Meta ads audit", "LinkedIn ads audit", "where am I wasting ad spend", "why is my ROAS low".
+description: Audit a paid-ads account or set of campaigns for waste and lift from a CSV export or a described setup, producing a prioritized findings report · triggers on /ads-audit, "audit my ads", "ads audit", "Google Ads audit", "Meta ads audit", "LinkedIn ads audit", "where am I wasting ad spend", "why is my ROAS low".
 ---
 
 # Ads Audit

@@ -1,6 +1,6 @@
 ---
 name: case-study
-description: Turns a real measured win into a draft case study by pulling outcome numbers from the KPI ledger and structuring situation, what we did, outcome, and a quote placeholder · triggered by "write a case study", "turn this result into a case study", or "draft a case study from the ledger"
+description: Turns a real measured win into a draft case study by pulling outcome numbers from the KPI ledger and structuring situation, what we did, outcome, and a quote placeholder · triggered by /case-study, "write a case study", "turn this result into a case study", or "draft a case study from the ledger"
 ---
 
 # Case Study

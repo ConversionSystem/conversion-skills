@@ -1,6 +1,6 @@
 ---
 name: testimonial
-description: Drafts a personalized testimonial or review request to a happy customer and assembles received testimonials into reusable social proof, triggered by "request a testimonial", "ask for a review", "collect social proof", or "add this testimonial to the swipe file"
+description: Drafts a personalized testimonial or review request to a happy customer and assembles received testimonials into reusable social proof, triggered by /testimonial, "request a testimonial", "ask for a review", "collect social proof", or "add this testimonial to the swipe file"
 ---
 
 # Testimonial
