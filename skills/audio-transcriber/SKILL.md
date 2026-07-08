@@ -11,6 +11,7 @@ Turn a recording into clean, readable text, then route it to its canonical home.
 - The user asks to "transcribe this recording", "turn this audio into text", "write up this meeting", "get notes from this call", or "clean up this transcript".
 - A meeting, interview, voice memo, or call recording exists as a file (or a raw transcript) and needs to become usable, routed text.
 - Use this when the source is spoken audio or video. For a written rough draft that just needs polishing, use a content or editing skill instead.
+- NOT for structuring an already-written meeting transcript into a filed record (use `/meeting-capture`); this turns raw spoken audio or video into text first.
 
 ## Inputs
 - The source: an audio or video file path, OR a provided transcript file (raw text or .vtt/.srt). One is required.

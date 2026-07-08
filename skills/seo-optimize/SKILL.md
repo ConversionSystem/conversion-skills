@@ -11,6 +11,7 @@ Take one specific page and one target query, and produce an improved on-page dra
 - You have a live (or drafted) page and a single target query you want it to rank for, and you want concrete on-page improvements.
 - Triggers: "optimize this page for {query}", "improve SEO on {url}", "rank this page for {keyword}", "on-page SEO for {page}", "fix the title and meta on {page}".
 - Use this for a single page against a single primary query. For a whole-site or multi-page audit, use the audit skill instead.
+- NOT for drafting a brand-new content piece from a query (use `/seo-content`); this reworks an existing page against one query.
 
 ## Inputs
 - Target page: a URL, or a path to an existing draft (e.g. a `Content/{slug}-{date}/final/` page or a `Projects/{slug}/final/` page).

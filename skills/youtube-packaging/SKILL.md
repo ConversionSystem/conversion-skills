@@ -11,6 +11,7 @@ Turn a finished or planned video into a package built for the click. Title optio
 - A video is scripted, edited, or planned and needs a title, thumbnail, and description before publish.
 - An older video underperforms on click-through rate and you want a repackage to test.
 - You are batching packaging for several videos and want each one tied to a measurable click target.
+- NOT for a large set of title-only options to A/B (use `/title-generation`); this packages one chosen video end to end.
 
 ## Inputs
 - Topic, working title, and the core promise of the video (the one thing a viewer gets).

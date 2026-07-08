@@ -10,6 +10,7 @@ Pull the pages ranking for your target queries, score their intent coverage, dep
 - You picked target queries (from `/seo-plan` or a keyword list) and need to know who you are up against.
 - A page stalled on page two and you want to see what the top results do differently.
 - Before drafting a new page, so the brief reflects what already ranks instead of a guess.
+- NOT for a domain-level competitive baseline (use `/seo-compare`); this dissects the pages ranking for your target queries.
 
 ## Inputs
 - 1 to 10 target queries. Pull from `Projects/{slug}/brief.md`, a `/seo-plan` output, or ask the user.
