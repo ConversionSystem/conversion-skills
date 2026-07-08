@@ -89,4 +89,4 @@ Read a target, competitor, or account's public careers page and ATS board as a s
 - `Company/competitors.md` · prior notes on a tracked rival.
 - `_system/connectors.md` · registry of OPTIONAL board APIs or crawlers (none required).
 - `Memory/kpi-ledger.md` (Agency: `Clients/{slug}/goals.md`) · append-only KPI ledger.
-- `_system/agents/judge.md` · optional refutation pass on the ranked signals before handing off.
+- `agents/judge.md` · optional refutation pass on the ranked signals before handing off.

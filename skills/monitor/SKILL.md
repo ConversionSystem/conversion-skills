@@ -84,6 +84,6 @@ This skill does not invent a new check. It wraps an existing one, stores its res
 ## References
 - `trend-scan`, `portfolio-watch`, `churn-watch`, `ads-competitor`, `pipeline-review` · the five watches this skill can wrap; it runs one of them, never a new check.
 - `/schedule` (or the host cron) · the cadence layer that fires this monitor on an interval. Monitor supplies the diff; schedule supplies the clock.
-- `_system/agents/judge.md` · optional refutation pass on the classified deltas before drafting the alert, to cut any delta whose evidence does not hold.
+- `agents/judge.md` · optional refutation pass on the classified deltas before drafting the alert, to cut any delta whose evidence does not hold.
 - `Memory/kpi-ledger.md` (Agency: `Clients/{slug}/goals.md`) · the append-only ledger for moved metrics, columns `| date | metric | baseline | current | target | source | confidence | note |`.
 - `_system/connectors.md` · optional connectors, only those the wrapped watch already uses; the monitor adds none.

@@ -1,10 +1,9 @@
-Conversion OS
+Conversion Skills
 Copyright (c) 2026 Conversion System
 
-Conversion OS is an original work by Conversion System. Every skill, template,
-router, script, and example vault in this repository was authored from scratch.
-No third-party source code is included, so no third-party attribution is owed.
+Conversion Skills is published by Conversion System. The skills, templates,
+routers, scripts, and example vaults in this repository are built for the
+Conversion Skills vault architecture and brand.
 
-The gates in scripts/ keep it that way. lint-cleanroom.sh fails the build if a
-foreign product name appears on the shipped surface. check-brand.sh enforces the
-Conversion System brand.
+The gates in scripts/ enforce the Conversion System brand (check-brand.sh) and
+keep foreign product names off the shipped surface (lint-cleanroom.sh).

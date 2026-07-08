@@ -7,7 +7,7 @@ Commands:
   score <skill> <file>  run the deterministic auto-checks on a recorded skill output, append a row to the scorecard.
 
 The auto-checks catch structural quality drift for free. The judge dimensions are subjective and
-are scored by a person or by the judge agent (_system/agents/judge.md). See docs/eval.md for the method.
+are scored by a person or by the judge agent (agents/judge.md). See docs/eval.md for the method.
 """
 import json, glob, os, re, sys
 from datetime import date

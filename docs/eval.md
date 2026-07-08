@@ -22,7 +22,7 @@ There are two scoring layers.
 
 2. Judge dimensions. The subjective axes (specificity, prioritization, evidence, actionability,
    coverage, and the like) are scored 0 to 5 by a person or by the judge agent at
-   `_system/agents/judge.md`. This is manual by default. Run it when you change a heavy skill or
+   `agents/judge.md`. This is manual by default. Run it when you change a heavy skill or
    before a release, not on every commit.
 
 ## Running an eval

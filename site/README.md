@@ -6,7 +6,7 @@ One self-contained page. No build step, no framework, no dependency. Brand: Inte
 Open `index.html` in a browser. Fonts load from Google Fonts; offline it falls back to system fonts.
 
 ## Deploy
-- GitHub Pages: serve from the `v2` branch, the `/site` folder.
+- GitHub Pages: serve from the `main` branch, the `/site` folder.
 - Vercel or Netlify: point at this folder, no build command, output `.`.
 - Any static host: upload `index.html`.
 
