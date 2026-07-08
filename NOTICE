@@ -2,8 +2,10 @@ Conversion Skills
 Copyright (c) 2026 Conversion System
 
 Conversion Skills is published by Conversion System. The skills, templates,
-routers, scripts, and example vaults in this repository are built for the
-Conversion Skills vault architecture and brand.
+routers, scripts, and example vaults in this repository are its own expression,
+written for the Conversion Skills vault architecture and brand. Where a skill
+covers a technique common across the design and AI-tooling community, it
+implements that technique in its own tokens, structure, and copy.
 
 The gates in scripts/ enforce the Conversion System brand (check-brand.sh) and
 keep foreign product names off the shipped surface (lint-cleanroom.sh).

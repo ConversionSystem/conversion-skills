@@ -21,11 +21,11 @@ Draft a brutalist interface spec: raw structure, monospace plus heavy sans type,
 
 ## Process
 1. Read `Company/brand.md` and `Library/styles/brand-voice.md`. If either is missing, note it and proceed with defaults.
-2. Confirm the mode. `print` = matte off-white background (#F4F4F0), carbon ink text (#0A0A0A), one hazard-red accent (#E61919). `terminal` = near-black background (#0A0A0A, not pure black), phosphor text (#EAEAEA), same single red accent.
-3. Set type. Macro headers use a heavy neo-grotesque (Archivo Black, Inter Black) at fluid scale `clamp(4rem, 10vw, 14rem)`, tracking -0.04em, line-height 0.9, uppercase. Micro data uses a monospace (JetBrains Mono, IBM Plex Mono) at 11-14px, tracking 0.06em, uppercase, for all metadata, nav, IDs, and units.
-4. Set structure. CSS Grid only. Razor lines via `display: grid; gap: 1px;` with contrasting parent and child backgrounds. Borders are 1px or 2px solid. Border-radius is exactly 0 everywhere. Full-width rules segregate zones.
-5. Set markers. Frame data with ASCII brackets (`[ STATUS ]`), directional glyphs (`>>>`, `///`), registration marks as geometric units, and short fixed strings (`REV 2.6`, `UNIT D-01`) to read as active machinery.
-6. Set texture, optional. Terminal mode may add scanlines via `repeating-linear-gradient`. Either mode may add a low-opacity SVG grain on the root. Keep it subtle. No gradients, no soft shadows, no translucency.
+2. Confirm the mode. `print` = unbleached-stock substrate (#ECE6D8), soot-black text (#15130F), one flare-red accent (#DA2818). `terminal` = dead-glass substrate (#0B0C0B, never pure black), grey-green phosphor text (#CDD6C8), the same single flare-red accent.
+3. Set type. Macro headers use a heavy wide grotesque (Space Grotesk 700, Archivo Expanded, or the platform's heaviest sans) at fluid scale `clamp(3.25rem, 9vw, 11rem)`, tracking -0.03em, line-height 0.92, uppercase. Micro data uses a monospace (Space Mono, DM Mono, Fragment Mono) at 11-13px, tracking 0.09em, uppercase, for all metadata, nav, IDs, and units.
+4. Set structure. CSS Grid only. Hairline dividers come from a 1px grid gap over a darker parent fill, so the background shows through as the rule with no border declarations. Explicit borders are 1px or 2px solid. Border-radius is exactly 0 everywhere. Full-width rules segregate zones.
+5. Set markers. Frame data with ASCII brackets (`[ STATUS ]`), a consistent arrow or section glyph (`»`, `§`), registration ticks as small geometric units, and short fixed label strings (`BUILD 07`, `NODE C-12`) so the surface reads as live machinery.
+6. Set texture, optional. Terminal mode may layer faint scanlines from a 2px `repeating-linear-gradient`. Either mode may add a low-alpha noise texture on the root. Keep both near-invisible. No gradients as fills, no soft shadows, no translucency.
 7. Build one sample layout that uses every token: header band with oversized numeral, a 12-column grid, one dense monospace data block, one full-width rule, and a red accent on exactly one vital element.
 8. Write the spec and the sample to `Projects/{slug}/` as drafts. Stamp DRAFT at the top.
 
@@ -38,7 +38,7 @@ Draft a brutalist interface spec: raw structure, monospace plus heavy sans type,
 ## Guardrails
 - DRAFT-ONLY. Nothing here ships or publishes without human review.
 - Pick ONE mode and ONE substrate per surface. No mixing light and dark, no mixing print and terminal.
-- Red (#E61919) is the only accent. Use it on vital data, structural rules, or strike-throughs, nowhere else.
+- Red (#DA2818) is the only accent. Use it on vital data, structural rules, or strike-throughs, nowhere else.
 - No gradients, no rounded corners, no drop shadows, no translucency. Corners stay at 90 degrees.
 - Voice follows `Library/styles/brand-voice.md`. Numbers over adjectives, verbs over nouns.
 - PROVENANCE: cite any metric you record. Never invent numbers for the ledger.
@@ -47,4 +47,4 @@ Draft a brutalist interface spec: raw structure, monospace plus heavy sans type,
 ## References
 - `Company/brand.md`
 - `Library/styles/brand-voice.md`
-- `_system/rules`
+- `_system/rules.md`
