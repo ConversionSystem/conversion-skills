@@ -15,7 +15,7 @@ Audit and rewrite the images on a page (or a whole set) so search and assistive 
 - You want product or article images eligible for image results and rich previews.
 - A re-run to chart how many images got fixed since the last pass.
 
-Pairs with `/seo-audit` (which flags image issues) and `/seo-page` (on-page work where images live).
+Pairs with `/seo-audit` (which flags image issues) and `/seo-optimize` (on-page work where images live).
 
 ## Inputs
 

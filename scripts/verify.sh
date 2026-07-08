@@ -16,6 +16,9 @@ echo "== counts: skill and gate counts consistent across shipped surfaces =="
 echo "== paths: agency vault paths follow the client canon =="
 "$ROOT/scripts/check-paths.sh"
 
+echo "== refs: every /command in a skill body resolves =="
+"$ROOT/scripts/check-refs.sh"
+
 echo "== agents validate =="
 python3 - <<'PY'
 import glob, sys
