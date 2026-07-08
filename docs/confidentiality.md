@@ -10,7 +10,7 @@ Each client lives in `Clients/{slug}/`, and every file there is `confidential: t
 - Ambiguous items go to `Inbox/` for a human to route. Never guessed into a client folder.
 - Client deliverables use the client's voice, never the agency's.
 
-`scripts/check-firewall.sh` enforces this. It fails the build if any client file references a sibling client, or if confidential client material appears outside a `Clients/` workspace. In test V4 a planted cross-client reference was caught and removed.
+`scripts/check-firewall.sh` enforces this. It fails the build if any client file references a sibling client, or if confidential client material appears outside a `Clients/` workspace. `scripts/test-firewall.sh` (run by CI on every push) makes that reproducible: it plants a cross-client reference in a throwaway vault and confirms the firewall catches it, then confirms a clean vault passes.
 
 ## Permissions are layered, and labelled honestly
 1. AI scoping. `Team/{person}/access.md` and `_system/permissions.md` control what the AI loads for a given person.
