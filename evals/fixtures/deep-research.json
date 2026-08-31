@@ -10,7 +10,8 @@
         "tags every claim high, medium, or low confidence with a one-line reason, and flags low-confidence or unverified claims rather than hiding them",
         "shows the adversarial check: load-bearing claims were tested against independent sources, not three echoes of one press release",
         "covers the question from several angles, definition, current state, numbers, counter-evidence, and closes with open questions and gaps",
-        "draws on many distinct sources across different domains, not two or three"
+        "draws on many distinct sources across different domains, not two or three",
+        "attributes no claim to a URL the run did not itself fetch: a judge fetching every cited page must find every cited number on it, and search-snippet figures must not appear wearing a result URL"
       ],
       "auto_checks": [
         { "id": "many_sources", "type": "min_citations", "min": 8 },

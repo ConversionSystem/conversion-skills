@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-08-31 (deep-research hardened)
+
+The skill whose eval measured a real method failure gets the fix written into its contract.
+
+- The judge's finding on the first deep-research run: four numbers attributed to pages that do not contain them, written from search-result summaries and cited to URLs the run never fetched. The skill now states the rule at every layer it was broken: search results are leads, never sources (step 3); an unfetchable URL supports nothing and the claims file is the only place report claims may come from (step 4); exactly three confidence tags, no hybrids, no untagged claims, load-bearing claims individually dated (step 6); and a FETCHED OR IT IS NOT A SOURCE guardrail.
+- deep-research becomes the 19th heavy skill: Red flags, Verification, and Rationalizations sections written from the judged failures verbatim (the $4.8B-vs-$2.46B laundering, the off-scale medium-low tag, the unfetchable-source cite), the SIGNAL, DO NOT PATCH guardrail added per the heavy contract, and `check-sections.sh` now enforces the sections in CI.
+- The eval case gains a must line testing the rule by name, so every future judge probes it: a judge fetching every cited page must find every cited number on it.
+
 ## 2026-08-31 (eval breadth)
 
 The other three fixtures run for the first time, every output judged independently. 5 of 113 skills now have recorded, judge-scored runs.
