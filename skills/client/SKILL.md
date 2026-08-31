@@ -52,7 +52,7 @@ Resolve the active client first. Match the requested name to exactly one existin
    2. Lead with numbers pulled from `goals.md` (current vs target, confidence). Then wins, work shipped, decisions, next period's plan.
    3. Flag every goal lacking a fresh ledger row (stale/no data) rather than inventing progress. Client-facing send stays a human gate.
 6. HEALTH · risk check
-   1. Score risk signals: stale metrics, missed/over-running deadlines, unanswered "waiting-on", flat/negative KPI trend, sentiment from recent `meetings/`, low touch cadence.
+   1. Score risk signals: stale metrics, missed/over-running deadlines, unanswered "waiting-on", flat/negative KPI trend, sentiment from recent `meetings/`, low touch cadence, and open rows in `Clients/{slug}/signals.md` (offer `/signal` triage on them).
    2. Write/refresh `Clients/{slug}/reports/health.md` (`generated:true`) with a RAG status + top risks + recommended interventions.
    3. Regenerate Ops rollups (pipeline/revenue) as `generated:true` aggregates; emit anonymized figures only · never expose one client's data inside another's view.
 7. ARCHIVE · offboard

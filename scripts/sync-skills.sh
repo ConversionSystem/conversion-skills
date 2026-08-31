@@ -51,7 +51,7 @@ DOCS = [
 ]
 with open('llms.txt', 'w') as out:
     out.write("# Conversion Skills\n\n")
-    out.write(f"> {len(rows)} Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/<name>/SKILL.md; the vault it operates on is the user's own folder.\n\n")
+    out.write(f"> {len(rows)} Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/{{name}}/SKILL.md; the vault it operates on is the user's own folder.\n\n")
     out.write("## Docs\n\n")
     for title, path, hook in DOCS:
         out.write(f"- [{title}]({path}): {hook}\n")

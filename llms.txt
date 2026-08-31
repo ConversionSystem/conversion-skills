@@ -1,6 +1,6 @@
 # Conversion Skills
 
-> 113 Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/<name>/SKILL.md; the vault it operates on is the user's own folder.
+> 113 Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/{name}/SKILL.md; the vault it operates on is the user's own folder.
 
 ## Docs
 

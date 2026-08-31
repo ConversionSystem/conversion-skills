@@ -17,7 +17,7 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 5. **Team OS.** Shared knowledge, role scoping, permissions.
 6. **Client OS.** Firewalled per-client delivery for agencies.
 7. **Connector layer.** Read and write the OS across tools, within scope, logged.
-8. **Workflow Library.** 9 operating routines and 96 delivery skills across ads, SEO, sales, content, YouTube, creative, and design, all logging what moved.
+8. **Workflow Library.** 10 operating routines and 96 delivery skills across ads, SEO, sales, content, YouTube, creative, and design, all logging what moved.
 
 ## The ledger is the moat
 `Memory/kpi-ledger.md` is append-only. Every run adds one row: date, metric, baseline, current, target, source, confidence, note. Nothing is erased. The monthly review rolls the whole ledger against a baseline and shows the trend. Cancelling loses the record. That is the point.
@@ -41,8 +41,8 @@ Start with `docs/`.
 
 ## Repo
 ```
-skills/      113 skills (7 modules, 9 workflows, 96 delivery)
-templates/   21 document templates Setup copies in
+skills/      113 skills (7 modules, 10 workflows, 96 delivery)
+templates/   22 document templates Setup copies in
 examples/    3 seeded vaults: solo, team, agency
 scripts/     6 gates: clean-room, budgets, secrets, firewall, brand, sections
 assets/      brand-tokens.css

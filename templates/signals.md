@@ -1,7 +1,7 @@
 ---
 type: signals
 status: active
-owner: {owner}
+owner: {{owner}}
 tags: [memory, signals]
 confidential: false
 source: multiple

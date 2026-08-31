@@ -62,7 +62,7 @@ def main():
             if not lines:
                 print(f"  {src} collides with {other} (overlap {j}) but carries no 'NOT for' boundary line")
                 bad = 1
-            elif not any(other in l for l in lines):
+            elif not any(re.search(rf"(?<![a-z0-9-]){re.escape(other)}(?![a-z0-9-])", l) for l in lines):
                 print(f"  {src} collides with {other} (overlap {j}) but its boundary line never names {other}")
                 bad = 1
 
