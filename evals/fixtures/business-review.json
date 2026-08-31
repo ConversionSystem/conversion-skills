@@ -14,7 +14,7 @@
       ],
       "auto_checks": [
         { "id": "has_sections", "type": "requires_sections", "sections": ["scorecard", "narrative", "do-next"] },
-        { "id": "scores_direction", "type": "regex", "pattern": "on-track|behind|regressed|stale", "flags": "i" },
+        { "id": "scores_position_and_pace", "type": "regex", "pattern": "vs pace|on-pace|ahead of pace|behind pace", "flags": "i" },
         { "id": "has_table", "type": "regex", "pattern": "\\|.*\\|.*\\|" },
         { "id": "cites_evidence", "type": "min_citations", "min": 4 },
         { "id": "enough_depth", "type": "min_words", "min": 400 },
@@ -75,7 +75,7 @@
       "auto_checks": [
         { "id": "has_sections", "type": "requires_sections", "sections": ["scorecard", "by-area", "narrative", "do-next"] },
         { "id": "names_engine_path", "type": "regex", "pattern": "engine path|prose path", "flags": "i" },
-        { "id": "scores_direction", "type": "regex", "pattern": "on-track|behind|regressed|stale", "flags": "i" },
+        { "id": "scores_position_and_pace", "type": "regex", "pattern": "vs pace|on-pace|ahead of pace|behind pace", "flags": "i" },
         { "id": "has_table", "type": "regex", "pattern": "\\|.*\\|.*\\|" },
         { "id": "cites_evidence", "type": "min_citations", "min": 2, "note": "examples/solo-vault holds exactly two citable source files (the ledger and strategy.md); Projects/, Content/ and decisions/ are empty in this case by design. The bar is cite every source you read, not cite four." },
         { "id": "names_ledger_sources", "type": "regex", "pattern": "stripe export|beehiiv|calendar", "flags": "i" },

@@ -23,7 +23,7 @@ Turn the KPI ledger into a period scorecard that makes the compounding visible: 
 ## Process
 
 ### Step 0 · GUARD (engine precondition and path)
-0. Resolve the engine by its skill-relative path, `skills/business-review/scripts/rollup.py`, anchored to where this SKILL.md lives · never assume the current working directory. Prefer this skill-relative script over any prior cached or copied engine, so a stale copy never runs silently. Before running it, check the precondition: Python 3 is available and the script file exists at that anchored path. If both hold, run the engine path. If either is missing, do not fail or guess · fall back to the documented prose Process (Phase 1 onward) and produce the same scorecard by hand. Either way, state in the output which path was taken (engine or prose).
+0. Resolve the engine by its skill-relative path, `skills/business-review/scripts/rollup.py`, anchored to where this SKILL.md lives · never assume the current working directory. Prefer this skill-relative script over any prior cached or copied engine, so a stale copy never runs silently. Before running it, check the precondition: Python 3 is available and the script file exists at that anchored path. If both hold, run the engine path. If either is missing, do not fail or guess · fall back to the documented prose Process (Phase 1 onward) and build the same scorecard by hand, with the caveat under **Engine** about hand-computed ratios. Either way, state in the output which path was taken (engine or prose).
 
 ### Phase 1 · LOAD
 1. Confirm the period with the user (e.g. `2026-05` for a month or `2026-Q2` for a quarter). Do not proceed until it is fixed; this date drives every output path.
@@ -34,7 +34,12 @@ Turn the KPI ledger into a period scorecard that makes the compounding visible: 
 6. If a prior review snapshot exists, load its `data/baseline.json` so the report can lead with the trend versus last time.
 
 ### Phase 2 · ROLL-UP
-7. Build the **SCORECARD**: one table, every metric, columns `metric | baseline | current | target | period delta | direction | source row`. Direction is `on-track`, `behind`, or `regressed`. Every value traces to a real ledger row · never invent a number. If a metric has no fresh row, mark it `stale` and say so; do not fabricate.
+7. Build the **SCORECARD**: one table, every metric, columns `metric | baseline | current | target | delta | vs target | vs pace | source row`. Position, pace, and freshness are three different questions and get three different answers · one word for all three is how a review reports `behind` three times while one metric is ahead of pace, one on pace, and one behind it.
+   - **vs target** · `hit` or `behind`. Position only, no time in it. Say how much of the baseline-to-target gap is closed alongside it (the engine returns `gap_closed`).
+   - **vs pace** · `ahead`, `on-pace`, `behind`, or `n/a`. The share of the gap closed measured against the share of the goal window elapsed **at that metric's own latest row**, not at today. A metric measured three weeks ago must not be charged for the weeks nobody measured it; that is the freshness column's job, not this one. `n/a` when `Company/strategy.md` names no dated goal, because pace without a deadline is a guess, not a fact.
+   - **freshness** · a metric with no row inside the staleness window is marked `stale` in its source cell and called out. Stale is not the same as behind. Never fill a stale metric's current value from the target, the trend, or memory.
+   - **regressed** · a metric whose gap to target has widened since baseline. Flag it in the row and lead the NARRATIVE with it.
+   Every value traces to a real ledger row · never invent a number.
 8. Write **BY-AREA** across acquisition, conversion, retention, content, and pipeline: for each area, what moved and why, citing the specific deliverable(s) (path-referenced) that drove it.
 9. Write the **NARRATIVE**: exactly three evidence-linked wins (each tied to a metric and a deliverable), what stalled, and an honest read · lead with what is behind, not what looks good.
 10. Write **DO-NEXT**: exactly three highest-leverage moves. Each names a measurable goal (a specific metric and target) and a concrete Conversion Skills skill to run to get there.
@@ -53,9 +58,13 @@ This skill ships an optional deterministic engine. When Python 3 is available, r
 
 `python3 <plugin>/skills/business-review/scripts/rollup.py <path-to/Memory/kpi-ledger.md> [baseline.json]`
 
-It reads the ledger (latest row per metric), takes the baseline from `baseline.json` or the first ledger row per metric, and prints a JSON scorecard (metric, baseline, current, target, delta, direction, vs-target). Reads only, writes nothing, no credentials. Shared parsing lives in `skills/_lib/ledger.py`.
+Pass the dated goal window from `Company/strategy.md` so the engine can judge pace:
 
-If Python is not available or the script is missing, follow the Process by hand. The scorecard is the same either way.
+`python3 <plugin>/skills/business-review/scripts/rollup.py <ledger> [baseline.json] --window 2026-05-01:2026-09-30`
+
+It reads the ledger (latest row per metric), takes the baseline from `baseline.json` or the first ledger row per metric, and prints a JSON scorecard per metric: `delta`, `movement` (up/down/flat), `gap_closed`, `vs_target` (hit/behind), `regressed`, `vs_pace` (ahead/on-pace/behind, null without `--window`), `elapsed`, `stale`, and `days_since`. `--as-of` defaults to the latest date in the ledger rather than today, so the same ledger always produces the same scorecard. Reads only, writes nothing, no credentials. Shared parsing lives in `skills/_lib/ledger.py`, covered by `scripts/test-ledger.py`.
+
+If Python is not available or the script is missing, follow the Process by hand. The columns and the vocabulary are the same by hand, and so is every number that comes straight off a ledger row. What the prose path cannot match is arithmetic reproducibility: `gap_closed`, `elapsed`, and the pace verdict are ratios, and a hand-computed ratio is an estimate. Say which path produced the scorecard, and treat a hand-run pace verdict as the judgement call it is.
 
 ## Guardrails
 - Reads only, with three exceptions: its own report file, its own `data/baseline.json`, and the one-line Daily Activity entry. Touch nothing else.
@@ -68,6 +77,9 @@ If Python is not available or the script is missing, follow the Process by hand.
 ## Red flags
 - Writing a scorecard number that no `Memory/kpi-ledger.md` row supports, instead of marking the metric `stale`.
 - Leading the NARRATIVE with wins while a regressed metric sits lower in the report, or quietly omitted.
+- Reporting one word where the row needs two: calling a metric `behind` when it is behind target but ahead of pace, or the reverse. If every row in the SCORECARD carries the same verdict, check whether the column is doing any work.
+- Marking a metric `behind` on pace when the real problem is that nobody has measured it since the window opened. That is `stale`, and the fix is a measurement, not a growth push.
+- Asserting a pace verdict when `Company/strategy.md` names no dated goal. Without a deadline the answer is `n/a`.
 - Attributing BY-AREA movement to a deliverable without a path-referenced `data/baseline.json` to cite.
 - Producing more or fewer than three NARRATIVE wins, three DO-NEXT moves, or skipping a metric in the SCORECARD.
 - A DO-NEXT move with no measurable goal (named metric + target) or no concrete Conversion Skills skill to run.
@@ -75,6 +87,9 @@ If Python is not available or the script is missing, follow the Process by hand.
 
 ## Verification
 - [ ] Every SCORECARD row has a `source row` pointing at a real `Memory/kpi-ledger.md` entry; untraceable metrics are marked `stale`, not estimated.
+- [ ] `vs target` and `vs pace` are answered separately per metric, and any metric behind target but ahead of pace (or the reverse) reads that way in the table, not just in the prose.
+- [ ] Every `vs pace` verdict is measured against the window elapsed at that metric's own latest row, and is `n/a` when no dated goal exists.
+- [ ] Stale metrics are marked stale rather than reported as behind, and no stale metric's current value was filled in from the target or the trend.
 - [ ] Each BY-AREA claim cites the specific deliverable path (`Projects/{slug}/...` or `Content/{slug}-{date}/...`) that drove the movement.
 - [ ] NARRATIVE has exactly three evidence-linked wins, names what stalled, and leads with what is behind.
 - [ ] DO-NEXT has exactly three moves, each with a named metric, a target, and a concrete skill to run.
@@ -86,6 +101,8 @@ If Python is not available or the script is missing, follow the Process by hand.
 ## Rationalizations
 | Rationalization | Reality |
 |---|---|
+| "All three are under target, so all three are behind." | Under target is position. Behind is pace. A metric that closed 47% of its gap in 32% of the window is ahead and needs no intervention; saying `behind` sends someone to fix the one thing that is working. |
+| "It has not moved in a month, so it is behind." | It is stale. You do not know where it is. Behind is a claim about a number you have; stale is the admission that you do not. Go measure it. |
 | "The ledger row is missing but I know the number is roughly right." | Mark it `stale`. A guessed figure in a board read is a number someone will plan against and miss. |
 | "Last month was rough, lead with the wins so it reads well." | Lead with what is behind. Burying the regression is how it compounds another period unnoticed. |
 | "I'll just nudge this stale ledger row so the scorecard is clean." | Reads only. Touch the ledger and the next review's diff baseline is corrupted; the firewall is the whole point. |

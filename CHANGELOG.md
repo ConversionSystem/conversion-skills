@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-08-31 (later)
+
+`business-review` stops answering three questions with one word.
+
+- The SCORECARD had a single `direction` column covering position, pace, and freshness at once. It reported three metrics as identically `behind` while one was ahead of pace, one on pace, and one behind. The table now carries `vs target` and `vs pace` separately, with freshness and regression called out in their own right. This was audit finding B7-007, catalogued in July and not fixed in the remediation; the harness's first real run rediscovered it from the output side.
+- The root cause was in the engine, not the prose. `skills/_lib/ledger.py` computed `vs_target` as `"on-track" if gap_closed >= 0.5 else "behind"` with **no date logic anywhere in it**, so a metric halfway to target on day 3 of a five-month window scored the same as one halfway there on the final day. "on-track" could not mean on track; it meant "more than halfway". The engine now returns `gap_closed`, `vs_target`, `vs_pace`, `regressed`, `stale`, `days_since`, and `elapsed` as separate fields, and `movement` (up/down/flat) is no longer named `direction`, which collided with the table column meaning something else.
+- Pace is measured against the window elapsed at each metric's **own latest row**, not at the as-of date. Otherwise a metric measured three weeks ago is charged for the weeks nobody measured it, and staleness silently reads as being behind. That is the conflation the whole change exists to remove, and it changed a real verdict: the first eval run called newsletter-subs the one metric falling behind, and it is ahead of pace.
+- `rollup.py` takes `--window START:END` (the dated goal from `Company/strategy.md`), `--as-of`, and `--stale-days`. Without a window every pace verdict is null, because pace with no deadline is a guess. `--as-of` defaults to the latest ledger date rather than today, so the same ledger always produces the same scorecard.
+- New `scripts/test-ledger.py`, wired into `verify.sh`: 11 groups pinning position, pace, and freshness apart, covering lower-is-better metrics, regressions, stale rows, missing windows, and unparseable input. Verified to fail on the old time-blind behaviour.
+- The skill's claim that the engine and prose paths give the same scorecard was overstated and is now qualified: the columns and the ledger-derived numbers match, but `gap_closed`, `elapsed`, and the pace verdict are ratios, and a hand-computed ratio is an estimate.
+
 ## 2026-08-31
 
 Routing symmetry, one severity vocabulary, and the changelog caught up to the audit remediation.
