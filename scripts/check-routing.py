@@ -16,9 +16,14 @@ existing gate could catch:
 """
 import glob, itertools, os, re, sys
 
+import yaml
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
+# Tuned against the corpus: 0.22 selects the 6 genuine routing collisions without
+# dragging in merely same-domain siblings. Lower it and every seo-* skill pairs
+# with every other; raise it and the email pair (0.32) is the only survivor.
 THRESHOLD = 0.22
 STOP = set("""the a an and or of to for from with on in into by that this it its as at is are be when
 you your run write drafts draft one each every not no only if then than skill skills use used using
@@ -27,13 +32,27 @@ LEGACY_SEVERITY = re.compile(r"critical\s*/\s*warning\s*/\s*info|severity\s*\(cr
 
 
 def load():
+    """Parse frontmatter with the YAML parser, like sync-skills.sh does.
+
+    A regex over `^description:` looks equivalent and is not: a folded scalar
+    (`description: >`) captures ">", the overlap math then sees an empty token
+    set, no collision is detected, and this gate passes while protecting
+    nothing. A gate that fails open is worse than no gate, so an unreadable or
+    empty description is a hard error here, never a silent skip.
+    """
     out = []
     for f in sorted(glob.glob("skills/*/SKILL.md")):
         slug = f.split("/")[1]
-        txt = open(f).read()
-        parts = txt.split("---", 2)
-        m = re.search(r"^description:\s*(.+)$", parts[1], re.M)
-        out.append((slug, m.group(1).strip() if m else "", parts[2]))
+        parts = open(f).read().split("---", 2)
+        if len(parts) < 3:
+            print(f"  {slug}: no frontmatter block")
+            sys.exit(1)
+        fm = yaml.safe_load(parts[1]) or {}
+        desc = str(fm.get("description") or "").strip()
+        if not desc:
+            print(f"  {slug}: frontmatter has no readable description")
+            sys.exit(1)
+        out.append((slug, desc, parts[2]))
     return out
 
 
@@ -62,7 +81,7 @@ def main():
             if not lines:
                 print(f"  {src} collides with {other} (overlap {j}) but carries no 'NOT for' boundary line")
                 bad = 1
-            elif not any(other in l for l in lines):
+            elif not any(re.search(rf"(?<![a-z0-9-]){re.escape(other)}(?![a-z0-9-])", l) for l in lines):
                 print(f"  {src} collides with {other} (overlap {j}) but its boundary line never names {other}")
                 bad = 1
 
