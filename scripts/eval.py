@@ -71,7 +71,16 @@ def run_auto_check(check, text):
         hits = [w for w in BANNED if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", text, re.I)]
         return not hits, ("none" if not hits else f"banned: {hits}")
     if t == "no_placeholders":
-        low = text.lower(); hits = [p for p in PLACEHOLDERS if p in low]
+        # Word-like markers match on word boundaries ("todo" must not fire on
+        # "Mastodon"); bracket-style stubs stay substring matches.
+        low = text.lower()
+        hits = []
+        for p in PLACEHOLDERS:
+            if p.isalnum():
+                if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", low):
+                    hits.append(p)
+            elif p in low:
+                hits.append(p)
         return not hits, ("none" if not hits else f"placeholders: {hits}")
     if t == "regex":
         flags = re.I if "i" in check.get("flags", "") else 0
