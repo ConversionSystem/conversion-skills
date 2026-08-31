@@ -43,6 +43,7 @@ Rank campaigns by return, move spend off losers onto winners, and write a weekly
 - VOICE. Match `Library/styles/brand-voice.md` (Agency: the client's voice).
 - CONNECTORS. Ad platforms and analytics are optional connectors in `_system/connectors.md`. Default to a provided export. Credentials never live in the vault.
 - Keep a test reserve so a rebalance does not kill learning, and respect every cap and floor the operator set.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - `_system/connectors.md`

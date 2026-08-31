@@ -48,6 +48,7 @@ Draft a Meta Ads build or optimization brief: campaign structure, audience appro
 - FIREWALL (Agency): read and write only the active client. Never read a sibling client. Client outputs carry `confidential: true`.
 - PROVENANCE: cite the export or source for every number. Never invent a metric, a match quality score, or a result. Mark unknowns as unknown.
 - External tools (Meta Ads Manager, the pixel, CAPI, a customer list) are optional connectors in `_system/connectors.md`. Default to a provided export or a described setup. Credentials never live in the vault.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - `Company/offers/`, `Company/icp/`, `Library/styles/brand-voice.md`

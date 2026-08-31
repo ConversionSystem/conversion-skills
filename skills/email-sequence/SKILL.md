@@ -48,6 +48,7 @@ Draft a 3-6 email outbound or nurture sequence in the business's voice, each ema
 - PROVENANCE: cite sources for any external fact; never invent metrics, names, or results. Proof comes only from offers.md or cited sources.
 - LEDGER: append-only with exact columns and confidence in {confirmed,reported,inferred,stale}; never edit or reorder prior rows; only add a row when a real baseline exists.
 - Route to canonical homes; kebab-case slugs; ISO dates; universal frontmatter on every .md.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 - Company/offers.md, Company/icp.md

@@ -63,6 +63,7 @@ Critiques or drafts the landing page an ad points to, judged on the four things 
 - **CONNECTORS.** A crawler or analytics connector is OPTIONAL and READ-only; default to a pasted page or a saved export. Use a connector only if it is registered in `_system/connectors.md` and the user enabled it.
 - A delivery run without its ledger row is unfinished.
 - Original expression only; no lifted competitor copy or swiped headlines.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 

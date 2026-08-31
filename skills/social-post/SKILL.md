@@ -57,6 +57,7 @@ Turn a single source into hook-first social post variants in the business's voic
 - PROVENANCE: cite the source for any external fact; never invent metrics. Use only the numbers in the referenced ledger row, at its stated confidence. Tag unverified claims `[CHECK]`.
 - LEDGER: append-only with the exact columns; never edit or reorder prior rows. Only append when a baseline or target is genuinely set or moved.
 - Route to canonical homes; kebab-case slugs; ISO dates.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 - `Library/styles/brand-voice.md`, `Company/brand.md`, `Clients/{slug}/context/brand.md`

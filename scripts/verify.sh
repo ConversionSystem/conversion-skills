@@ -22,6 +22,9 @@ echo "== refs: every /command in a skill body resolves =="
 echo "== routing: collision pairs disambiguated both ways; one severity vocabulary =="
 python3 "$ROOT/scripts/check-routing.py"
 
+echo "== constraints: channel and claim skills read the constraints file first =="
+python3 "$ROOT/scripts/check-constraints.py"
+
 echo "== firewall self-test: a planted cross-client leak is caught =="
 "$ROOT/scripts/test-firewall.sh"
 
