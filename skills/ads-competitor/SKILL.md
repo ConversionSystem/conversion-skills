@@ -50,6 +50,7 @@ Analyze a competitor's live and recent ads from public ad libraries (Meta Ad Lib
 - FIREWALL (Agency): operate only within the active client's `Clients/{slug}/` workspace, never read a sibling client, mark all outputs `confidential:true`.
 - CONNECTORS: ad-library crawlers or APIs are OPTIONAL. Default to a provided export, a public library URL, or supplied screenshots. Only use a connector if it is registered in `_system/connectors.md` and the user has enabled it, and only to READ public data.
 - LEDGER: append-only with the exact columns; confidence in {confirmed, reported, inferred, stale}; never edit or reorder prior rows.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 none

@@ -46,6 +46,7 @@ Turn Company files into a ready-to-build paid-ads campaign plan: one objective, 
 - FIREWALL (Agency): work the active client only, never read a sibling client, outputs carry `confidential: true`.
 - PROVENANCE: cite the offer and ICP for every claim and number. Never invent costs or conversion rates; mark unknowns as assumptions and label targets `inferred` when no baseline exists.
 - CONNECTORS: ad platforms, crawlers, and analytics are optional connectors registered in `_system/connectors.md`. Default to a supplied export or a described setup. Credentials never live in the vault.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - `_system/rules.md` and `_system/connectors.md`

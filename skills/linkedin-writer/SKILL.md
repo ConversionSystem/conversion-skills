@@ -46,6 +46,7 @@ Turn one source (an idea, a lesson, a result, or an offer) into a hook-first Lin
 - Provenance: cite the source for every number and every quote. Never invent a metric, a result, or a testimonial.
 - Agency firewall: read only the active client. Never read a sibling client. Client outputs carry confidential:true.
 - No em-dashes, no banned words. Numbers, not adjectives.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 - Library/styles/brand-voice.md

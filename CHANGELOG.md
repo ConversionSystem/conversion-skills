@@ -8,6 +8,17 @@ The pricing page stops contradicting the public repo, and the labor tiers stop w
 - Pro $97 to $197 per month. Done-With-You $2,500 to $6,500, restructured as three phases with named success criteria and a per-phase refund. Done-For-You $7,500 + $500 to $12,500 + $1,250 per month with the continuation price stated up front. New $1,500 per day rate for out-of-scope work. Agency License holds at $1,000 per month.
 - The reversibility receipt is now the pricing argument, stated as such: recurring fees buy work and cadence, never the key to the customer's own data. Structure adopted from the deal sheet: phased pricing with exit criteria, continuation named up front, a public day rate. `site/index.html` tiers and guarantee updated to match, so the two price-bearing surfaces cannot drift apart.
 
+## 2026-08-31 (constraints)
+
+The constraints guardrail. A regulated business can now state what it cannot do, and every skill that plans a channel or writes a public claim reads that before it drafts.
+
+- New `Company/constraints.md` (Agency: `Clients/{slug}/context/constraints.md`), from a new `constraints` template: prohibited channels, restricted channels with their conditions, required disclosures, prohibited claims, audience restrictions, the approval gate, and a dated source for each rule. It sits alongside `offers.md` and `icp.md` in both profiles.
+- 26 skills now read it first: the 12 `ads-*` channel skills refuse a prohibited channel by name rather than planning around it, and 14 content skills (blog-post, landing-page, social-post, linkedin-writer, newsletter, the two email skills, repurpose, copy-optimize, case-study, testimonial, wp-publish, wp-refresh, seo-content) never draft a prohibited claim and carry required disclosures into every draft. A missing file is reported, never assumed to mean unconstrained.
+- `/setup` creates it and asks the one question that fills it; `/client` scaffolds the per-client copy and asks for it in the mandate interview.
+- New `scripts/check-constraints.py` verify step holds three things: every listed skill carries the guardrail, every `skills/ads-*` directory is in the channel set (so the next ad platform cannot ship uncovered), and the template plus both scaffolders exist. All three were proven to fail on a planted regression before wiring in.
+- The example vaults show both shapes: the solo vault states explicitly that no constraints apply, and the agency client carries real claim and channel rules. A missing file means nobody checked; an empty one means someone did.
+
+
 ## 2026-08-31 (deep-research hardened)
 
 The skill whose eval measured a real method failure gets the fix written into its contract.

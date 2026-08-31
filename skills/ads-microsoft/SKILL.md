@@ -51,6 +51,7 @@ Solo and Team write to `Projects/{slug}/`. Agency writes to `Clients/{slug}/work
 - FIREWALL (agency): the active client only. Never read a sibling client. Mark client outputs `confidential: true`.
 - PROVENANCE: cite sources for any claim or metric in copy. Never invent numbers. Append a ledger row when a metric moves.
 - The Microsoft Advertising connector is OPTIONAL. With no connector, default to a Google export or a described manual setup. Credentials never live in the vault.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - `_system/connectors.md` for the Microsoft Advertising and Google Ads connector status.

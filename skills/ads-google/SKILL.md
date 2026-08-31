@@ -48,6 +48,7 @@ Audit and restructure a Google Ads account from an export or a described setup, 
 - Voice. Any ad copy drafted follows `Library/styles/brand-voice.md` (Agency: the client's voice file). Stay inside Google Ads character limits.
 - Connectors. The Google Ads export tooling is an optional connector in `_system/connectors.md`. Default to a provided export or a described setup. Credentials never live in the vault.
 - Confidence. Tag each measured metric confirmed, reported, inferred, or stale by how it was sourced.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - `_system/rules`, `_system/permissions`, `_system/connectors.md`

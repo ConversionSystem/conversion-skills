@@ -62,6 +62,7 @@ Takes an APPROVED content draft and turns it into a WordPress-ready package - ma
 - **Append-only.** `Memory/kpi-ledger.md` / `Clients/{slug}/goals.md` and `_system/audit/` are append-only - never edit, reorder, or delete prior rows/lines.
 - A delivery run without its ledger row is unfinished.
 - Original mapping and HTML only; no lifted markup or boilerplate from another site.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 

@@ -53,6 +53,7 @@ Turns proven results into a draft ask for proof, and turns received proof into a
 - FIREWALL (Agency): operate only within the active client's `Clients/{slug}/` workspace; never read a sibling client; all client outputs are `confidential: true`.
 - PROVENANCE: cite the ledger row or channel behind any cited result; when a metric is confirmed or set, append a ledger row with source + confidence. Never edit or reorder prior ledger rows.
 - Route outputs to canonical homes; kebab-case slugs; ISO dates.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 - `Memory/kpi-ledger.md` and `Clients/{slug}/goals.md` · supporting results and append-only logging.

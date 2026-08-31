@@ -47,6 +47,7 @@ Solo and Team write to Projects/{slug}/ . Agency writes to Clients/{slug}/work/{
 - FIREWALL (agency): read and write the active client only, never a sibling. All client outputs carry confidential:true.
 - PROVENANCE: cite every benchmark and metric to its source. Never invent a number. When a metric moves, append a ledger row.
 - Credentials never live in the vault. Ad-platform access is an optional connector in _system/connectors.md. Default to a provided export or a described setup.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - _system/connectors.md (LinkedIn export or analytics connector, if registered)

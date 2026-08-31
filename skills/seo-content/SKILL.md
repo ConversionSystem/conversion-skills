@@ -55,6 +55,7 @@ Write a new piece or rework an existing one so it answers a target query and the
 - Firewall (agency): read only the active client, never a sibling, mark every output confidential:true.
 - Provenance: cite SERP, competitor, and keyword sources by file. Append a ledger row when the target metric moves, never overwrite a row.
 - Schema is a suggestion in the draft, not emitted markup, building it is seo-schema's job.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 - Library/styles/brand-voice.md

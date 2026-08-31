@@ -41,6 +41,7 @@ Drafts ad creative in the brand voice across platforms and formats, with hooks, 
 - FIREWALL (Agency): the active client only. Never read a sibling client. Client outputs carry confidential:true.
 - PROVENANCE: cite every claim. Never invent a metric, a result, or a quote. A number must trace to Memory/kpi-ledger.md or a named source.
 - BRAND: no em-dashes anywhere. No blocklist words. Numbers over adjectives, verbs over nouns, terse.
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - Library/styles/brand-voice.md
