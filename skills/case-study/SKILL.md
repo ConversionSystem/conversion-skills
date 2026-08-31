@@ -51,6 +51,7 @@ Turn a confirmed result into a draft case study, sourcing every number from the 
 - FIREWALL (Agency): read and write only inside the active `Clients/{slug}/` workspace and `Operations/case-studies/{slug}.md`; never read a sibling client; never name another client; client outputs are `confidential:true`.
 - CONSENT (Agency): set `consent: pending`, anonymize identifying details by default, and do not present the draft as approved for external use until consent is confirmed.
 - Quote stays a placeholder until a real, attributed testimonial is supplied · never fabricate quotes.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## Orchestration
 Run `agents/judge` on every claimed number against its ledger row before the case study ships; cut what it refutes. See `docs/orchestration.md`.

@@ -61,6 +61,7 @@ Take ONE source asset (a newsletter, post, transcript, case study, or page) and 
 - Content ships clean: the CTA is the user's own offer or a link back to the source · never an injected audit/report CTA.
 - A delivery run without its ledger row is unfinished.
 - Original expression only; reshape the source, never lift competitor copy.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 

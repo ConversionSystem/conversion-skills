@@ -45,6 +45,7 @@ Revive an existing published post that has decayed. Fetch the live page, diff it
 - PROVENANCE: cite a source for every external fact and every replaced metric. Never invent numbers. Only adopt ledger values with `confidence` of `confirmed` or `reported`.
 - Every `.md` written carries the universal frontmatter: type, status, owner, date, reviewed, tags (>=2), confidential, source, generated.
 - Route outputs to canonical homes; kebab-case slugs; ISO dates. Append ledger rows only · never edit prior rows.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 none

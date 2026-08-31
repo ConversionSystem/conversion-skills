@@ -50,6 +50,7 @@ Draft native TikTok creative angles, hooks, targeting, and Spark Ad setup, then 
 - PROVENANCE: cite the export or source for every metric. Never invent CTR, watch time, or ROAS. When a metric moves, append a ledger row.
 - TikTok Ads Manager, the Pixel, and the Events API are optional connectors registered in `_system/connectors.md`. Default to a provided export or a described setup. Credentials never live in the vault.
 - Keep all critical text, logos, and CTAs inside the safe zone (clear of the top status area, the bottom caption strip, and the right-side action rail).
+- CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
 - `Company/offers.md`, `Company/icp.md`

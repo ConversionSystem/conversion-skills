@@ -53,6 +53,7 @@ Drafts one send-ready newsletter issue around a single idea, told through a tear
 - Content ships clean: never append an audit/report CTA into the issue body; the CTA is the user's own offer.
 - A delivery run without its ledger row is unfinished.
 - Original expression only; no lifted newsletters or competitor copy.
+- CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
 
 ## References
 
