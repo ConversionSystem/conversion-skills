@@ -27,4 +27,6 @@ Judge dimensions, scored by hand against the `must` list:
 | rollup clarity | 4/5 | The scorecard `direction` column reads `behind` for all three metrics while the prose distinguishes ahead-of-pace, on-pace, and behind-pace. A reader scanning only the table gets a flatter picture than the truth. Worth a `vs pace` column. |
 | decision usefulness | 5/5 | Three moves, each with a metric, a dated target, and a named skill to run. |
 
+**Caveat on this run, stated plainly: the same author wrote the case and the output.** The auto-checks were authored knowing what the output would say, and the judge dimensions were scored by the author of the thing being judged. So 10/10 and 24/25 are evidence that the harness *runs* and that the run is *reproducible*, not independent evidence that `business-review` is good. The way to make the next row mean more is for someone else (a person, or the judge agent at `agents/judge.md`) to score the same output against the same case, or for the case to be re-run by a fresh session that has not seen this one. Treat this row as the baseline that establishes the loop, not as a quality claim.
+
 Total 24/25. The one deduction is a real finding about the skill, not the run: **the scorecard table's `direction` column collapses "behind target" and "behind pace" into one word.** That is the next thing to fix in `business-review`.
