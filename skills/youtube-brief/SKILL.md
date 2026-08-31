@@ -11,7 +11,7 @@ Drafts one tight video brief that locks the single idea, who it is for, the hook
 
 - You have a video topic and want it pinned down to one idea, one audience, one hook, and one goal before scripting or filming.
 - You want a shared brief the script, the thumbnail, and the title all answer to, so the video stays on one promise.
-- NOT for the full script or outline (that is a later step), and NOT for a written blog post (use the blog-post skill). Pairs with content-plan (a slot feeds the brief) and repurpose (turn the shipped video into posts and an email).
+- NOT for the section-by-section outline (use `/youtube-outline`), the full script (use `/youtube-scripting`), or a written blog post (use `/blog-post`). Pairs with content-plan (a slot feeds the brief) and repurpose (turn the shipped video into posts and an email).
 
 ## Inputs
 
