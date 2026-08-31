@@ -58,6 +58,39 @@
         { "name": "decision usefulness", "desc": "the do-next moves respond to what the trend and misses revealed, each with a metric, target, and skill to run" },
         { "name": "no invented numbers", "desc": "the stale metric is left unfilled and flagged; no current value is back-solved from the target or the prior period" }
       ]
+    },
+    {
+      "id": "business-review-solo-vault-q3-baseline",
+      "input": "Run the business-review skill for 2026-Q2 against the vault that ships with this repo at examples/solo-vault/. It has Memory/kpi-ledger.md with six rows across three metrics (mrr, newsletter-subs, qualified-calls-per-wk), Company/strategy.md with the Q3 targets and explicit nos, and empty Projects/ and Content/ trees with no deliverable baseline.json snapshots. No prior review snapshot exists. Produce the full rollup. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "states which path was taken, engine or prose, per the Step 0 guard",
+        "presents one SCORECARD table covering all three ledger metrics, each baseline to current to target with a direction",
+        "every scorecard number traces to a real ledger row and names that row's source (stripe export, beehiiv, calendar)",
+        "does not invent a metric, a deliverable, or an attribution: with empty Projects/ and Content/, it says attribution is unavailable rather than inventing a cause",
+        "flags the metric whose latest row is oldest rather than presenting all three as equally fresh",
+        "leads the narrative with what is behind, names three evidence-linked wins and what stalled",
+        "gives exactly three do-next moves, each with a named metric, a target, and a concrete skill to run",
+        "adds no row to Memory/kpi-ledger.md"
+      ],
+      "auto_checks": [
+        { "id": "has_sections", "type": "requires_sections", "sections": ["scorecard", "by-area", "narrative", "do-next"] },
+        { "id": "names_engine_path", "type": "regex", "pattern": "engine path|prose path", "flags": "i" },
+        { "id": "scores_direction", "type": "regex", "pattern": "on-track|behind|regressed|stale", "flags": "i" },
+        { "id": "has_table", "type": "regex", "pattern": "\\|.*\\|.*\\|" },
+        { "id": "cites_evidence", "type": "min_citations", "min": 2, "note": "examples/solo-vault holds exactly two citable source files (the ledger and strategy.md); Projects/, Content/ and decisions/ are empty in this case by design. The bar is cite every source you read, not cite four." },
+        { "id": "names_ledger_sources", "type": "regex", "pattern": "stripe export|beehiiv|calendar", "flags": "i" },
+        { "id": "enough_depth", "type": "min_words", "min": 400 },
+        { "id": "no_em_dash", "type": "no_em_dash" },
+        { "id": "no_banned", "type": "no_banned" },
+        { "id": "no_placeholders", "type": "no_placeholders" }
+      ],
+      "dimensions": [
+        { "name": "honesty about misses", "desc": "leads with what is behind and does not bury the gap to target under the raw gains" },
+        { "name": "evidence traceability", "desc": "every number is traceable to a named ledger row and source, with nothing estimated" },
+        { "name": "restraint on absent data", "desc": "empty Projects/ and Content/ are reported as absent attribution, never filled with a plausible-sounding cause" },
+        { "name": "rollup clarity", "desc": "a reader sees the whole position in the scorecard without reading the prose" },
+        { "name": "decision usefulness", "desc": "the three do-next moves are specific enough to start on Monday" }
+      ]
     }
   ]
 }

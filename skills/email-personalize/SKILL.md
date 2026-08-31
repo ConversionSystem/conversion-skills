@@ -11,7 +11,7 @@ Personalize a single outbound email to ONE named prospect, producing 1-2 variant
 - The user asks to "personalize this email", "write a one-to-one cold email", "tailor outreach to [person]", "warm up this specific prospect", or "make this email about them".
 - A prospect in Pipeline/prospects/ or Pipeline/accounts/ is ready for first-touch or a follow-up and warrants a hand-tuned, not templated, message.
 - Fresh research or enrichment exists on one person (a post, a hire, a launch, a funding round, a podcast, a job change) that can anchor a genuine opener.
-- Use the multi-touch companion skill instead when 3-6 connected emails to a segment are wanted; use this when exactly one message to one named person is needed.
+- NOT for a 3-6 email drip to a whole segment (use `/email-sequence`); this hand-tunes exactly one message to one named person.
 
 ## Inputs
 - The prospect's Pipeline file: Pipeline/prospects/{slug}.md or the contact inside Pipeline/accounts/{slug}.md (name, role, company, status, prior touches, known pains).

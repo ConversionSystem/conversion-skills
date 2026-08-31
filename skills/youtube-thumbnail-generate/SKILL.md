@@ -11,6 +11,7 @@ Turn a video topic into a click-worthy thumbnail concept, then produce the image
 - A video, talk, or short needs a thumbnail and you want a concept before anyone opens a design tool.
 - You have a title or hook and need matching art direction (layout, headline text, face, color).
 - You want a designer brief precise enough to hand off without a meeting.
+- NOT for a general image, hero graphic, or illustration (use `/generate-visual`); this designs a YouTube thumbnail sized and contrasted for the feed.
 
 ## Inputs
 - Video topic, working title, or hook (required). Pull from the relevant `Content/{slug}-{date}/brief.md` or `Projects/{slug}/brief.md` if it exists.

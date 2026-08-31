@@ -11,6 +11,7 @@ Turn a video brief into a filmable outline: the hook, the beats, the retention t
 - You have a brief (from a content brief skill or written by hand) and need a section by section plan before scripting.
 - You want to lock pacing, demo placement, and on screen visuals before you write a word of script.
 - You are deciding where retention turns go so viewers stay past the first 30 seconds.
+- NOT for choosing the angle, hook, and audience in the first place (use `/youtube-brief`) or writing the words (use `/youtube-scripting`); this turns an existing brief into sections, beats, and retention turns.
 
 ## Inputs
 - A video brief: the main outcome, the points to cover, the proof or demos available. From `Content/{slug}-{date}/brief.md` if it exists, or pasted by the user.

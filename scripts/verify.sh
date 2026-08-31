@@ -19,6 +19,9 @@ echo "== paths: agency vault paths follow the client canon =="
 echo "== refs: every /command in a skill body resolves =="
 "$ROOT/scripts/check-refs.sh"
 
+echo "== routing: collision pairs disambiguated both ways; one severity vocabulary =="
+python3 "$ROOT/scripts/check-routing.py"
+
 echo "== firewall self-test: a planted cross-client leak is caught =="
 "$ROOT/scripts/test-firewall.sh"
 
