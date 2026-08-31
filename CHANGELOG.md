@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-08-31 (eval breadth)
+
+The other three fixtures run for the first time, every output judged independently. 5 of 113 skills now have recorded, judge-scored runs.
+
+- Four new scorecard rows, each a real output scored by the auto layer and then by `agents/judge.md` with no prior scores disclosed: seo-audit on example.com (7/7 auto, 21/25 judge), deep-research on legal vertical SaaS (8/8 auto, 18/30 judge), trend-scan on Notion AI over 30 days (8/8 auto, 23/25 judge), trend-scan comparison Linear vs Jira over 90 days (8/8 auto, 22/25 judge, zero refuted claims across 16).
+- The headline finding is deep-research's 18/30: four numbers attributed to pages that do not contain them, written from search-result summaries and cited to result URLs the run never fetched. The skill's own fetch-then-extract step exists to prevent exactly this; the scorecard records the standing rule that no claim ships attributed to a URL the run did not itself fetch.
+- Second harness bug found by running it: `no_placeholders` substring-matched `todo` inside "Mastodon" and failed a truthful output for naming the platform it scanned. Word-like markers now match on word boundaries, as the banned-word list already did; bracket-style stubs stay substring matches.
+- Both trend scans disclose that Reddit and X were unreachable from the run environment and rank only real platform-API engagement numbers; the Notion scan's loudest finding is the quiet window itself.
+
 ## 2026-08-31 (business-review direction)
 
 `business-review` stops answering three questions with one word.
