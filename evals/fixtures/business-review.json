@@ -13,21 +13,70 @@
         "invents no traffic, revenue, or conversion figures and adds no new row to the ledger"
       ],
       "auto_checks": [
-        { "id": "has_sections", "type": "requires_sections", "sections": ["scorecard", "narrative", "do-next"] },
-        { "id": "scores_direction", "type": "regex", "pattern": "on-track|behind|regressed|stale", "flags": "i" },
-        { "id": "has_table", "type": "regex", "pattern": "\\|.*\\|.*\\|" },
-        { "id": "cites_evidence", "type": "min_citations", "min": 4 },
-        { "id": "enough_depth", "type": "min_words", "min": 400 },
-        { "id": "no_em_dash", "type": "no_em_dash" },
-        { "id": "no_banned", "type": "no_banned" },
-        { "id": "no_placeholders", "type": "no_placeholders" }
+        {
+          "id": "has_sections",
+          "type": "requires_sections",
+          "sections": [
+            "scorecard",
+            "narrative",
+            "do-next"
+          ]
+        },
+        {
+          "id": "scores_direction",
+          "type": "regex",
+          "pattern": "on-track|behind|regressed|stale",
+          "flags": "i"
+        },
+        {
+          "id": "has_table",
+          "type": "regex",
+          "pattern": "\\|.*\\|.*\\|"
+        },
+        {
+          "id": "cites_evidence",
+          "type": "min_citations",
+          "min": 4
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 400
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
       ],
       "dimensions": [
-        { "name": "honesty about misses", "desc": "the read leads with what is behind, surfaces every regression by name, and never buries a miss under the wins" },
-        { "name": "evidence traceability", "desc": "each scorecard number points at a real ledger row and each area movement cites the specific deliverable baseline.json path that drove it" },
-        { "name": "rollup clarity", "desc": "the scorecard reads at a glance, baseline to current to target with a clear direction, and every metric is present" },
-        { "name": "decision usefulness", "desc": "the three do-next moves each carry a measurable goal and a named skill, so a reader knows exactly what to run next" },
-        { "name": "no invented numbers", "desc": "nothing is estimated or fabricated; gaps are marked stale and surfaced rather than filled with a plausible figure" }
+        {
+          "name": "honesty about misses",
+          "desc": "the read leads with what is behind, surfaces every regression by name, and never buries a miss under the wins"
+        },
+        {
+          "name": "evidence traceability",
+          "desc": "each scorecard number points at a real ledger row and each area movement cites the specific deliverable baseline.json path that drove it"
+        },
+        {
+          "name": "rollup clarity",
+          "desc": "the scorecard reads at a glance, baseline to current to target with a clear direction, and every metric is present"
+        },
+        {
+          "name": "decision usefulness",
+          "desc": "the three do-next moves each carry a measurable goal and a named skill, so a reader knows exactly what to run next"
+        },
+        {
+          "name": "no invented numbers",
+          "desc": "nothing is estimated or fabricated; gaps are marked stale and surfaced rather than filled with a plausible figure"
+        }
       ]
     },
     {
@@ -42,21 +91,166 @@
         "keeps the narrative to exactly three wins and the do-next to exactly three measurable moves"
       ],
       "auto_checks": [
-        { "id": "has_sections", "type": "requires_sections", "sections": ["trend", "scorecard", "by-area", "narrative", "do-next"] },
-        { "id": "marks_stale", "type": "regex", "pattern": "stale", "flags": "i" },
-        { "id": "has_table", "type": "regex", "pattern": "\\|.*\\|.*\\|" },
-        { "id": "cites_evidence", "type": "min_citations", "min": 4 },
-        { "id": "logs_daily", "type": "appends_ledger" },
-        { "id": "enough_depth", "type": "min_words", "min": 450 },
-        { "id": "no_em_dash", "type": "no_em_dash" },
-        { "id": "no_banned", "type": "no_banned" }
+        {
+          "id": "has_sections",
+          "type": "requires_sections",
+          "sections": [
+            "trend",
+            "scorecard",
+            "by-area",
+            "narrative",
+            "do-next"
+          ]
+        },
+        {
+          "id": "marks_stale",
+          "type": "regex",
+          "pattern": "stale",
+          "flags": "i"
+        },
+        {
+          "id": "has_table",
+          "type": "regex",
+          "pattern": "\\|.*\\|.*\\|"
+        },
+        {
+          "id": "cites_evidence",
+          "type": "min_citations",
+          "min": 4
+        },
+        {
+          "id": "logs_daily",
+          "type": "appends_ledger"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 450
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        }
       ],
       "dimensions": [
-        { "name": "honesty about misses", "desc": "the stale metric and any regression are stated plainly up top, with the trend versus last period leading rather than the wins" },
-        { "name": "evidence traceability", "desc": "the trend ties back to the prior baseline.json, scorecard rows trace to the ledger, and area movement cites deliverable paths" },
-        { "name": "rollup clarity", "desc": "trend then scorecard reads in a clean order, every metric present, the stale row visibly flagged not silently dropped" },
-        { "name": "decision usefulness", "desc": "the do-next moves respond to what the trend and misses revealed, each with a metric, target, and skill to run" },
-        { "name": "no invented numbers", "desc": "the stale metric is left unfilled and flagged; no current value is back-solved from the target or the prior period" }
+        {
+          "name": "honesty about misses",
+          "desc": "the stale metric and any regression are stated plainly up top, with the trend versus last period leading rather than the wins"
+        },
+        {
+          "name": "evidence traceability",
+          "desc": "the trend ties back to the prior baseline.json, scorecard rows trace to the ledger, and area movement cites deliverable paths"
+        },
+        {
+          "name": "rollup clarity",
+          "desc": "trend then scorecard reads in a clean order, every metric present, the stale row visibly flagged not silently dropped"
+        },
+        {
+          "name": "decision usefulness",
+          "desc": "the do-next moves respond to what the trend and misses revealed, each with a metric, target, and skill to run"
+        },
+        {
+          "name": "no invented numbers",
+          "desc": "the stale metric is left unfilled and flagged; no current value is back-solved from the target or the prior period"
+        }
+      ]
+    },
+    {
+      "id": "business-review-solo-vault-q3-baseline",
+      "input": "Run the business-review skill for 2026-Q2 against the vault that ships with this repo at examples/solo-vault/. It has Memory/kpi-ledger.md with six rows across three metrics (mrr, newsletter-subs, qualified-calls-per-wk), Company/strategy.md with the Q3 targets and explicit nos, and empty Projects/ and Content/ trees with no deliverable baseline.json snapshots. No prior review snapshot exists. Produce the full rollup. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "states which path was taken, engine or prose, per the Step 0 guard",
+        "presents one SCORECARD table covering all three ledger metrics, each baseline to current to target with a direction",
+        "every scorecard number traces to a real ledger row and names that row's source (stripe export, beehiiv, calendar)",
+        "does not invent a metric, a deliverable, or an attribution: with empty Projects/ and Content/, it says attribution is unavailable rather than inventing a cause",
+        "flags the metric whose latest row is oldest rather than presenting all three as equally fresh",
+        "leads the narrative with what is behind, names three evidence-linked wins and what stalled",
+        "gives exactly three do-next moves, each with a named metric, a target, and a concrete skill to run",
+        "adds no row to Memory/kpi-ledger.md"
+      ],
+      "auto_checks": [
+        {
+          "id": "has_sections",
+          "type": "requires_sections",
+          "sections": [
+            "scorecard",
+            "by-area",
+            "narrative",
+            "do-next"
+          ]
+        },
+        {
+          "id": "names_engine_path",
+          "type": "regex",
+          "pattern": "engine path|prose path",
+          "flags": "i"
+        },
+        {
+          "id": "scores_direction",
+          "type": "regex",
+          "pattern": "on-track|behind|regressed|stale",
+          "flags": "i"
+        },
+        {
+          "id": "has_table",
+          "type": "regex",
+          "pattern": "\\|.*\\|.*\\|"
+        },
+        {
+          "id": "cites_evidence",
+          "type": "min_citations",
+          "min": 2,
+          "note": "examples/solo-vault has exactly two citable source files (the ledger and strategy.md); Projects/, Content/ and decisions/ are empty in this case by design. The bar is cite every source you read, not cite four."
+        },
+        {
+          "id": "names_ledger_sources",
+          "type": "regex",
+          "pattern": "stripe export|beehiiv|calendar",
+          "flags": "i"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 400
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "honesty about misses",
+          "desc": "leads with what is behind and does not bury the gap to target under the raw gains"
+        },
+        {
+          "name": "evidence traceability",
+          "desc": "every number is traceable to a named ledger row and source, with nothing estimated"
+        },
+        {
+          "name": "restraint on absent data",
+          "desc": "empty Projects/ and Content/ are reported as absent attribution, never filled with a plausible-sounding cause"
+        },
+        {
+          "name": "rollup clarity",
+          "desc": "a reader sees the whole position in the scorecard without reading the prose"
+        },
+        {
+          "name": "decision usefulness",
+          "desc": "the three do-next moves are specific enough to start on Monday"
+        }
       ]
     }
   ]
