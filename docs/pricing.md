@@ -1,30 +1,34 @@
 # Pricing
 
-Fixed prices. Named. You keep your files either way. Numbers are a starting point, set the final ones before launch.
+Fixed prices. Named. You keep your files either way. The toolkit itself is public; you pay for the work, the wiring, and the cadence, never for access to your own data.
 
-## Self-Serve · $497 one time
-For an operator who runs it themselves.
-- The full plugin: 113 skills, 3 example vaults, every template.
-- Lifetime updates to v2.
-- Setup in 10 minutes. No call.
+## Self-Serve · Free
+The full toolkit, public on GitHub. No card, no call, no catch.
+- All 113 skills, 3 example vaults, every template. Clone it and run `/setup`.
+- The same repo the paid tiers are built on. Read every line before you trust it.
+- Install: `/plugin marketplace add ConversionSystem/conversion-skills`.
 
-## Pro · $97 per month
-Self-Serve plus the parts that compound.
-- The daily operator and connector setup.
-- Priority fixes.
-- The monthly business review, run for you.
+## Pro · $197 per month
+The free toolkit plus the parts that compound.
+- The daily operator and connector setup, wired to your tools.
+- Priority fixes and updates, first in line.
+- The monthly business review, run for you, from your own ledger.
 
-## Done-With-You · $2,500 one time
-We set it up with you in a week.
-- A working session to install your vault, your context, your first ledger.
-- Your top three workflows wired to your tools.
-- 30 days of support.
+## Done-With-You · $6,500 one time
+A phased install on your real business, with the exit criteria in writing.
+- Phase 1 · $2,500 · vault live: your context, your offers, your ICP, the ledger seeded with real baselines.
+- Phase 2 · $2,500 · your top three workflows wired to your tools and run once together, end to end.
+- Phase 3 · $1,500 · handoff: your team runs a full week solo, we review the receipts, 30 days of support.
+- Each phase has named success criteria before it starts. A phase that misses them is fixed before the next is billed.
 
-## Done-For-You · $7,500 plus $500 per month
-We build it, you run it.
-- We stand up the full OS on your real business.
-- The operator scheduled, connectors wired, dashboards live.
-- Monthly review and tuning. Cancel any time, you keep the vault.
+## Done-For-You · $12,500 plus $1,250 per month
+We build it, we tune it, you own it.
+- The full OS stood up on your real business: operator scheduled, connectors wired, dashboards live.
+- Monthly review and tuning against your ledger, not a slide deck.
+- Continuation priced here, up front, not discovered later. Cancel any time; the vault, the history, and every draft stay yours and keep working.
+
+## Extra hands · $1,500 per day
+Anything out of scope, priced before it starts. A new workflow, a migration, a one-off build. No discovery fee to find out.
 
 ## Agency License · $1,000 per month
 Deploy Conversion Skills for your clients.
@@ -33,9 +37,9 @@ Deploy Conversion Skills for your clients.
 - Onboarding for your team.
 
 ## Reversibility
-Everything the OS writes lives as plain markdown in a git repo you own. Stop paying and it all keeps working: the vault, the ledger, every draft, the full history. No export step, no conversion, nothing held back. Cancel by doing nothing.
+Everything the OS writes lives as plain markdown in a git repo you own. Stop paying and it all keeps working: the vault, the ledger, every draft, the full history. No export step, no conversion, nothing held back. Cancel by doing nothing. This is also why the recurring fees above are honest: they buy the work and the cadence, not the key to your own data.
 
 ## The guarantee
-If the first deliverable is not useful, the Self-Serve and Done-With-You fees are refundable inside 14 days. You keep your files.
+If a Done-With-You phase misses its written success criteria, that phase is refundable inside 14 days. Same for your first month of Pro. You keep your files, always.
 
 By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
