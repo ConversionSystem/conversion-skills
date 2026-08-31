@@ -10,7 +10,7 @@ GROUPS = [
         "setup", "memory", "operator", "optimizer", "team", "client", "connect"]),
     ("Daily operations", [
         "daily", "weekly-review", "business-review", "pipeline-update",
-        "meeting-capture", "project-update", "content-plan", "sop-create", "exec-dashboard", "monitor"]),
+        "meeting-capture", "project-update", "content-plan", "sop-create", "exec-dashboard", "monitor", "signal"]),
     ("SEO and visibility", [
         "site-audit", "web-vitals", "a11y-audit", "seo-audit", "seo-optimize", "seo-schema", "seo-programmatic", "seo-compare", "geo-optimize",
         "seo-content", "seo-technical", "seo-sitemap", "seo-hreflang", "seo-images", "seo-plan", "seo-competitor-pages"]),

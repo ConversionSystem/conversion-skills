@@ -1,7 +1,7 @@
 {
   "name": "conversion-skills",
-  "version": "2.0.0-alpha.2",
-  "description": "Conversion Skills by Conversion System. 112 Claude skills for operators and agencies: persistent business memory, a daily operator, audits, prospecting, content, and a firewalled client toolkit. Markdown and git, no database.",
+  "version": "2.0.0-alpha.3",
+  "description": "Conversion Skills by Conversion System. 113 Claude skills for operators and agencies: persistent business memory, a daily operator, audits, prospecting, content, and a firewalled client toolkit. Markdown and git, no database.",
   "author": {
     "name": "Conversion System",
     "email": "steve@conversionsystem.com"

@@ -47,6 +47,7 @@ The operating rhythm of Conversion Skills. One intent-routed entry point for res
    2. Route each to its canonical home per the root router map (facts to Company/Memory, deal items to Pipeline, client items to the correct `Clients/{slug}/`, project/content artifacts to their folders). Ambiguous items go to `Inbox/` notes for human decision, never guessed into a client folder.
    3. After a successful filing, delete the original inbox item. Items that are not filings (actions) become entries on `Operations/tasks.md`.
    4. Report a move-ledger: one line per item · `from -> to` (or `-> task`), with reason.
+   5. Surface the knowledge queue: list any `open` rows in `Memory/signals.md` and offer to run `/signal` triage on them. Do not fix them inside the daily.
 
 5. **EVENING · close the day.**
    1. Read today's `Daily/YYYY-MM-DD.md` Top 3 and compare against actual: mark each **done / moved / dropped**.

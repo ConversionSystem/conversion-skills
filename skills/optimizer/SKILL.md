@@ -83,6 +83,7 @@ Scheduled vault hygiene that audits structure, links, freshness, budgets, firewa
 - **Every finding cites a path.** No path, no finding.
 - **Frontmatter:** enforce the universal keys (`type`, `status`, `owner`, `date`, `reviewed`, `tags`≥2, `confidential`, `source`, `generated`) and the `source`+`confidence` requirement on ledger rows and decision files.
 - **Budgets:** read from `_system/config.md`; stop cleanly when a reads/writes/housekeeping cap is hit and record the remainder in the report.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Scoring a category or writing a finding with no `path:` cited, the skill's own "no path, no finding" rule broken mid-run.

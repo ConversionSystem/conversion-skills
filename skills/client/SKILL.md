@@ -33,6 +33,7 @@ Resolve the active client first. Match the requested name to exactly one existin
       - `Clients/{slug}/profile.md` · who/mandate/commercials/voice.
       - `Clients/{slug}/goals.md` · per-client KPI ledger (append-only, exact columns below) seeded with the success metric as the first target row.
       - `Clients/{slug}/context/` · `brand.md`, `stack.md`, `people.md`, `icp.md` (from the mandate interview), `offers.md`.
+      - `Clients/{slug}/signals.md` · per-client knowledge queue (header `| date | type | detail | evidence | status |`, no rows).
       - `Clients/{slug}/meetings/`, `work/`, `reports/`, `inbox/` (created as needed) and `Clients/{slug}/decisions.md`.
    4. Emit a one-screen report card: what was created, the mandate/metric, and the top 3 open questions.
 2. BRIEF · strategist context
@@ -51,7 +52,7 @@ Resolve the active client first. Match the requested name to exactly one existin
    2. Lead with numbers pulled from `goals.md` (current vs target, confidence). Then wins, work shipped, decisions, next period's plan.
    3. Flag every goal lacking a fresh ledger row (stale/no data) rather than inventing progress. Client-facing send stays a human gate.
 6. HEALTH · risk check
-   1. Score risk signals: stale metrics, missed/over-running deadlines, unanswered "waiting-on", flat/negative KPI trend, sentiment from recent `meetings/`, low touch cadence.
+   1. Score risk signals: stale metrics, missed/over-running deadlines, unanswered "waiting-on", flat/negative KPI trend, sentiment from recent `meetings/`, low touch cadence, and open rows in `Clients/{slug}/signals.md` (offer `/signal` triage on them).
    2. Write/refresh `Clients/{slug}/reports/health.md` (`generated:true`) with a RAG status + top risks + recommended interventions.
    3. Regenerate Ops rollups (pipeline/revenue) as `generated:true` aggregates; emit anonymized figures only · never expose one client's data inside another's view.
 7. ARCHIVE · offboard
@@ -61,7 +62,7 @@ Resolve the active client first. Match the requested name to exactly one existin
    4. Set every file `status:archived`, move the tree to `Clients/_archive/{slug}/`, and fix inbound links from Ops/Memory to the new path.
 
 ## Outputs
-- NEW: `Clients/{slug}/CLAUDE.md`, `profile.md`, `goals.md` (seeded target row), `context/{brand,stack,people,icp,offers}.md`, `decisions.md`, empty `meetings/`, `work/`, `reports/`, `inbox/`; plus a report card (chat only).
+- NEW: `Clients/{slug}/CLAUDE.md`, `profile.md`, `goals.md` (seeded target row), `context/{brand,stack,people,icp,offers}.md`, `signals.md` (header only), `decisions.md`, empty `meetings/`, `work/`, `reports/`, `inbox/`; plus a report card (chat only).
 - BRIEF: no files (one-screen summary in chat).
 - LOG: `Clients/{slug}/meetings/YYYY-MM-DD-{kind}.md`; appended rows in `decisions.md` and `goals.md`; draft recap if requested (`status:draft`).
 - DRAFT: `Clients/{slug}/work/{deliverable-slug}/drafts/{name}-vN.md` (`status:draft`).
@@ -79,6 +80,7 @@ Resolve the active client first. Match the requested name to exactly one existin
 - Frontmatter: universal keys on every file (`type · status · owner · date · reviewed · tags(>=2) · confidential · source · generated`); `confidential:true` across the client subtree.
 - Slugs/homes: kebab-case slug, ISO dates, one concept per file. Refuse duplicate slugs at onboarding.
 - Budgets: respect operator read/write/transcript/email/dm/housekeeping caps in `_system/config.md`; stop cleanly when a cap is hit.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - You are about to open a second `Clients/{slug}/` folder in one turn, or you pulled a fact, name, or asset from a client other than the active one.

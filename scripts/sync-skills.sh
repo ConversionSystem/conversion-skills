@@ -31,6 +31,36 @@ print(f"  OK: {len(rows)} skills validated, SKILLS.md written")
 PY
 python3 "$ROOT/scripts/gen-commands.py"
 
+echo "== generate llms.txt =="
+python3 - <<'LLMS'
+import glob, yaml
+rows = []
+for f in sorted(glob.glob('skills/*/SKILL.md')):
+    m = yaml.safe_load(open(f).read().split('---', 2)[1])
+    rows.append((m['name'], m['description']))
+DOCS = [
+    ("Getting started", "docs/getting-started.md", "install, first run, and the 10-minute setup"),
+    ("Command catalog", "docs/commands.md", "every skill, grouped, with what each needs and produces"),
+    ("Daily use", "docs/daily-use.md", "the operating cadence, day to day"),
+    ("Orchestration", "docs/orchestration.md", "how the audit skills fan out specialists and the judge"),
+    ("Confidentiality", "docs/confidentiality.md", "the agency firewall and what it guarantees"),
+    ("Connectors", "docs/connectors.md", "optional integrations and how they are gated"),
+    ("Eval method", "docs/eval.md", "how output quality is scored and tracked"),
+    ("Portability", "docs/portability.md", "what moves with you and what stays"),
+    ("Pricing", "docs/pricing.md", "plans and what each includes"),
+]
+with open('llms.txt', 'w') as out:
+    out.write("# Conversion Skills\n\n")
+    out.write(f"> {len(rows)} Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/{{name}}/SKILL.md; the vault it operates on is the user's own folder.\n\n")
+    out.write("## Docs\n\n")
+    for title, path, hook in DOCS:
+        out.write(f"- [{title}]({path}): {hook}\n")
+    out.write("\n## Skills\n\n")
+    for n, d in rows:
+        out.write(f"- [/{n}](skills/{n}/SKILL.md): {d}\n")
+print(f"  OK: llms.txt written ({len(rows)} skills, {len(DOCS)} docs)")
+LLMS
+
 # guard: no stray SKILL.md outside skills/
 stray="$(find . -name 'SKILL.md' -not -path './skills/*' -not -path './.git/*' 2>/dev/null; find . -maxdepth 1 -name '*-SKILL.md' 2>/dev/null)"
 if [ -n "$stray" ]; then echo "FAIL: stray SKILL files outside skills/:"; echo "$stray"; exit 1; fi

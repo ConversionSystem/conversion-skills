@@ -31,7 +31,7 @@ The persistent, compounding memory layer of the vault and the read/write operati
 4. **CAPTURE a lesson** (`Memory/lessons.md`): Append a dated bullet · what happened, the lesson, and where it applies. Never rewrite earlier lessons.
 5. **DEFINE a term** (`Memory/glossary.md`): If the term exists, surface the existing definition and ask before overwriting; otherwise append the term and definition in alphabetical position.
 6. **RETRIEVE**: For a metric, scan `Memory/kpi-ledger.md` from the bottom up and return the latest row for that metric. When multiple sources exist, prefer the row with higher confidence and a named `source`. For decisions/lessons/terms, read the relevant file and return the canonical entry with its date and confidence.
-7. **RESOLVE a conflict**: When two facts disagree, the one with the newer `reviewed`/`date` and higher `confidence` wins. Record the contradiction as a dated entry in `Memory/lessons.md` and flag it for the Optimizer to review. Do not silently delete the losing fact.
+7. **RESOLVE a conflict**: When two facts disagree, the one with the newer `reviewed`/`date` and higher `confidence` wins. Record the contradiction as a dated entry in `Memory/lessons.md` and append a `contradiction` row to `Memory/signals.md` so triage schedules the fix. Do not silently delete the losing fact.
 8. **Stay within budget**: respect read/write caps in `_system/config.md` and stop cleanly when a cap is hit.
 
 ## Outputs
