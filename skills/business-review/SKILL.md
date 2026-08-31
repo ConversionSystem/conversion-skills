@@ -64,6 +64,7 @@ If Python is not available or the script is missing, follow the Process by hand.
 - Lead with what is behind. The honest read is the point; do not bury regressions under wins.
 - Respect the Agency firewall · read only the active vault context; never read sibling `Clients/{slug}/` data into a shared review.
 - Frontmatter on the report carries the universal keys with `generated: true`; the report is regenerated on re-run, never patched by hand.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Writing a scorecard number that no `Memory/kpi-ledger.md` row supports, instead of marking the metric `stale`.

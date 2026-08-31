@@ -50,6 +50,7 @@ Assess the HEALTH of the pipeline (not just its data) and produce a forecast plu
 - FIREWALL (Agency): operate only within the ACTIVE client's `Clients/{slug}/`; never read or compare a sibling client; mark client outputs `confidential:true`.
 - VOICE: load `Library/styles/brand-voice.md` and `Company/brand.md` first (Agency: `Clients/{slug}/context/brand.md`) and write the review in the business's voice.
 - DATES & ROUTING: ISO dates, kebab-case slugs, canonical homes only.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Reporting a coverage ratio while no revenue target was found in strategy.md, instead of flagging that coverage cannot be scored.

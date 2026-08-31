@@ -65,6 +65,7 @@ Sweep the active book of accounts for early warning signs of churn · usage drop
 - Escalate high risk to the `_system/config.md` contact, not to the customer.
 - Every `.md` written carries universal frontmatter (type, status, owner, date, reviewed, tags >=2, confidential, source, generated); the report is `generated: true` and regenerated on re-run, never patched by hand.
 - Route outputs to canonical homes; kebab-case slugs and ISO dates throughout.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Assigning a `high`/`medium`/`low` risk level off a hunch, without naming the specific signals and a path+date behind each.

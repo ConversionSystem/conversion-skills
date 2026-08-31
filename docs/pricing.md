@@ -4,7 +4,7 @@ Fixed prices. Named. You keep your files either way. Numbers are a starting poin
 
 ## Self-Serve · $497 one time
 For an operator who runs it themselves.
-- The full plugin: 112 skills, 3 example vaults, every template.
+- The full plugin: 113 skills, 3 example vaults, every template.
 - Lifetime updates to v2.
 - Setup in 10 minutes. No call.
 
@@ -31,6 +31,9 @@ Deploy Conversion Skills for your clients.
 - Unlimited client vaults, firewalled.
 - The Client OS, the proposal and invoice templates, the delivery skills.
 - Onboarding for your team.
+
+## Reversibility
+Everything the OS writes lives as plain markdown in a git repo you own. Stop paying and it all keeps working: the vault, the ledger, every draft, the full history. No export step, no conversion, nothing held back. Cancel by doing nothing.
 
 ## The guarantee
 If the first deliverable is not useful, the Self-Serve and Done-With-You fees are refundable inside 14 days. You keep your files.
