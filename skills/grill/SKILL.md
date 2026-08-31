@@ -40,6 +40,7 @@ Before you build or spend on a NEW plan: a campaign, a launch, an offer, a hire,
 - Agency firewall. If the plan belongs to one client, read only that `Clients/{slug}/` folder, never a sibling client.
 - Mark gaps honestly. A branch with no real answer is "open" or "unproven", never a bracket placeholder and never quietly filled.
 - Stay in lane. Grill sharpens before the build; it does not render the final commit verdict (that is doubt-check) and does not document an existing process (that is process-interviewer).
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Sending more than one question in a turn, or a numbered batch, instead of the single highest-leverage one.

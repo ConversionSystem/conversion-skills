@@ -53,6 +53,7 @@ Read closed deals and the conversations behind them, surface the patterns that d
 - FIREWALL (Agency): operate only within the ACTIVE client's `Clients/{slug}/` workspace; never read a sibling client; mark all outputs `confidential:true`.
 - LEDGER: the win-rate row is APPEND-ONLY with the exact columns; never edit or reorder prior rows.
 - THIN DATA: if won+lost is too small for a stable rate or a pattern rests on a single deal, label it inferred/stale and recommend collecting more before acting.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Stating a win or loss reason that is not written in any cited deal id, account note, or meeting record.

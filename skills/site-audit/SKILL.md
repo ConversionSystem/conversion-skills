@@ -41,6 +41,7 @@ One orchestrated pass over a site: fan out the specialists, merge, judge, and re
 - Cite or it does not exist. The judge cuts uncited findings before they reach the verdict.
 - Agency firewall: read and write only the active client; outputs `confidential:true`.
 - Never invent a number; label inferred versus measured.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Returning a GO with a critical, cited blocker still open.

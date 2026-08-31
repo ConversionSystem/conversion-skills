@@ -62,6 +62,7 @@ Phase 6 · Draft-only for outbound:
 - Firewall (Agency): never read a sibling `Clients/{slug}/`; every client file `confidential:true`; route ambiguous entities to `Inbox/`.
 - Every written `.md` carries universal frontmatter (type, status, owner, date, reviewed, tags≥2, confidential, source, generated). Route facts to canonical homes; one concept per file; kebab-case slugs, ISO dates.
 - Dedupe escalations against `_system/state/escalations.md` so the same issue never re-pings.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Pulling from a connector whose `status` is not `active` in `_system/connectors.md`, or pulling a category past its budget cap in `_system/config.md` to "finish it off."

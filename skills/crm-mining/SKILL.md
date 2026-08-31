@@ -50,6 +50,7 @@ Read the pipeline and a CRM export to surface hidden revenue · stalled deals to
 - PROVENANCE: cite the CRM export for every external fact; never invent metrics, dates, owners, or amounts. Treat blank fields as gaps to flag, not values to guess.
 - LEDGER INTEGRITY: append-only; never edit or reorder prior rows; use only the locked columns and confidence vocabulary.
 - State the stalled/dormant/cold thresholds used so the list is reproducible and auditable.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - Marking a deal "stalled" or an account "dormant" without the last-activity date that crosses the threshold (no date cited = hygiene gap, not a signal).

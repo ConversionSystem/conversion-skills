@@ -7,15 +7,17 @@ The wordmark `CONVERSION / SYSTEM` with `an AI agency`. Links: Product, Pricing,
 
 ## Hero
 - Headline (Inter Tight, large): "Your tools forget. Conversion Skills don't."
-- Subhead (one line): "112 Claude skills that audit, prospect, write, and brief your business, and chart what moved each month. Plain markdown you own. No database."
+- Subhead (one line): "113 Claude skills that audit, prospect, write, and brief your business, and chart what moved each month. Plain markdown you own. No database."
 - Two buttons: Orange "Get Conversion Skills", Ink outline "Read the docs".
 
 ## Receipts band (Ink background, JetBrains Mono numbers)
 Four receipts. Each a number, a context, a named source where you have one.
-- `112` skills, one install.
+- `113` skills, one install.
 - `6` gates, green on every push.
 - `10 min` from empty folder to a working vault.
 - `0` cross-client leaks, proven by the firewall test.
+
+Under the receipts, one reversibility line in Paper on Ink: "Everything the OS writes is markdown in a git repo you own. Stop paying and you keep it all, working."
 
 ## What it does
 The 8 modules, one line each (Setup, Memory, Operator, Optimizer, Team OS, Client OS, Connector layer, Workflow Library). Pull from `README.md`.
@@ -27,7 +29,7 @@ One short block on the append-only ledger. The visual: a ledger row growing mont
 | Trait | A folder of notes | A CRM | Conversion Skills |
 |-------|-------------------|-------|---------------|
 | Memory | You reread it | Records, not context | Compounding ledger |
-| Does the work | No | No | 112 skills |
+| Does the work | No | No | 113 skills |
 | Proof | None | Vanity dashboards | The trend, from real rows |
 | You own it | Yes | No, it is their database | Yes, plain files |
 

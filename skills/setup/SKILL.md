@@ -45,14 +45,14 @@ Phase 2 · MINIMAL INTERVIEW (skippable gap-fill)
 8. Capture the outbound-approval contact and basic operator budgets for `_system/config.md`. Default budgets if the user skips.
 
 Phase 3 · SILENT SCAFFOLD (write the locked taxonomy)
-9. Create the locked top-level taxonomy for the chosen profile. Always create: `CLAUDE.md` (root router), `_system/` (`config.md`, `rules.md`, `connectors.md`, `permissions.md`, `hooks/`, `audit/`, `state/`), `Company/` (`profile.md`, `brand.md`, `offers.md`, `icp.md`, `strategy.md`, `market.md`, `competitors.md`, `stack.md`, `departments/`), `Memory/` (`kpi-ledger.md`, `decisions/`, `lessons.md`, `glossary.md`), `Projects/{slug}/`, `Content/{slug}-{date}/`, `Operations/` (`sops/`, `processes/`, `meetings/`, `reviews/`, `tasks.md`), `Daily/`, `Library/` (`playbooks/`, `templates/`, `prompts/`, `styles/`), `Inbox/`.
+9. Create the locked top-level taxonomy for the chosen profile. Always create: `CLAUDE.md` (root router), `_system/` (`config.md`, `rules.md`, `connectors.md`, `permissions.md`, `hooks/`, `audit/`, `state/`), `Company/` (`profile.md`, `brand.md`, `offers.md`, `icp.md`, `strategy.md`, `market.md`, `competitors.md`, `stack.md`, `departments/`), `Memory/` (`kpi-ledger.md`, `signals.md`, `decisions/`, `lessons.md`, `glossary.md`), `Projects/{slug}/`, `Content/{slug}-{date}/`, `Operations/` (`sops/`, `processes/`, `meetings/`, `reviews/`, `tasks.md`), `Daily/`, `Library/` (`playbooks/`, `templates/`, `prompts/`, `styles/`), `Inbox/`.
    - Solo also creates `Pipeline/` (`accounts/`, `prospects/`, `deals.md`).
    - Team also creates `Team/{person}/` (`profile.md`, `access.md`, `tasks.md`) and adds rows to `_system/permissions.md`.
    - Agency also creates `Clients/{slug}/` (firewalled, every file `confidential:true`) and `Team/{person}/`, and keeps `Pipeline/` for prospects.
 10. Write the root `CLAUDE.md` router (<=150 lines) mapping every concept to its canonical home, and a per-folder `CLAUDE.md` router (<=60 lines) in each top-level folder.
 11. Write `_system/config.md` (profile, owner, outbound-approval contact, operator budgets for reads/writes/transcripts/emails/dms/housekeeping), `_system/rules.md` (guardrails: human-approval gates, firewall, route-to-canonical, append-only ledger), and seed `_system/connectors.md` and `_system/permissions.md`.
 12. Seed `Company/*` from confirmed answers and imports. Write only what is known · no bracket placeholders; omit empty sections entirely. One concept per file, kebab-case slugs, ISO dates.
-13. Seed `Memory/kpi-ledger.md` with the exact header row, then append the user's first baseline rows (each with `source` and `confidence`); use the top goal as the `target`.
+13. Seed `Memory/signals.md` with the exact header `| date | type | detail | evidence | status |` and no rows. Seed `Memory/kpi-ledger.md` with the exact header row, then append the user's first baseline rows (each with `source` and `confidence`); use the top goal as the `target`.
 14. Create today's Daily note at `Daily/YYYY-MM-DD.md` (use the current date).
 15. Copy only the templates this profile needs from the plugin's templates into `Library/templates/` (e.g. daily note, KPI row, decision record, SOP; plus client and team templates for Agency/Team). Also seed `Library/styles/brand-voice.md` from the `brand-voice` template and `Company/brand.md` · every content, decision, and research skill reads this file first, so it must exist after setup.
 16. Put universal frontmatter on every `.md` written: `type`, `status`, `owner`, `date`, `reviewed`, `tags` (>=2), `confidential`, `source`, `generated`.
@@ -67,7 +67,7 @@ Phase 4 · FIRST DELIVERABLE + REPORT CARD
 - One `CLAUDE.md` router per top-level folder (<=60 lines each).
 - `_system/config.md`, `_system/rules.md`, `_system/connectors.md`, `_system/permissions.md` (+ `hooks/`, `audit/`, `state/` dirs).
 - `Company/profile.md`, `brand.md`, `offers.md`, `icp.md`, `strategy.md`, and any of `market.md` / `competitors.md` / `stack.md` that have real content; `departments/` dir.
-- `Memory/kpi-ledger.md` with header + first baseline rows appended (each with `source` + `confidence`); `Memory/decisions/`, `lessons.md`, `glossary.md`.
+- `Memory/kpi-ledger.md` with header + first baseline rows appended (each with `source` + `confidence`); `Memory/signals.md` (header only), `Memory/decisions/`, `lessons.md`, `glossary.md`.
 - `Daily/YYYY-MM-DD.md` · today's note.
 - `Library/templates/` · the templates this profile needs, copied from the plugin.
 - Profile-specific trees: Solo → `Pipeline/` (`accounts/`, `prospects/`, `deals.md`); Team → `Team/{person}/` + `_system/permissions.md` rows; Agency → `Clients/{slug}/` (firewalled, `confidential:true`) + `Team/{person}/`.

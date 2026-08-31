@@ -66,6 +66,7 @@ Aggregate the whole client book into a single owner-only health board · per-cli
 - PROVENANCE: every status, trend, risk flag, and firm number traces to a real file (path + date) or ledger row. Never invent a metric or a risk reason; if evidence is thin, mark it `inferred` and surface the gap. Exclude clients with missing values from the sums and note it.
 - Every `.md` written carries universal frontmatter (type, status, owner, date, reviewed, tags >=2, confidential, source, generated); the report is `generated: true` and `confidential: true`, regenerated on re-run, never patched by hand.
 - Route outputs to canonical homes; kebab-case slugs and ISO dates throughout.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 
 ## Red flags
 - A per-client row carries a status, trend, or risk flag with no `goals.md` row or report path behind it (you are narrating, not aggregating).

@@ -23,7 +23,7 @@ Compose the week's rollup: lead with what is behind, then wins, drag patterns, m
 ## Process
 1. **Resolve the window.** Compute the target ISO week (`YYYY-Www`) and its Monday–Sunday date range. Default to the week that just ended. List the `Daily/YYYY-MM-DD.md` files that fall inside it.
 2. **Read the week.** Load each daily note in range, `Pipeline/deals.md`, the operator's own `Clients/{slug}/` reports, and `Memory/kpi-ledger.md`. Load last week's review (`Daily/YYYY-W(ww-1)-review.md`) if it exists.
-3. **Lead with what is behind.** Before anything else, identify what slipped: carried-over Top 3 that did not land, deals that stalled, stale context (`reviewed` dates past their cadence), missed cadence items. State it plainly at the top · this section opens the review.
+3. **Lead with what is behind.** Before anything else, identify what slipped: carried-over Top 3 that did not land, deals that stalled, stale context (`reviewed` dates past their cadence), open rows in `Memory/signals.md`, missed cadence items. State it plainly at the top · this section opens the review.
 4. **Collect wins.** Pull concrete wins from the daily notes and deal movement. Every win links to its evidence file (e.g. `[shipped landing page](../Projects/acme-relaunch/final/index.html)`). No win without a file reference.
 5. **Name what dragged.** Identify the *pattern* behind the drag · a recurring cause (e.g. "discovery calls slipping to next day"), not a list of excuses. One pattern, stated honestly.
 6. **Read metric movement.** From `Memory/kpi-ledger.md`, report each tracked metric's baseline → current → target and direction. Flag any row with `confidence: stale` as needing a refresh. Never edit or reorder ledger rows · read only.
