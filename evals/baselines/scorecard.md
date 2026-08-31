@@ -9,6 +9,7 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 | 2026-08-31 | business-review | business-review-solo-vault-q3-baseline | 9/10 | run-1, examples/solo-vault, engine path |
 | 2026-08-31 | business-review | business-review-solo-vault-q3-baseline | 10/10 | run-1 re-scored after threshold fix |
 | 2026-08-31 | business-review | business-review-solo-vault-q3-baseline | 10/10 | run-2, after the direction-column fix |
+| 2026-08-31 | business-review | business-review-solo-vault-q3-baseline | 10/10 auto, judge 21/25 | run-2 re-scored by agents/judge.md, first independent scoring |
 
 ## Notes
 
@@ -49,3 +50,21 @@ The fix found more than the column. `skills/_lib/ledger.py` computed `vs_target`
 | decision usefulness | 5/5 | 5/5 | Run 2's second move is "re-measure", not "grow", because the data said measurement was the gap. Run 1 could not have produced that move. |
 
 Total 24/25 to **25/25**. The caveat above still applies in full: same author wrote the case, the output, and the scores. What is independent here is narrower and worth stating precisely: the engine change is covered by `scripts/test-ledger.py`, which fails on the old time-blind behaviour, and that test is not self-scored.
+
+**2026-08-31 · run 2 re-scored by `agents/judge.md` — the first independent scoring in the harness.**
+
+The judge was handed the output, the vault, the skill, and the fixture, with no prior scores disclosed. It recomputed every figure and tested 13 claims against their cited evidence: 12 real, **1 refuted**.
+
+The refuted claim is provenance, not arithmetic. Run 2 says the pace window came "from the dated goal in Company/strategy.md". strategy.md states only the end date (reach $20k MRR by 2026-09-30); the 2026-05-01 start appears nowhere in it and traces to the ledger's "Q3 baseline set" rows. Every number built on the window is correct, but the citation for its start endpoint is wrong, and the judge's contract is exactly right to refuse it: a claim is real only when the evidence directly supports it.
+
+| dimension | self (run 2) | judge | judge's reason |
+|---|---|---|---|
+| honesty about misses | 5 | 5 | leads with the untracked Priority 2; flags the least-trustworthy `ahead` |
+| evidence traceability | 5 | **3** | the vs-pace column rests on a window start mis-cited to strategy.md |
+| restraint on absent data | 5 | 5 | empties reported accurately; ledger notes quoted, not inflated into causes |
+| rollup clarity | 5 | 5 | whole position readable from the table alone |
+| decision usefulness | 5 | **3** | DO-NEXT move 2 names no skill to run, violating the case's own must list |
+
+**Self-score 25/25, judge 21/25.** The four-point gap is the measurable value of independence: both deductions are misses the self-scoring glossed over, and one of them (move 2's missing skill) violates a must line the same author wrote. Verified before recording: strategy.md checked directly (no start date present), move 2 re-read (no skill named). The judge also correctly noted "oldest row in the ledger" is loose phrasing — the 2026-05-01 baselines are literally older; the flagged fact (oldest *latest* row) is right.
+
+Standing corrections for the next run, not patched into this one (the scorecard records, it does not chase points): cite the window start to the ledger's baseline rows, and give every DO-NEXT move a concrete skill.
