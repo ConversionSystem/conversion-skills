@@ -1,6 +1,6 @@
 # Getting Started
 
-Conversion Skills is a set of 114 Claude skills. Run `/setup` and they build your business a vault: a folder of markdown files Claude treats as persistent memory, your context plus a memory ledger. The skills do real work and record what moved. No database. No platform. You own the files.
+Conversion Skills is a set of 115 Claude skills. Run `/setup` and they build your business a vault: a folder of markdown files Claude treats as persistent memory, your context plus a memory ledger. The skills do real work and record what moved. No database. No platform. You own the files.
 
 This guide takes you from nothing to a populated, governed vault in about 10 minutes.
 
@@ -90,7 +90,7 @@ Agency adds `Clients/{name}/` (firewalled). Team adds `Team/{person}/`.
 
 ## Running alongside the packs it grew from
 
-Conversion Skills absorbed the working surface of several standalone skill packs (SEO, paid ads, marketing content, YouTube, design, sales, creative, meta utilities). If any of those packs is still installed next to this plugin, 60 of the 114 command names exist twice, and a bare `/seo-audit` is a coin flip.
+Conversion Skills absorbed the working surface of several standalone skill packs (SEO, paid ads, marketing content, YouTube, design, sales, creative, meta utilities). If any of those packs is still installed next to this plugin, 60 of the 115 command names exist twice, and a bare `/seo-audit` is a coin flip.
 
 Two clean ways to run:
 

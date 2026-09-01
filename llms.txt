@@ -1,6 +1,6 @@
 # Conversion Skills
 
-> 114 Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/{name}/SKILL.md; the vault it operates on is the user's own folder.
+> 115 Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/{name}/SKILL.md; the vault it operates on is the user's own folder.
 
 ## Docs
 
@@ -108,6 +108,7 @@
 - [/signal](skills/signal/SKILL.md): Capture a knowledge signal (a gap, a contradiction, a stale fact, or a correction) as one queue row, and triage open signals into scheduled fixes, when you say /signal, log a signal, that answer was wrong, this doc is stale, flag a gap, or triage signals
 - [/site-audit](skills/site-audit/SKILL.md): Run a full site audit that fans out SEO, performance, conversion, and offer-fit specialists into one GO or NO-GO scorecard, triggered by /site-audit, "full site audit", "is this site ready", "audit the whole site", or "site readiness check"
 - [/skill-author](skills/skill-author/SKILL.md): Author a new Conversion Skills skill or sharpen an existing one in the house style then run the gates, reads CONTRIBUTING.md, BRAND.md, and GLOSSARY.md for the rules and writes skills/{name}/SKILL.md · triggers on /skill-author, "write a skill", "author a skill", "new skill", "add a skill", "fix this skill", "sharpen this skill", "skill author".
+- [/sms-campaign](skills/sms-campaign/SKILL.md): Draft an SMS broadcast or a short reactivation series to a consented list with the consent basis and channel eligibility checked first, opt-out and sender identification built into every message, and quiet hours respected, triggered by /sms-campaign, SMS campaign, text blast, reactivate the SMS list, or text message marketing
 - [/social-post](skills/social-post/SKILL.md): Draft hook-first social posts in brand voice as N variants per platform from an idea, lesson, published asset, or metric win, written as drafts you ship yourself when you say /social-post, draft a social post, write a LinkedIn post, turn this into posts, or make social variants
 - [/soft-ui](skills/soft-ui/SKILL.md): Draft a soft UI design spec with gentle depth, rounded forms, calm color, and a sample layout when you say /soft-ui, make it soft, soften the UI, or neumorphic design
 - [/sop-create](skills/sop-create/SKILL.md): Turn a described or observed process into a reusable runnable SOP saved under Operations/sops/ when you say /sop-create, create an SOP, document this process, write a standard operating procedure, or turn this workflow into an SOP
