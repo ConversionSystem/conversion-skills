@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-09-01 (roadmap access section)
+
+- `docs/roadmap.md` gains "How you get it, and why that is a roadmap item". Free by request is stated where a reader looking for product direction will find it, alongside the reason it is a maintenance commitment rather than a sales mechanic: these skills write to real files and read real numbers, so when one changes in a way that alters what it writes, the people running it should hear that from us rather than discover it. The cost is named too, fewer installs and a person in the loop granting access.
+
 ## 2026-09-01 (free by request)
 
 The repository is private. Every surface that said otherwise is corrected, and the free tier gains the one thing it was missing.
