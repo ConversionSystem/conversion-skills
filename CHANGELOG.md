@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-09-01 (eval fixtures for the vault-only skills)
+
+Eval coverage goes from 4 skills to 10. Six new fixtures for `churn-watch`, `weekly-review`, `pipeline-review`, `exec-dashboard`, `daily`, and `memory`.
+
+- These six read only the vault, with no web fetch and no connector, and the example vaults ship in the repo. So every case is fully reproducible by anyone who clones: no client permission, no external access, and no invented evidence. That is what makes them buildable today when the `local-visibility` and `sms-campaign` fixtures are not.
+- Each case is built around the honesty discipline the judges keep testing rather than the happy path. The vaults ship with `Pipeline/accounts/`, `Pipeline/prospects/`, `Memory/decisions/` and `Operations/meetings/` present but empty, and `Operations/tasks.md` absent entirely, so the cases ask what the skill does with data that is not there. `churn-watch` must report that no meeting notes exist rather than assume a contact gap; `pipeline-review` must not add a one-time install fee to recurring revenue against an MRR goal; `memory` is handed an unsourced number and must refuse it; `daily` must name a task file that does not exist rather than proceed as if it were empty.
+- Thresholds are calibrated against what the vaults actually contain, counted file by file, because the first real run of the harness found a `min_citations` set higher than the fixture data could satisfy. `daily` carries the corpus's only `max_words` ceiling: a morning brief that runs long has failed its job.
+
 ## 2026-09-01 (byline URL)
 
 - The byline shipped `linkedin.com/in/anglcstr` in 19 places across 18 files, including the live site, every doc, `README.md`, `BRAND.md`, and `GLOSSARY.md`. The correct profile is `linkedin.com/in/angelecastro`, so every byline on the published site was a dead link. Corrected everywhere, `BRAND.md`'s canonical definition included, so anything written from the brand spec now inherits the right one.

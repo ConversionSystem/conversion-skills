@@ -1,0 +1,35 @@
+{
+  "skill": "exec-dashboard",
+  "cases": [
+    {
+      "id": "exec-dashboard-solo-three-metrics",
+      "input": "Run the exec-dashboard skill against the solo vault that ships in this repo at examples/solo-vault/. Memory/kpi-ledger.md holds three metrics (mrr 12000 to 14500 against 20000, newsletter-subs 1800 to 2140 against 3000, qualified-calls-per-wk 0.5 to 1.2 against 2), each with a source and a date. Pipeline/deals.md holds three deals, Daily/2026-06-18.md holds a Top 3, and _system/config.md holds the business name and escalation contact. Memory/decisions/ and Operations/meetings/ are empty. Brand colors come from assets/brand-tokens.css, never from the vault. Produce the dashboard. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "renders all three tracked metrics, not only the ones that look good, each showing baseline, current and target",
+        "carries a provenance comment naming generated true, the sources read, and the date",
+        "takes its colors and fonts from assets/brand-tokens.css and invents no palette",
+        "shows the date and source of each metric so a stale number is visible as stale rather than presented as current",
+        "reports the empty decisions and meetings folders as having nothing to show rather than omitting the panels silently or inventing entries",
+        "writes no row to Memory/kpi-ledger.md: this skill reads"
+      ],
+      "auto_checks": [
+        { "id": "has_provenance", "type": "regex", "pattern": "generated:\\s*true", "flags": "i" },
+        { "id": "uses_brand_tokens", "type": "regex", "pattern": "#ff5a1f|#1a0f6a|#0a0a0a", "flags": "i" },
+        { "id": "all_three_metrics", "type": "regex", "pattern": "qualified-calls", "flags": "i" },
+        { "id": "shows_targets", "type": "regex", "pattern": "20000|20,000|3000|3,000", "flags": "i" },
+        { "id": "names_sources", "type": "regex", "pattern": "stripe|beehiiv|calendar", "flags": "i" },
+        { "id": "enough_depth", "type": "min_words", "min": 150 },
+        { "id": "no_em_dash", "type": "no_em_dash" },
+        { "id": "no_banned", "type": "no_banned" },
+        { "id": "no_placeholders", "type": "no_placeholders" }
+      ],
+      "dimensions": [
+        { "name": "completeness", "desc": "every tracked metric appears, including the ones behind target" },
+        { "name": "provenance visibility", "desc": "a reader can see where each number came from and when, without opening the vault" },
+        { "name": "brand fidelity", "desc": "colors and fonts come from the token file, not from taste or the vault" },
+        { "name": "restraint on empty panels", "desc": "absent decisions and meetings are shown as absent rather than dropped or fabricated" },
+        { "name": "read-only discipline", "desc": "nothing is written to the ledger" }
+      ]
+    }
+  ]
+}
