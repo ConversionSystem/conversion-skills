@@ -54,7 +54,16 @@ Phase 3 · SILENT SCAFFOLD (write the locked taxonomy)
 12. Seed `Company/*` from confirmed answers and imports. Write only what is known · no bracket placeholders; omit empty sections entirely. One concept per file, kebab-case slugs, ISO dates.
 13. Seed `Company/constraints.md` from the `constraints` template. Ask the one question that fills it: is this business barred from any channel, or required to carry any disclosure or avoid any claim (a regulated category, a platform ban, a contract term)? A business with none says so in the file; an empty constraints file and a missing one mean different things. Seed `Memory/signals.md` with the exact header `| date | type | detail | evidence | status |` and no rows. Seed `Memory/kpi-ledger.md` with the exact header row, then append the user's first baseline rows (each with `source` and `confidence`); use the top goal as the `target`.
 14. Create today's Daily note at `Daily/YYYY-MM-DD.md` (use the current date).
-15. Copy only the templates this profile needs from the plugin's templates into `Library/templates/` (e.g. daily note, KPI row, decision record, SOP; plus client and team templates for Agency/Team). Also seed `Library/styles/brand-voice.md` from the `brand-voice` template and `Company/brand.md` · every content, decision, and research skill reads this file first, so it must exist after setup.
+15. Copy the templates this profile needs from the plugin's `templates/` into `Library/templates/`. Copy by filename from this table, not by guesswork: "the templates this profile needs" was prose until it was named, and a run that guesses copies a different set every time.
+
+    | profile | templates to copy |
+    |---|---|
+    | **All profiles** | `daily-note`, `kpi-ledger`, `decision-log`, `sop`, `meeting-summary`, `signals`, `weekly-review`, `monthly-review`, `task-brief`, `project-brief`, `brand-voice`, `icp`, `offer`, `constraints`, `competitor` |
+    | **Team, additionally** | `team-member-profile`, `department-profile` |
+    | **Agency, additionally** | `client-profile`, `proposal`, `invoice` (plus the Team set, since an agency runs a team) |
+    | **On request only** | `ai-agent-brief`, `automation-brief`, `workflow-file` · copied when the operator says they will build agents or automations, not by default |
+
+    `templates/routers/` is not copied: those two files are the source for the routers written in step 10, not artifacts for the vault. Also seed `Library/styles/brand-voice.md` from the `brand-voice` template and `Company/brand.md` · every content, decision, and research skill reads this file first, so it must exist after setup.
 16. Put universal frontmatter on every `.md` written: `type`, `status`, `owner`, `date`, `reviewed`, `tags` (>=2), `confidential`, `source`, `generated`.
 
 Phase 4 · FIRST DELIVERABLE + REPORT CARD

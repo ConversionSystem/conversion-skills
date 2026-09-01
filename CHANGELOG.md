@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-01 (exercise the product)
+
+Audit finding 3: eight percent of the product had ever been exercised. Two of its four parts are now closed, and the two that are not are stated rather than papered over.
+
+- **The four `seo-audit` specialists ran for the first time.** Nine agents ship with this product and exactly one, `judge`, had ever been dispatched. All four were run in parallel against a real site from a `data/` folder populated as the parent skill populates one. Agents exercised: **1 of 9 to 5 of 9**. Recorded in `evals/runs/2026-09-01-agents-exercised.md`.
+- **They found real defects on a live site**, including a `robots.txt` whose named-crawler groups void every `Disallow` for Googlebot and Bingbot, and a `LocalBusiness` schema declaring a 50km service radius around Wyoming on a page selling to eight California cities.
+- **Three of the four caught defects in the parent's own data-gathering** and flagged them so a merge would not inherit the error: an alt-text signal that read as "all images fine" when only one content image had descriptive alt text, a schema extractor that skipped array-valued `@type` keys and so hid `Organization` and `LocalBusiness`, and a link count that was off by the skip link. That is the fan-out architecture doing the job it was designed for, on first execution.
+- **One finding applied to this repo, so it is fixed here.** The brand's Orange `#ff5a1f` carries white text at 3.12:1 against a 4.5:1 requirement, on the site's own primary CTAs at 15px. New token `--cs-orange-deep` `#dc3a00`: same hue, 4.52:1, applied to the buttons and recorded in `BRAND.md` as the accessible rendering of the sixth colour rather than a seventh colour.
+- **Templates: 3 of 23 were named by filename anywhere.** `/setup` step 15 said "copy the templates this profile needs, e.g. daily note, KPI row, decision record, SOP", which is prose, so every run guessed a different set. Step 15 now carries a per-profile table naming all 23, and new `scripts/check-templates.sh` enforces it both ways: no template exists that nothing names, and setup cannot promise a template that does not ship.
+- **Not closed, and why.** The three `ads-audit` specialists read ad-account exports nobody has, and fabricating a spend report to exercise an agent is the invented-evidence failure the eval layer exists to catch, so they stay at zero runs. Zero connector code is finding 4, a build rather than an exercise.
+
 ## 2026-09-01 (publish the evidence)
 
 - The Pages workflow now stages `evals/` alongside the docs, so `evals/runs/`, `evals/baselines/scorecard.md`, the fixtures and the evals README all resolve. The setup-timing record shipped with a citation from a live doc that returned 404, which is the same defect as citing a page that does not say what you claim: a reference nobody can follow is decoration. The scorecard is the product's strongest artifact and it was the one thing a reader could not reach.

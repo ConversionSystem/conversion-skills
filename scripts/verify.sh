@@ -19,6 +19,9 @@ echo "== paths: agency vault paths follow the client canon =="
 echo "== refs: every /command in a skill body resolves =="
 "$ROOT/scripts/check-refs.sh"
 
+echo "== templates: every template is named by setup or a skill =="
+"$ROOT/scripts/check-templates.sh"
+
 echo "== routing: collision pairs disambiguated both ways; one severity vocabulary =="
 python3 "$ROOT/scripts/check-routing.py"
 
