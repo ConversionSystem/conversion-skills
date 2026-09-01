@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-09-01 (install naming trap)
+
+- Getting-started now disambiguates **Claude Code** from **Claude Desktop** before the install steps, in the requirements table, and in troubleshooting. The two ship similarly named desktop apps, only one has `/plugin` and a folder to write a vault into, and the search result people land on is usually the wrong one. Costs a guided install its first twenty minutes; costs a self-serve installer the whole attempt.
+
 ## 2026-09-01 (trend-scan run 2)
 
 - Both trend-scan eval cases re-run to clear the run-1 coverage docks, each judged independently: single 20/25 (zero refuted across 11 claims), comparison 21/25 (15 of 16 real). GitHub joined the platform set and changed both stories: a 581-star memory-first Notion neighbor born in-window, and a 412-star self-hosted clone that targets Linear by name. Reddit is confirmed blocked at its own network edge for the run environment (evidence saved with the runs); the durable fix is a Reddit API connector in `_system/connectors.md`.

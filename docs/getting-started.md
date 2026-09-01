@@ -8,7 +8,7 @@ This guide takes you from nothing to a populated, governed vault in about 10 min
 
 | Need | Detail |
 |------|--------|
-| Claude | Claude Code (terminal, desktop, or IDE) or Cowork. |
+| Claude | **Claude Code** (terminal, desktop app, or IDE) or Cowork. Not Claude Desktop, see the note under Install. |
 | A folder | Empty. Best inside a synced drive (Google Drive, Dropbox, iCloud) so it backs up and syncs. |
 | Git | Optional, recommended. Your history and your undo button. Install from git-scm.com. |
 | A database | None. The files are the database. Git is the journal. |
@@ -17,6 +17,13 @@ This guide takes you from nothing to a populated, governed vault in about 10 min
 You do not need to be technical. If you can use a chat box and a folder, you can run this.
 
 ## 2. Install
+
+**First, the one thing that trips people up.** "Claude Code" and "Claude Desktop" are different products with confusingly similar names, and each ships a desktop app for Mac and Windows.
+
+- **Claude Code** is what this needs. It reads and writes files in a folder on your machine, and it is the only one with a `/plugin` command.
+- **Claude Desktop** is the consumer chat app. It has no plugin mechanism and no folder to write your vault into.
+
+If `/plugin` or `/setup` does nothing at all, this is almost always why: the app is running, it is just the wrong one. Download Claude Code from claude.com/claude-code before you start. If you are guiding someone else through the install, send them that link directly rather than telling them to search, because the search result they land on is usually the other product.
 
 Two ways. Pick one.
 
@@ -94,7 +101,7 @@ Either way, this plugin's skills state their boundaries in their own description
 
 ## Troubleshooting
 
-- **"Nothing happened when I typed /setup."** Make sure Claude is pointed at the folder, and that the plugin is installed (path B) or that you are running in Claude Code (path A).
+- **"Nothing happened when I typed /setup."** First check you are in Claude Code and not Claude Desktop (see the note under Install; this is the most common cause and the two apps look alike). Then make sure Claude is pointed at the folder, and that the plugin is installed (path B) or that you are running in Claude Code (path A).
 - **"It is asking me a lot of questions."** Skip the ones you do not know. The report card tells you what to fill in later. You do not need a complete answer to start.
 - **"I want to undo something."** If you used git, every session is a commit. Roll back to any point. This is why git is recommended.
 - **"Where do my files live?"** In your folder. Open it in Finder or Explorer any time. They are plain markdown.
