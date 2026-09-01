@@ -44,4 +44,4 @@ Set the cadence (hourly, daily, custom) and the budget when you run `/operator`.
 
 Credentials stay out of the vault. `scripts/scan-secrets.sh` fails the build if one slips in. The operator respects the documented rate limits and terms of each source, and stops cleanly when a budget is hit.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

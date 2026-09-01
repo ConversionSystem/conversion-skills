@@ -64,12 +64,12 @@ partner · journey · unlock · empower · transformative · holistic · seamles
 - **Buttons.** Orange primary. Solid Ink secondary. Outline tertiary. Two button styles per page, maximum. ("Send a brief", "See what we ship", "Read the contract").
 - **Receipt (the proof block).** Three parts: a number (JetBrains Mono, large), a verb-context, a named client with a date range. `2.2x · qualified leads, 11 weeks · Riverbed Dental · Mar 2025 to May 2025`. No anonymous "a leading SaaS company". Names or it did not happen.
 - **Comparison row.** Trait | Most agencies | Conversion System.
-- **Byline.** `By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr`.
+- **Byline.** `By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro`.
 - **Email signature** (plain text):
   ```
   Angel Castro · AI & Automation Lead
   Conversion System · an AI agency
-  angel@conversionsystem.com · linkedin.com/in/anglcstr
+  angel@conversionsystem.com · linkedin.com/in/angelecastro
   ```
 
 ## The house

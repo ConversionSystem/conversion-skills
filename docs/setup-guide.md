@@ -21,4 +21,4 @@ Serving clients. Adds firewalled `Clients/{slug}/` workspaces (every file `confi
 ## Upgrading
 Profiles share one structure, so Solo to Team to Agency is additive. New folders get created. Nothing is rebuilt.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

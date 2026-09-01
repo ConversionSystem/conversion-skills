@@ -29,5 +29,21 @@ while IFS= read -r f; do
   done
 done < <(grep -rIl . "${SURFACE[@]}" 2>/dev/null || true)
 
+# (c) the byline URL on every surface matches the one BRAND.md defines. A byline is a
+# brand element, and a stale one is a dead link on a published page: the shipped byline
+# pointed at a profile that was not the owner's, in 19 places, until it was caught by hand.
+CANON=$(grep -m1 -o 'linkedin\.com/in/[A-Za-z0-9-]*' BRAND.md || true)
+if [ -n "$CANON" ]; then
+  while IFS= read -r f; do
+    [ "$f" = "audit/FINDINGS.md" ] && continue   # historical evidence, quoted as it was
+    while IFS= read -r found; do
+      if [ "$found" != "$CANON" ]; then
+        echo "BRAND FAIL: byline URL in $f is $found, BRAND.md defines $CANON"
+        fail=$((fail+1))
+      fi
+    done < <(grep -o 'linkedin\.com/in/[A-Za-z0-9-]*' "$f" 2>/dev/null || true)
+  done < <(grep -rIl 'linkedin\.com/in/' "${SURFACE[@]}" audit 2>/dev/null || true)
+fi
+
 if [ "$fail" -gt 0 ]; then echo "Brand check FAILED."; exit 1; fi
 echo "Brand check passed: 0 em-dashes, 0 blocklist terms on the surface."

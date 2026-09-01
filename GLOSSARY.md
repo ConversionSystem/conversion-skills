@@ -22,4 +22,4 @@ Canonical terms for Conversion Skills. Skills reference these, they do not redef
 - **Discipline sections** · Red flags, Verification, Rationalizations, required on heavy skills.
 - **Heavy skill** · a high-stakes skill the sections gate enforces.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

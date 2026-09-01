@@ -20,4 +20,4 @@ Open two client folders. Try to reference one from the other. Run `scripts/check
 ## 14 to 15 min · The ask
 "You keep every file. Fixed price, refundable if the first deliverable is not useful." Point to `docs/pricing.md`. One next step: start the Self-Serve, or book the Done-With-You week.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

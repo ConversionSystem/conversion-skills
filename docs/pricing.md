@@ -43,4 +43,4 @@ Everything the OS writes lives as plain markdown in a git repo you own. Stop pay
 ## The guarantee
 If a Done-With-You phase misses its written success criteria, that phase is refundable inside 14 days. Same for your first month of Pro. You keep your files, always.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

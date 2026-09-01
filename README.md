@@ -54,4 +54,4 @@ BRAND.md     the Conversion System brand, enforced by scripts/check-brand.sh
 ## Receipts
 115 skills. 6 gates green on every push. 0 em-dashes. 0 cross-client leaks (a planted leak was caught and removed in test V4).
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

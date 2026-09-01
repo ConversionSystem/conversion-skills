@@ -21,4 +21,4 @@ Brand and rules:
 - **[../BRAND.md](../BRAND.md)** · The Conversion System brand.
 - **[../CONTRIBUTING.md](../CONTRIBUTING.md)** · How to add a skill and pass the gates.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro
