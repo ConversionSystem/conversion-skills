@@ -22,7 +22,7 @@ There are two scoring layers.
 
 2. Judge dimensions. The subjective axes (specificity, prioritization, evidence, actionability,
    coverage, and the like) are scored 0 to 5 by a person or by the judge agent at
-   `agents/judge.md`. This is manual by default. Run it when you change a heavy skill or
+   `agents/judge.md`, under the four independence rules below. This is manual by default. Run it when you change a heavy skill or
    before a release, not on every commit.
 
 ## Running an eval
@@ -35,6 +35,28 @@ There are two scoring layers.
    the dimension list to the judge agent.
 6. Record the run. The auto-score row is appended for you. Note the dimension scores next to it so
    the next run has a baseline to beat.
+
+## Independence, and why a score without it is worth less
+
+A dimension score is only as good as the distance between the scorer and the author. On 2026-09-01 the same session wrote the fixtures, produced the outputs, wrote the judge prompts, and read the results. Re-judging three of those outputs independently moved them by roughly twenty points, so this is measured rather than theoretical:
+
+| output | self-issued | independent | delta |
+|---|---|---|---|
+| churn-watch | 24/25 (96%) | 23/30 (77%) | -19 |
+| pipeline-review | 22/25 (88%) | 20/30 (67%) | -21 |
+
+A score is **independent** only when all four hold. Anything less is self-issued and must be recorded as such.
+
+1. **A different model from the author.** Not a different session of the same model.
+2. **No checklist from the author.** The judge derives what to test from the skill and the fixture. If the author writes "verify at least: A, B, C" then the author has chosen the findings, and anything outside A, B, C is invisible by construction.
+3. **Blind to prior scores.** No number, no summary, no "last time this scored".
+4. **Every dimension the fixture defines, counted from the fixture.** Never a fixed number.
+
+Rule 4 exists because breaking it cost the most. Two fixtures define six dimensions; the author's prompts said "the five dimensions"; both times the dropped sixth scored 1/5 and held the worst defect in the output. `scripts/eval.py checklist <skill>` now prints the count and the maximum for this reason. Count them.
+
+Rule 2 is the one that feels safe to break. It is not. The independent pass found a missing ledger append that the skill's Process step 11 requires, a required input silently skipped rather than declared absent, and a guardrail narrated instead of performed. None were in the author's checklist, so none were looked for.
+
+**A judge that cannot reach the fixture cannot judge the run.** One independent pass could not find its fixture because the fixture was sitting on an unmerged branch while the run was presented as reproducible. Land the fixture before citing the run.
 
 ## Reading drift
 

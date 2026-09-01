@@ -4,6 +4,8 @@ Auto-check pass rate per recorded run. Judge dimension scores are tracked alongs
 
 Recorded outputs are not committed (see `docs/eval.md`), so `output` names the run, not a file in this repo. A case whose input data ships in the repo is reproducible: re-run the skill on it and score again.
 
+**Every judge score below dated 2026-09-01 and not marked INDEPENDENT is self-issued**: one session wrote the fixture, produced the output, wrote the judge prompt, and read the result. `docs/eval.md` defines the four rules a score must meet to be called independent. Re-judging under those rules moved scores about twenty points, so read a self-issued number as an upper bound.
+
 | date | skill | case | auto-checks | output |
 |------|-------|------|-------------|--------|
 | 2026-08-31 | business-review | business-review-solo-vault-q3-baseline | 9/10 | run-1, examples/solo-vault, engine path |
@@ -25,6 +27,9 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 | 2026-09-01 | meeting-capture | meeting-capture-internal-with-absent-tasks-file | 11/11 auto, judge 24/25 | run-1, 2 refuted: phantom write count, wrong generated flag |
 | 2026-09-01 | project-update | project-update-missing-project-folder | 10/10 auto, judge 23/25 | run-1, contract-specified refusal; 1 refuted |
 | 2026-09-01 | content-plan | content-plan-solo-from-ledger | 11/11 auto, judge 19/25 | run-1, 5 refuted: cited fields the vault files do not contain |
+| 2026-09-01 | churn-watch | churn-watch-agency-acme-thin-evidence | judge 23/30 | **INDEPENDENT** · different model, no checklist, blind · was 24/25 self-issued |
+| 2026-09-01 | pipeline-review | pipeline-review-solo-mixed-units | judge 20/30 | **INDEPENDENT** · different model, no checklist, blind · was 22/25 self-issued |
+| 2026-09-01 | meeting-capture | meeting-capture-internal-with-absent-tasks-file | judge 13/25 | **INDEPENDENT** · scored against the skill contract: its fixture was unreachable, see notes |
 | 2026-09-01 | sop-create | sop-create-from-described-process | 12/12 auto, judge 18/25 | run-1, 3 refuted: narration claimed SOP contents the SOP lacked |
 
 ## Notes
@@ -168,3 +173,17 @@ Scores: meeting-capture 24, project-update 23, content-plan 19, sop-create 18. A
 **Also refuted, and worth keeping.** `content-plan` called a 2026-06-01 reading "2,140 today" in a plan dated 2026-09-01, three months on, with the ledger's own `stale` grade available and unused. It gave one of four pieces no numeric target and measured it on reply count, a metric the ledger does not track. And it presented the four scaffolded directories as already carrying their files, where the skill gates file creation behind human confirmation. `meeting-capture` marked the meeting record `generated: true` where the contract says false, which self-locks the file against the hand-editing the vault router forbids on generated artifacts, and omitted the required one-line `Daily/` entry.
 
 **All four fixtures were strengthened afterward**, and re-scoring caught four of the gaps mechanically: the missing Inbox path, the wrong generated flag, the absent Daily line, and the unread `brand.md`. `sop-create` still scores 13/13 under the stronger fixture while carrying its three refutations, which is the honest boundary of what an auto layer can do. The scores above were earned against the weaker versions; under the strengthened fixtures the same outputs score 10/11, 11/13, 13/13 and 12/13.
+
+**2026-09-01 · the first independent scoring, and what it cost.**
+
+Every score before this point was self-issued. The same session wrote each fixture, produced each output, wrote each judge prompt, and read each result. Three outputs were re-judged under the independence rules now written into `docs/eval.md`: a different model, no checklist from the author, blind to prior scores, and every dimension counted from the fixture. The two comparable results moved **-19 and -21 points**.
+
+**The mechanism was worse than optimism. The author's prompt suppressed the evidence.** Two fixtures define six dimensions. The author's prompts asked for "the five dimensions". Both times the dropped sixth scored **1/5** and held the worst defect in the output: `taxonomy discipline` on churn-watch, where a `medium` risk level rested on a signals-queue contradiction that fits none of the skill's five named churn signals, and `shows its working` on pipeline-review, where neither the per-deal decomposition nor the coverage band the fixture demands appears at all. One independent judge noticed the mismatch and said so rather than complying. `scripts/eval.py checklist` now prints the dimension count and the maximum.
+
+**Findings that existed only outside the author's checklist.** `pipeline-review` appends **no ledger rows at all**, though Process step 11, the Outputs section and Verification item 7 each require `pipeline-value`, `weighted-forecast` and `win-rate`; the judge confirmed the vault ledger unchanged at six rows. It also silently skips `Company/offers.md`, a listed Input, rather than declaring it absent, and states no healthy-coverage band, leaving 1.0x and 17 percent as bare multiples. None of this was in the checklist, so none of it was looked for.
+
+**A systemic finding, visible only because two outputs were judged the same way.** Both independently judged vault outputs narrate a missing required input under a "Gaps" heading and neither performs the `SIGNAL, DO NOT PATCH` append the guardrail requires. That guardrail sits on twenty skills. On this evidence it is universally narrated and never executed, which makes it decoration rather than a control. **Not fixed here. It needs its own change and its own judged run.**
+
+**A reproducibility claim that was not true.** The third independent pass could not find `evals/fixtures/meeting-capture.json` because it sat on an unmerged branch while the run was presented as fixture-backed and reproducible. That branch has since been landed, so the fixture is now on main. Its 13/25 was scored against the skill contract rather than the fixture's dimensions and is therefore **not comparable** to the 24/25 it replaces; what it establishes is the process failure, not a delta. It found the same `generated: true` violation and the same missing `Daily/` entry the self-issued pass had recorded as unscored side-notes, plus one the self-issued pass did not: `Operations/tasks.md` was left uncreated on a self-invented "absent versus empty" policy, in a run that freely created the meeting record and decision file inside folders that were equally empty.
+
+**What this row set is for.** Not to make the numbers look better. The self-issued scores stay exactly as recorded, beside the independent ones, so the gap is legible. A self-issued score is an upper bound.

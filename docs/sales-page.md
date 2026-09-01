@@ -15,7 +15,7 @@ Four receipts. Each a number, a context, a named source where you have one.
 - `115` skills, one install.
 - `6` gates, green on every push.
 - `10 min` from empty folder to a working vault.
-- `0` cross-client leaks, proven by the firewall test.
+- `1` planted leak, caught on every push by the firewall test. State it this way and not as zero leaks: the test plants one cross-client reference in a scratch vault and asserts the scanner catches it, plus asserts no false positive on a clean vault. That proves the scanner works. It does not prove any real vault is leak-free, and a receipt has to claim only what its test proves..
 
 Under the receipts, one reversibility line in Paper on Ink: "Everything the OS writes is markdown in a git repo you own. Stop paying and you keep it all, working."
 

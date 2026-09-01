@@ -7,7 +7,7 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 ## Three profiles, one architecture
 - **Solo.** One operator. Adds `Pipeline/` for deals.
 - **Team.** People, roles, real permissions, an audit trail.
-- **Agency.** Firewalled `Clients/{slug}/` workspaces. One client per task. No cross-client reads, proven by `scripts/check-firewall.sh`.
+- **Agency.** Firewalled `Clients/{slug}/` workspaces. One client per task. Cross-client reads are refused by contract in every client-facing skill, and `scripts/check-firewall.sh` scans the vault for leaks on every push. Its self-test plants a cross-client reference and asserts the scanner catches it, which proves the scanner, not the absence of leaks.
 
 ## The 8 modules
 1. **Setup.** Empty folder to a governed vault in 10 minutes.

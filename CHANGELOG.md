@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-01 (independent scoring, and honest receipts)
+
+Audit finding 1 said the evidence was self-issued and the site claimed more than its tests prove. Both are addressed.
+
+- **The receipts band no longer overclaims.** The site said `0` cross-client leaks, "proven by the firewall test". The test plants one cross-client reference in a scratch vault, asserts the scanner catches it, and asserts no false positive on a clean vault. That proves the scanner, not the absence of leaks in any real vault. The receipt now reads `1` planted leak, caught on every push, and `docs/sales-page.md` carries the reason so the copy does not drift back. `README.md` no longer claims "no cross-client reads, proven by" a script that cannot prove it.
+- **Three outputs were re-judged independently**, by a different model, with no checklist from the author, blind to prior scores. The two comparable results moved **-19 and -21 points**. Both self-issued and independent scores are now in the scorecard side by side, and every unmarked score carries a header saying it is self-issued and an upper bound.
+- **The prompt was suppressing the evidence, not just flattering it.** Two fixtures define six dimensions; the author's prompts asked for five; both times the dropped sixth scored 1/5 and held the worst defect in the output. `scripts/eval.py checklist` now prints the dimension count and the maximum, and `docs/eval.md` makes counting them from the fixture one of four rules a score must meet to be called independent. The other three: a different model, no author checklist, blind to prior scores.
+- **Recorded, not fixed, because it needs its own change:** both independently judged vault outputs narrate a missing required input and neither performs the `SIGNAL, DO NOT PATCH` append the guardrail requires. That guardrail is on twenty skills and on this evidence is never executed.
+
 ## 2026-09-01 (the last four vault-only skills)
 
 - `project-update`, `meeting-capture`, `sop-create` and `content-plan` now have fixtures and judged runs. **Judged coverage goes from 10 skills to 14**, corpus to 14 fixtures and 17 cases. Scores: meeting-capture 24/25, project-update 23/25, content-plan 19/25, sop-create 18/25.
