@@ -1,12 +1,13 @@
 # Pricing
 
-Fixed prices. Named. You keep your files either way. The toolkit itself is public; you pay for the work, the wiring, and the cadence, never for access to your own data.
+Fixed prices. Named. You keep your files either way. The toolkit itself is free; you pay for the work, the wiring, and the cadence, never for access to your own data.
 
 ## Self-Serve · Free
-The full toolkit, public on GitHub. No card, no call, no catch.
-- All 115 skills, 3 example vaults, every template. Clone it and run `/setup`.
-- The same repo the paid tiers are built on. Read every line before you trust it.
-- Install: `/plugin marketplace add ConversionSystem/conversion-skills`.
+The full toolkit, by request. No card, no call, no catch.
+- All 115 skills, 3 example vaults, every template. Yours to run and keep.
+- The same repository the paid tiers are built on. Read every line before you trust it.
+- Email steve@conversionsystem.com with your business and what you are trying to fix. You get reader access, usually the same day, and then the install is two commands.
+- Why by request rather than a public download: we would rather know who is running it, so that when something you depend on changes, you hear it from us instead of finding out.
 
 ## Pro · $197 per month
 The free toolkit plus the parts that compound.

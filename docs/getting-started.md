@@ -16,7 +16,17 @@ This guide takes you from nothing to a populated, governed vault in about 10 min
 
 You do not need to be technical. If you can use a chat box and a folder, you can run this.
 
-## 2. Install
+## 2. Get access
+
+Conversion Skills is free, and distributed by request rather than as a public download.
+
+Email **steve@conversionsystem.com** with your business, your site, and what you are trying to fix. You get reader access to the repository, usually the same day. That is the whole gate: no card, no call, no trial clock.
+
+It is by request for one reason worth stating plainly. These skills write to your business's real files and read your real numbers. When one of them changes in a way that affects what it writes, we would rather tell the people running it than publish a diff and hope. Knowing who you are is what makes that possible.
+
+Everything below assumes access is granted.
+
+## 3. Install
 
 **First, the one thing that trips people up.** "Claude Code" and "Claude Desktop" are different products with confusingly similar names, and each ships a desktop app for Mac and Windows.
 
@@ -43,7 +53,7 @@ Two ways. Pick one.
    ```
 3. Open an empty folder and run `/setup`.
 
-## 3. Pick a profile
+## 4. Pick a profile
 
 `/setup` asks which one. One architecture, three shapes.
 
@@ -53,7 +63,7 @@ Two ways. Pick one.
 
 You can start Solo and grow into Team or Agency later. Nothing gets rebuilt. See `setup-guide.md`.
 
-## 4. Your first 10 minutes
+## 5. Your first 10 minutes
 
 1. Run `/setup`.
 2. Pick your profile.
@@ -61,7 +71,7 @@ You can start Solo and grow into Team or Agency later. Nothing gets rebuilt. See
 4. Answer a few short questions. One-liner, what you sell, who you serve, your voice, your top goal for the next 90 days. Every question is skippable.
 5. Setup builds the vault, seeds your first KPI baselines, and hands you a first deliverable plus a report card that shows what is solid, thin, or missing.
 
-## 5. What you get
+## 6. What you get
 
 A folder like this:
 
@@ -81,7 +91,7 @@ Inbox/        drop anything here, triage daily.
 
 Agency adds `Clients/{name}/` (firewalled). Team adds `Team/{person}/`.
 
-## 6. What to do next
+## 7. What to do next
 
 - Tomorrow morning, run `/daily` for your brief and Top 3.
 - Read `daily-use.md` for the operating rhythm.

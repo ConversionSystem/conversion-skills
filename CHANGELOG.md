@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-01 (free by request)
+
+The repository is private. Every surface that said otherwise is corrected, and the free tier gains the one thing it was missing.
+
+- **Self-Serve stays free and becomes by request.** `docs/pricing.md` and the site no longer claim the toolkit is public on GitHub, which stopped being true when the repository went private and left a publicly served page making a false claim. Access is an email with your business and what you are trying to fix, granted usually the same day. The stated reason is the honest one: these skills write to real files and read real numbers, and knowing who runs them is what makes it possible to warn them when something changes.
+- **The site now captures.** Every call to action pointed at a repository that returns 404 to anyone outside the organisation. The nav link, the footer button, and both documentation links are fixed; the primary action is now a prefilled access request that asks for the business, the site, and the problem, so qualification happens in the first message rather than the first call.
+- **Documentation is published with the site.** `llms.txt` has been shipping relative links to `docs/` since it launched, and nothing served them. The Pages workflow now stages `docs/` and `SKILLS.md` alongside the page, so the catalog and the guides resolve. The skills themselves stay behind the request: the documentation is the pitch, the corpus is the product.
+- **`docs/getting-started.md` gains a Get access step** before Install, and the remaining sections are renumbered.
+
 ## 2026-09-01 (sms-campaign)
 
 The owned-channel skill for businesses whose paid channels are closed. 114 skills to 115.
