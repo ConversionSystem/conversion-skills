@@ -1,6 +1,6 @@
 # Quickstart
 
-A populated, governed business vault with a first deliverable in 10 minutes. Zero infra.
+A populated, governed business vault with a first deliverable. Zero infra. The machine work was timed at 1m39s on 2026-09-01 (`../evals/runs/2026-09-01-setup-timed.md`); the rest is the time you take to answer the setup questions.
 
 ## What you need
 - Claude (Claude Code or Cowork).
