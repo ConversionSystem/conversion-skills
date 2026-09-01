@@ -176,9 +176,11 @@ def cmd_checklist(skill):
         print("\nAUTO-CHECKS (run: scripts/eval.py score):")
         for ch in c["auto_checks"]:
             print(f"  - {ch['id']} ({ch['type']})")
-        print("\nJUDGE DIMENSIONS (score 0 to 5 each, by a person or the judge agent):")
+        n = len(c["dimensions"])
+        print(f"\nJUDGE DIMENSIONS ({n} of them, 0 to 5 each, max {n * 5}). Score EVERY one:")
         for d in c["dimensions"]:
             print(f"  [ _ ] {d['name']}: {d['desc']}")
+        print(f"  -> total is out of {n * 5}, not a fixed 25. Count them from the fixture, never assume.")
     return 0
 
 
