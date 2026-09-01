@@ -46,4 +46,4 @@ That has a cost we accept: fewer installs than an anonymous download would produ
 
 No dates. No feature counts as a target. Nothing here is a commitment about a quarter, because the honest driver is what the next judged run refutes, and that is not schedulable.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

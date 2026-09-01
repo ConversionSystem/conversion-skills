@@ -10,4 +10,4 @@ Open `index.html` in a browser. Fonts load from Google Fonts; offline it falls b
 - Vercel or Netlify: point at this folder, no build command, output `.`.
 - Any static host: upload `index.html`.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

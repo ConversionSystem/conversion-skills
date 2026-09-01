@@ -37,4 +37,4 @@ One short block on the append-only ledger. The visual: a ledger row growing mont
 The five tiers from `docs/pricing.md`. Fixed, named, refundable.
 
 ## Byline and CTA
-"By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr". Close with the Orange "Get Conversion Skills" button and one line: "Ten minutes from now you have a vault that remembers."
+"By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro". Close with the Orange "Get Conversion Skills" button and one line: "Ten minutes from now you have a vault that remembers."

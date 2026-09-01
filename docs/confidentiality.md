@@ -25,4 +25,4 @@ Credentials never live in the vault. `Company/stack.md` lists the tools and who 
 ## Human-approval gates
 The OS never sends a message, publishes content, deletes a file, changes pricing, edits permissions, or contacts a client on its own. Outbound is drafted `status: draft` and escalated to the contact in `_system/config.md`.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

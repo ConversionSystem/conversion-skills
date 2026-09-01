@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-09-01 (byline URL)
+
+- The byline shipped `linkedin.com/in/anglcstr` in 19 places across 18 files, including the live site, every doc, `README.md`, `BRAND.md`, and `GLOSSARY.md`. The correct profile is `linkedin.com/in/angelecastro`, so every byline on the published site was a dead link. Corrected everywhere, `BRAND.md`'s canonical definition included, so anything written from the brand spec now inherits the right one.
+- `audit/FINDINGS.md` keeps the old URL deliberately: it quotes the byline as evidence of a July finding, and rewriting evidence to match the present falsifies the record.
+- `check-brand.sh` now reads the canonical URL out of `BRAND.md` and fails if any surface disagrees, with the audit record exempted. Verified to fail on a planted regression. A byline is a brand element and a stale one is a dead link on a page people are asked to trust.
+
 ## 2026-09-01 (roadmap access section)
 
 - `docs/roadmap.md` gains "How you get it, and why that is a roadmap item". Free by request is stated where a reader looking for product direction will find it, alongside the reason it is a maintenance commitment rather than a sales mechanic: these skills write to real files and read real numbers, so when one changes in a way that alters what it writes, the people running it should hear that from us rather than discover it. The cost is named too, fewer installs and a person in the loop granting access.

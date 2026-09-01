@@ -26,4 +26,4 @@ Some Conversion Skills are orchestrators: they spawn specialist subagents in par
 - `portfolio-watch` · fans out to one `portfolio-client` per client.
 - `free-audit`, `case-study`, `business-review` · run the judge on every claim before it reaches a client.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

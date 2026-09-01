@@ -23,4 +23,4 @@ A populated, governed business vault with a first deliverable in 10 minutes. Zer
 ## Where things live
 Open `CLAUDE.md` at the vault root. It is the map. Every kind of information has one home, listed in its routing table.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

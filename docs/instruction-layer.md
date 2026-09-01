@@ -25,4 +25,4 @@ A local router shaped Purpose, Read, Write, Never, Hand-off. When a task touches
 - Generated rollups carry `generated: true` and are never hand-edited.
 - The Optimizer keeps this honest. Dead links, stale context, budget overruns, frontmatter errors, and firewall breaches each come with a fix.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

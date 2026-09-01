@@ -116,4 +116,4 @@ Either way, this plugin's skills state their boundaries in their own description
 - **"I want to undo something."** If you used git, every session is a commit. Roll back to any point. This is why git is recommended.
 - **"Where do my files live?"** In your folder. Open it in Finder or Explorer any time. They are plain markdown.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

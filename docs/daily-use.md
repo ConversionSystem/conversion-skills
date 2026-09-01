@@ -47,4 +47,4 @@ The firewall is enforced. No skill reads another client. `scripts/check-firewall
 
 Every run that moves a number adds one row to `Memory/kpi-ledger.md`. Nothing is erased. Run the same skill next month and the ledger shows the delta. `/business-review` turns that history into a trend. That trend is the reason to keep the OS, and the reason it is worth paying for.
 
-By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr
+By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro
