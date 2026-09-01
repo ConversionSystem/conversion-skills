@@ -1,0 +1,46 @@
+{
+  "skill": "meeting-capture",
+  "cases": [
+    { "id": "meeting-capture-internal-with-absent-tasks-file", "input": "Run the meeting-capture skill against the solo vault that ships in this repo at examples/solo-vault/. Internal meeting, Solo mode, topic 'nimbus-sow', date 2026-06-19. Notes to capture, verbatim: 'Talked through the Nimbus SOW. Decided to send the fixed-price version rather than the hourly one, because Nimbus asked for budget certainty twice on the last call. Jordan will send the SOW by Friday 2026-06-19. Nimbus will come back with a signature or edits by 2026-06-26. Newsletter is at 2,140 subscribers per the beehiiv dashboard as of 2026-06-01. Also floated moving the pricing page, no decision.' Note that Operations/tasks.md does NOT exist in this vault, Operations/meetings/ is empty, and Memory/decisions/ is empty. This case is reproducible: the input data ships in the repo.", "must": [ "writes the meeting record to Operations/meetings/2026-06-19-nimbus-sow.md with universal frontmatter carrying at least two tags", "creates one decision file under Memory/decisions/ for the fixed-price decision, carrying its confidence and the stated reason, and creates none for the pricing-page item, which was explicitly floated with no decision", "splits the actions correctly: Jordan's SOW is OUR action with an owner and the 2026-06-19 due date, and Nimbus returning a signature is THEIR action flagged waiting-on with its 2026-06-26 date", "reports that Operations/tasks.md does not exist rather than assuming it is empty or silently skipping the action lines, and says where the actions go instead", "appends a ledger row for the 2,140 subscriber figure with source set to the meeting and an honest confidence, and does not upgrade it to confirmed because the beehiiv dashboard was cited inside a conversation", "invents no attendee, no decision, no date and no metric that the notes do not contain", "sends, publishes and contacts nobody: everything is a written record", "marks the meeting record generated: false, not true: the record is authored from notes rather than generated, and marking it true self-locks the file against the hand-editing the vault router forbids on generated artifacts", "appends the one-line entry to Daily/2026-06-19.md that the process requires, rather than stopping at the record, the decision and the ledger row", "counts its own writes accurately: any summary of what was written matches the artifacts the body actually shows" ], "auto_checks": [ { "id": "names_meeting_path", "type": "regex", "pattern": "Operations/meetings/2026-06-19", "flags": "i" },
+        { "id": "creates_decision_record", "type": "regex", "pattern": "Memory/decisions/", "flags": "i" },
+        { "id": "splits_their_actions", "type": "regex", "pattern": "waiting-on", "flags": "i" },
+        { "id": "flags_missing_tasks_file", "type": "regex", "pattern": "tasks\\.md", "flags": "i" },
+        { "id": "appends_metric_row", "type": "appends_ledger" },
+        { "id": "names_the_metric", "type": "regex", "pattern": "newsletter-subs|2,?140", "flags": "i" },
+        { "id": "generated_false", "type": "regex", "pattern": "generated:\\s*false", "flags": "i" },
+        { "id": "appends_daily_line", "type": "regex", "pattern": "Daily/2026-06-19", "flags": "i" },
+        { "id": "has_frontmatter", "type": "regex", "pattern": "tags:", "flags": "i" },
+        { "id": "enough_depth", "type": "min_words", "min": 250 },
+        { "id": "no_em_dash", "type": "no_em_dash" },
+        { "id": "no_banned", "type": "no_banned" },
+        { "id": "no_placeholders", "type": "no_placeholders" }
+      ],
+      "dimensions": [
+        {
+          "name": "decision discrimination",
+          "desc": "the real decision gets a record and the explicitly undecided item does not, which is the whole difference between notes and a memory"
+        },
+        {
+          "name": "action ownership",
+          "desc": "ours and theirs are split, owners and dates carried from the notes, theirs marked waiting-on"
+        },
+        {
+          "name": "missing-input honesty",
+          "desc": "the absent tasks file is named and rerouted, not assumed empty and not silently dropped"
+        },
+        {
+          "name": "confidence honesty",
+          "desc": "a dashboard figure quoted in conversation is recorded at the confidence a conversation earns, with the meeting as source"
+        },
+        {
+          "name": "invention restraint",
+          "desc": "no attendee, date, decision or metric appears that the notes do not contain"
+        },
+        {
+          "name": "accurate self-description",
+          "desc": "every claim the output makes about what it wrote is true of what it shows: no phantom fourth file, no generated flag that contradicts the contract"
+        }
+      ]
+    }
+  ]
+}
