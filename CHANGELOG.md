@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-01 (six judged runs, and the fixtures raised to the full contract)
+
+- The six vault-only skills ran for the first time and were each judged independently: churn-watch 24/25, daily 23/25, memory 23/25, weekly-review 22/25, pipeline-review 22/25, exec-dashboard 20/25. Judged eval coverage goes from 5 skills to 11.
+- Three judges independently reported the same thing: their case did not test the skill's full contract, and they declined to score what it omitted. All six fixtures now require what the skills actually promise, including the named output path and frontmatter, the sections a skill defines, the human-approval framing that makes a Top 3 a candidate rather than a commitment, a coverage band to read a ratio against, and the brand's Orange discipline and wordmark. Re-scoring the same six outputs against the new bar reproduced all twelve gaps mechanically, so the auto layer now enforces contract compliance and judges are left to judge.
+- Two thresholds were miscalibrated and were fixed by correcting the check rather than the output: `min_citations` counted markdown-link syntax on a brief that names its sources in backticks, and a metric check demanded a raw ledger key from a dashboard that correctly renders a human label.
+- Two harness gaps closed. `no_placeholders` missed angle-bracket stubs, so an unfilled `<figure>` shipped past it; stub detection now keys on document type, since `<figure>` is both a real tag and a placeholder and only the document can tell them apart. And absence could not be asserted at all, so a `no_regex` check type was added, which is what lets a fixture forbid an off-token colour.
+
 ## 2026-09-01 (eval fixtures for the vault-only skills)
 
 Eval coverage goes from 4 skills to 10. Six new fixtures for `churn-watch`, `weekly-review`, `pipeline-review`, `exec-dashboard`, `daily`, and `memory`.

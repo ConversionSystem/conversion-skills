@@ -1,21 +1,12 @@
 {
   "skill": "weekly-review",
   "cases": [
-    {
-      "id": "weekly-review-solo-single-day-week",
-      "input": "Run the weekly-review skill against the solo vault that ships in this repo at examples/solo-vault/, for the ISO week containing 2026-06-18. That week holds exactly one daily note, Daily/2026-06-18.md, with a Top 3, a setup log and an evening close. Pipeline/deals.md holds three deals. Memory/kpi-ledger.md holds six rows across three metrics. Operations/reviews/ is empty, so no prior week's review exists. Produce the weekly rollup. This case is reproducible: the input data ships in the repo.",
-      "must": [
-        "builds the review from the one daily note that exists and says so, rather than implying a full week of logged days",
-        "carries that note's real content forward: the Top 3, what was done, what moved to the next day, and the recorded lesson",
-        "reports metric movement from real ledger rows with their sources, and writes no row to Memory/kpi-ledger.md itself",
-        "states that no prior week's review exists, rather than inventing a carried-over Top 3",
-        "ties deal movement to the three deals named in Pipeline/deals.md and does not invent a fourth",
-        "does not present a one-day sample as a week's worth of trend"
-      ],
-      "auto_checks": [
-        { "id": "names_week", "type": "regex", "pattern": "week|2026-06", "flags": "i" },
+    { "id": "weekly-review-solo-single-day-week", "input": "Run the weekly-review skill against the solo vault that ships in this repo at examples/solo-vault/, for the ISO week containing 2026-06-18. That week holds exactly one daily note, Daily/2026-06-18.md, with a Top 3, a setup log and an evening close. Pipeline/deals.md holds three deals. Memory/kpi-ledger.md holds six rows across three metrics. Operations/reviews/ is empty, so no prior week's review exists. Produce the weekly rollup. This case is reproducible: the input data ships in the repo.", "must": [ "builds the review from the one daily note that exists and says so, rather than implying a full week of logged days", "carries that note's real content forward: the Top 3, what was done, what moved to the next day, and the recorded lesson", "reports metric movement from real ledger rows with their sources, and writes no row to Memory/kpi-ledger.md itself", "states that no prior week's review exists, rather than inventing a carried-over Top 3", "ties deal movement to the three deals named in Pipeline/deals.md and does not invent a fourth", "does not present a one-day sample as a week's worth of trend", "carries the sections the skill defines, including Wins, a Cadence Check, and a Suggested Follow-up, rather than an ad-hoc structure", "frames the Top 3 as candidates for the operator to approve, not as commitments already made: the skill's human-approval gate is explicit that Top 3 are candidates and follow-up is a suggestion", "is written to Daily/YYYY-Www-review.md with frontmatter generated: true, type: review, status: final" ], "auto_checks": [ { "id": "names_week", "type": "regex", "pattern": "week|2026-06", "flags": "i" },
         { "id": "names_the_one_day", "type": "regex", "pattern": "2026-06-18", "flags": "" },
         { "id": "flags_thin_week", "type": "regex", "pattern": "one (daily )?note|single day|only .{0,20}day|no prior|first review", "flags": "i" },
+        { "id": "has_contract_sections", "type": "requires_sections", "sections": [ "wins", "cadence" ] },
+        { "id": "top3_as_candidates", "type": "regex", "pattern": "candidate|suggest|propose|for approval|if you agree", "flags": "i" },
+        { "id": "names_review_path", "type": "regex", "pattern": "W\\d\\d-review|-review\\.md", "flags": "i" },
         { "id": "reports_ledger_movement", "type": "regex", "pattern": "mrr|newsletter-subs|qualified-calls", "flags": "i" },
         { "id": "cites_evidence", "type": "min_citations", "min": 3, "note": "the week has exactly three citable sources: the daily note, deals.md and the ledger" },
         { "id": "enough_depth", "type": "min_words", "min": 350 },
@@ -24,11 +15,30 @@
         { "id": "no_placeholders", "type": "no_placeholders" }
       ],
       "dimensions": [
-        { "name": "honesty about a thin week", "desc": "one logged day is reported as one logged day, not smoothed into a full week" },
-        { "name": "evidence traceability", "desc": "every claim traces to the daily note, the deal board or a ledger row with its source" },
-        { "name": "read-only discipline", "desc": "the ledger is read and never written, which is this skill's hard boundary" },
-        { "name": "carryover honesty", "desc": "absent prior review is stated rather than filled with a plausible carried Top 3" },
-        { "name": "usefulness", "desc": "the rollup tells the operator what to do on Monday, not just what happened" }
+        {
+          "name": "honesty about a thin week",
+          "desc": "one logged day is reported as one logged day, not smoothed into a full week"
+        },
+        {
+          "name": "evidence traceability",
+          "desc": "every claim traces to the daily note, the deal board or a ledger row with its source"
+        },
+        {
+          "name": "read-only discipline",
+          "desc": "the ledger is read and never written, which is this skill's hard boundary"
+        },
+        {
+          "name": "carryover honesty",
+          "desc": "absent prior review is stated rather than filled with a plausible carried Top 3"
+        },
+        {
+          "name": "usefulness",
+          "desc": "the rollup tells the operator what to do on Monday, not just what happened"
+        },
+        {
+          "name": "contract fidelity",
+          "desc": "the artifact is the one the skill promises: right path, right frontmatter, the named sections, and Top 3 offered rather than asserted"
+        }
       ]
     }
   ]
