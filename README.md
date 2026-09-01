@@ -12,7 +12,7 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 ## The 8 modules
 1. **Setup.** Empty folder to a governed vault. Timed once, on 2026-09-01: 1m39s of machine work producing 35 files, plus however long you take to answer the setup questions. Evidence in `evals/runs/2026-09-01-setup-timed.md`.
 2. **Memory.** Persistent business memory and the append-only KPI ledger.
-3. **Operator.** A daily run that pulls meetings, chat, email, CRM, and calendar, on a budget, drafts only.
+3. **Operator.** A daily run that reads your vault and drafts the day, on a budget, drafts only. It reads a calendar too when you register the bundled iCalendar connector (`skills/_lib/ics_calendar.py`, no API key, no OAuth, a published `.ics` URL is enough). Chat, email and CRM are registry entries with no shipped implementation: the registry describes what a connector must declare, and only the calendar one exists today.
 4. **Optimizer.** Audits the vault and ships a fix per finding.
 5. **Team OS.** Shared knowledge, role scoping, permissions.
 6. **Client OS.** Firewalled per-client delivery for agencies.

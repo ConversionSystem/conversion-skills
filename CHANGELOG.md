@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-01 (the Operator gets one real connector)
+
+Audit finding 4: the Operator module was prose. README module 3 said it "pulls meetings, chat, email, CRM, and calendar" against zero connector implementations in the repo, and the connector registry's own example row was a placeholder calendar that nothing could enable.
+
+- **The first real connector ships**: `skills/_lib/ics_calendar.py`, standard library only. It reads a published `.ics` URL or a local export and returns the meetings in a date window as JSON. No API key, no OAuth, no account, no vendor SDK. It was chosen first because every major calendar can publish an `.ics` URL, which makes it the one integration that keeps the zero-infra promise completely intact. Verified against a live 317-event Google Calendar feed, from both a local file and the URL directly.
+- **Read-only by construction, with no write path**, because the operator drafts and a human sends. Recurring events are flagged and counted but deliberately not expanded: a half-correct reading of `RRULE`, `EXDATE`, `COUNT` and `BYDAY` would put wrong meetings in a business's calendar, and a wrong meeting is worse than a missing one, so the number of unexpanded series is returned for the caller to say out loud.
+- **`scripts/test-ics.py`, wired into `verify.sh`**: nine groups covering RFC 5545 line folding, TEXT escaping, all-day versus timed events, attendee `CN` versus bare mailto, cancelled events that must never reach a brief, recurrence counting, and window edges. Proven to fail when line unfolding is broken. One test expectation was wrong on first run and the code was right; the expectation was corrected.
+- **The claim now matches what ships.** README module 3 says the Operator reads the vault and drafts the day, and reads a calendar when the bundled connector is registered. It states plainly that chat, email and CRM are registry entries with no shipped implementation. `docs/connectors.md` opens with what actually ships, and the registry's example row now points at the real module with a comment saying it is the only one with code behind it. A run with no active calendar row reads the vault alone and says so rather than implying it checked anything external.
+
 ## 2026-09-01 (exercise the product)
 
 Audit finding 3: eight percent of the product had ever been exercised. Two of its four parts are now closed, and the two that are not are stated rather than papered over.
