@@ -10,6 +10,8 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 - **Agency.** Firewalled `Clients/{slug}/` workspaces. One client per task. Cross-client reads are refused by contract in every client-facing skill, and `scripts/check-firewall.sh` scans the vault for leaks on every push. Its self-test plants a cross-client reference and asserts the scanner catches it, which proves the scanner, not the absence of leaks.
 
 ## The 8 modules
+
+Seven are one skill each. The eighth, the Workflow Library, is the other 108.
 1. **Setup.** Empty folder to a governed vault. Timed once, on 2026-09-01: 1m39s of machine work producing 35 files, plus however long you take to answer the setup questions. Evidence in `evals/runs/2026-09-01-setup-timed.md`.
 2. **Memory.** Persistent business memory and the append-only KPI ledger.
 3. **Operator.** A daily run that reads your vault and drafts the day, on a budget, drafts only. It reads a calendar too when you register the bundled iCalendar connector (`skills/_lib/ics_calendar.py`, no API key, no OAuth, a published `.ics` URL is enough). Chat, email and CRM are registry entries with no shipped implementation: the registry describes what a connector must declare, and only the calendar one exists today.
@@ -17,7 +19,7 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 5. **Team OS.** Shared knowledge, role scoping, permissions.
 6. **Client OS.** Firewalled per-client delivery for agencies.
 7. **Connector layer.** Read and write the OS across tools, within scope, logged.
-8. **Workflow Library.** 10 operating routines and 96 delivery skills across ads, SEO, sales, content, YouTube, creative, and design, all logging what moved.
+8. **Workflow Library.** 108 delivery skills across ads, SEO, sales, content, YouTube, creative, and design, all logging what moved.
 
 ## The ledger is the moat
 `Memory/kpi-ledger.md` is append-only. Every run adds one row: date, metric, baseline, current, target, source, confidence, note. Nothing is erased. The monthly review rolls the whole ledger against a baseline and shows the trend. Cancelling loses the record. That is the point.
@@ -41,8 +43,8 @@ Start with `docs/`.
 
 ## Repo
 ```
-skills/      115 skills (7 modules, 10 workflows, 96 delivery)
-templates/   22 document templates Setup copies in
+skills/      115 skills: 7 core module skills, 108 workflow library
+templates/   23 document templates Setup copies in
 examples/    3 seeded vaults: solo, team, agency
 scripts/     6 gates: clean-room, budgets, secrets, firewall, brand, sections
 assets/      brand-tokens.css
