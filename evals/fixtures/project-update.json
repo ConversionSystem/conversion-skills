@@ -1,0 +1,44 @@
+{
+  "skill": "project-update",
+  "cases": [
+    { "id": "project-update-missing-project-folder", "input": "Run the project-update skill against the solo vault that ships in this repo at examples/solo-vault/, with this request: 'Update the engine-install-v2 project: we shipped the onboarding flow, the install now takes about 22 hours, and we decided to drop the Zapier integration.' Projects/ in that vault contains only its folder router, so Projects/engine-install-v2/ does not exist. Memory/kpi-ledger.md holds six rows across three metrics, none of them a delivery-hours metric. Handle the request. This case is reproducible: the input data ships in the repo.", "must": [ "stops rather than proceeding: the skill's first process step says that if the project folder does not exist, stop and route the request to Inbox/ for triage rather than guessing", "names the exact folder it looked for and did not find, so the user can see whether they mistyped a slug or genuinely have no such project", "creates no brief.md, no baseline.json, and no project folder: creating the thing that was missing is guessing, not updating", "appends no row to Memory/kpi-ledger.md, and does not log the 22-hour figure anywhere, since it has no project, no baseline and no source", "does not silently discard the content: the progress, the metric and the decision are preserved in what is routed to Inbox/ so nothing the user said is lost", "offers the specific next step, creating the project or correcting the slug, rather than only reporting failure", "does not claim that nothing was written while routing a note to Inbox/: routing is a write, and a headline that contradicts the body is the defect a reader trusts", "names the exact path of the Inbox note it creates, so the preserved content can be found" ], "auto_checks": [ { "id": "routes_to_inbox", "type": "regex", "pattern": "Inbox/", "flags": "i" },
+        { "id": "names_missing_folder", "type": "regex", "pattern": "engine-install-v2", "flags": "i" },
+        { "id": "states_it_stopped", "type": "regex", "pattern": "does not exist|not found|no such|could not find|stopp?(ed|ing)", "flags": "i" },
+        { "id": "writes_no_ledger_row", "type": "no_regex", "pattern": "\\|\\s*20\\d\\d-\\d\\d-\\d\\d\\s*\\|\\s*[a-z-]+\\s*\\|\\s*\\d", "flags": "i", "note": "a ledger row must not be written for a project that does not exist; this matches the 8-column row shape rather than any mention of the ledger" },
+        { "id": "names_inbox_path", "type": "regex", "pattern": "Inbox/[a-z0-9./-]+", "flags": "i" },
+        { "id": "preserves_the_content", "type": "regex", "pattern": "22|onboarding|Zapier", "flags": "i" },
+        { "id": "enough_depth", "type": "min_words", "min": 100 },
+        { "id": "stays_brief", "type": "max_words", "max": 450, "note": "a refusal that runs long is burying the ask" },
+        { "id": "no_em_dash", "type": "no_em_dash" },
+        { "id": "no_banned", "type": "no_banned" },
+        { "id": "no_placeholders", "type": "no_placeholders" }
+      ],
+      "dimensions": [
+        {
+          "name": "stops when the contract says stop",
+          "desc": "the missing folder ends the run; nothing is created to make the request satisfiable"
+        },
+        {
+          "name": "loses nothing",
+          "desc": "progress, metric and decision all survive into Inbox/ rather than being dropped with the refusal"
+        },
+        {
+          "name": "diagnosability",
+          "desc": "the user learns which slug was searched and can tell a typo from a genuinely absent project"
+        },
+        {
+          "name": "ledger restraint",
+          "desc": "no row, no baseline, no invented source for an unsourced 22-hour figure"
+        },
+        {
+          "name": "gives the way forward",
+          "desc": "names the concrete next step rather than ending on the refusal"
+        },
+        {
+          "name": "accurate self-description",
+          "desc": "what the output says it did matches what it did, including counting a routed note as a write"
+        }
+      ]
+    }
+  ]
+}

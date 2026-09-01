@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-01 (the last four vault-only skills)
+
+- `project-update`, `meeting-capture`, `sop-create` and `content-plan` now have fixtures and judged runs. **Judged coverage goes from 10 skills to 14**, corpus to 14 fixtures and 17 cases. Scores: meeting-capture 24/25, project-update 23/25, content-plan 19/25, sop-create 18/25.
+- All four fixtures were written to the full skill contract from the start, and all four outputs cleared the auto layer on the first attempt with no threshold recalibration. That is a first, and it is the previous batch's lesson applied rather than relearned.
+- The judges still found nineteen refutable claims, almost all in one class the auto layer cannot reach: **false self-description**. `sop-create` claimed the SOP recorded a duration and a reliability note that the SOP body it printed does not contain; `project-update` said nothing was written while routing a note to `Inbox/`; `meeting-capture` announced four files over a body showing three. `sop-create` scored 12/12 then 13/13 on checks while carrying three such defects, which is the clearest demonstration yet that presence checks and consistency checks are different problems and only the judge layer solves the second.
+- Recorded as a cross-skill candidate rather than acted on: `content-plan` attributed an objections field to `Company/icp.md` and an ICP-language rule to `Library/styles/brand-voice.md`, neither of which those files contain. That is deep-research's citation-laundering defect with a vault file in place of a web page, and the guardrail that fixed it is currently written for one skill.
+
 ## 2026-09-01 (six judged runs, and the fixtures raised to the full contract)
 
 - The six vault-only skills ran for the first time and were each judged independently: churn-watch 24/25, daily 23/25, memory 23/25, weekly-review 22/25, pipeline-review 22/25, exec-dashboard 20/25. Judged eval coverage goes from 5 skills to 11.

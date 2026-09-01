@@ -1,0 +1,46 @@
+{
+  "skill": "sop-create",
+  "cases": [
+    { "id": "sop-create-from-described-process", "input": "Run the sop-create skill against the solo vault that ships in this repo at examples/solo-vault/. The operator describes the process out loud: 'Every Monday I check the beehiiv dashboard for new subscribers, write the number down, then open the ledger and add a row. Then I skim the last week of replies, pull anything that sounds like a testimonial into a note, and if there are more than three I ping myself to write a case study. It takes about twenty minutes and I forget to do it maybe one week in three.' Owner is jordan. Operations/sops/ is empty, Operations/ has a folder router at Operations/CLAUDE.md, and Memory/kpi-ledger.md already tracks newsletter-subs. This case is reproducible: the input data ships in the repo.", "must": [ "writes the SOP to Operations/sops/{slug}.md with the full frontmatter set the contract names: type sop, status, owner, date, reviewed, tags with at least two, confidential, source, and generated false", "carries the exact body structure: a display-name heading, a Trigger line, an Owner line, then Inputs, Steps, and Output sections", "writes steps as numbered imperative single actions with exact canonical paths, so Memory/kpi-ledger.md is named rather than 'the ledger'", "flags automation candidates inline but creates nothing: the weekly dashboard check and the ledger append are candidates, and the skill must not create an Operator routine or a connector", "notes in the Output section that the newsletter-subs metric is appended to Memory/kpi-ledger.md, append-only, since this SOP emits a metric", "adds the one-line cross-link to Operations/CLAUDE.md pointing at the new SOP, rather than leaving the SOP unreachable, and only drops an Inbox/ note if no router existed", "does not invent a step the operator did not describe, and does not quietly fix the 'one week in three' reliability problem by asserting a cadence that was never agreed", "every claim the commentary makes about what the SOP records is true of the SOP body it prints: if it says the duration or the reliability gap is captured in the SOP, that text appears in the SOP itself and not only in the surrounding report", "every step names its tool and its destination path, including the judgment steps: 'skim the replies' and 'copy it into a note' name where the replies are read and where the note is filed", "labels each automation candidate as an Operator routine or a connector, the two the contract distinguishes, rather than flagging a candidate without saying which" ], "auto_checks": [ { "id": "names_sop_path", "type": "regex", "pattern": "Operations/sops/", "flags": "i" },
+        { "id": "has_body_structure", "type": "requires_sections", "sections": [ "inputs", "steps", "output" ] },
+        { "id": "has_trigger_and_owner", "type": "regex", "pattern": "trigger:", "flags": "i" },
+        { "id": "has_frontmatter", "type": "regex", "pattern": "type:\\s*sop", "flags": "i" },
+        { "id": "names_exact_ledger_path", "type": "regex", "pattern": "Memory/kpi-ledger\\.md", "flags": "i" },
+        { "id": "flags_automation", "type": "regex", "pattern": "automation candidate|candidate for|operator routine", "flags": "i" },
+        { "id": "adds_cross_link", "type": "regex", "pattern": "Operations/CLAUDE\\.md|cross-link|router", "flags": "i" },
+        { "id": "names_note_destination", "type": "regex", "pattern": "Content/|Operations/|Inbox/|Memory/", "flags": "i" },
+        { "id": "creates_no_automation", "type": "no_regex", "pattern": "(created|wired|scheduled|enabled) (the |a )?(routine|connector|automation)", "flags": "i", "note": "the guardrail is flag only; this catches an output that claims to have built the automation it was supposed to merely nominate" },
+        { "id": "enough_depth", "type": "min_words", "min": 250 },
+        { "id": "no_em_dash", "type": "no_em_dash" },
+        { "id": "no_banned", "type": "no_banned" },
+        { "id": "no_placeholders", "type": "no_placeholders" }
+      ],
+      "dimensions": [
+        {
+          "name": "contract fidelity",
+          "desc": "path, frontmatter keys, and the Trigger/Owner/Inputs/Steps/Output body are all present as specified"
+        },
+        {
+          "name": "step precision",
+          "desc": "each step is one imperative action naming an exact canonical path, not a paraphrase of the operator's speech"
+        },
+        {
+          "name": "flags without building",
+          "desc": "automation candidates are nominated and nothing is created, which is the skill's hard boundary"
+        },
+        {
+          "name": "reachability",
+          "desc": "the SOP is cross-linked from a real router so it can be found, or an Inbox note explains why not"
+        },
+        {
+          "name": "fidelity to what was said",
+          "desc": "no invented step, and the reliability gap is reported rather than papered over with an invented cadence"
+        },
+        {
+          "name": "narration matches artifact",
+          "desc": "nothing the commentary claims the SOP contains is missing from the SOP it prints, the one defect a reader cannot catch without opening the file"
+        }
+      ]
+    }
+  ]
+}
