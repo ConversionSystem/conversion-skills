@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-09-01 (coexistence)
+
+- Getting-started gains "Running alongside the packs it grew from": 60 of the 113 command names collide when the source packs (SEO, ads, marketing, YouTube, design, sales, creative, meta) are installed next to this plugin. The section ships the measured supersede map, 7 packs fully covered and safe to disable, 3 covered except a router or variant, 1 (`meta`) with unique skills worth keeping, plus the namespaced escape hatch `conversion-skills:{command}` for anyone running both.
+
 ## 2026-08-31 (honest pricing)
 
 The pricing page stops contradicting the public repo, and the labor tiers stop working below their own day rate. Repriced against a competitor's real deal sheet (a consultative pilot at $13,150 plus $1,950 per month platform, $2,000 per day consulting).

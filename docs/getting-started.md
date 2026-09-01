@@ -81,6 +81,17 @@ Agency adds `Clients/{name}/` (firewalled). Team adds `Team/{person}/`.
 - Read `commands.md` for the full list of what you can ask for.
 - When you want the OS to update itself from meetings and email, read `connectors.md`.
 
+## Running alongside the packs it grew from
+
+Conversion Skills absorbed the working surface of several standalone skill packs (SEO, paid ads, marketing content, YouTube, design, sales, creative, meta utilities). If any of those packs is still installed next to this plugin, 60 of the 113 command names exist twice, and a bare `/seo-audit` is a coin flip.
+
+Two clean ways to run:
+
+1. **Disable the superseded packs** (recommended). Fully covered here, nothing lost by turning them off: `marketing`, `youtube`, `design`, `product`, `operations`, `sales`, `higgsfield`. Covered except a router or variant you likely never call: `seo` (keeps only its `seo` router and `seo-page`), `ads` (its `ads` router and `infographic-v2`), `creative` (older `infographic` variants). One pack keeps unique skills, so keep it if you use them: `meta` (`agent-browser`, `openrouter`, `refresh`).
+2. **Invoke namespaced.** Every command here also answers to its full name, `conversion-skills:{command}` (for example `conversion-skills:seo-audit`). Unambiguous with any set of packs installed, at the cost of longer commands.
+
+Either way, this plugin's skills state their boundaries in their own descriptions, so `/find-skill` can always tell you which one you want.
+
 ## Troubleshooting
 
 - **"Nothing happened when I typed /setup."** Make sure Claude is pointed at the folder, and that the plugin is installed (path B) or that you are running in Claude Code (path A).
