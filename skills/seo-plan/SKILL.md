@@ -1,6 +1,6 @@
 ---
 name: seo-plan
-description: Builds an SEO roadmap from your ICP, offers, and competitors with keyword clusters by intent, a priority order, and a content calendar tied to an organic traffic metric when you say /seo-plan, SEO plan, SEO roadmap, keyword strategy, plan our content, or build an SEO calendar
+description: Builds an SEO roadmap from your ICP, offers, and competitors with keyword clusters by intent, a priority order, and a content calendar tied to an organic traffic metric when you say /seo-plan, SEO plan, SEO roadmap, keyword strategy, plan our organic search, or build an SEO calendar
 ---
 
 # SEO Plan
