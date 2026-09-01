@@ -26,6 +26,14 @@ jobs:
           cp llms.txt _pages/
           cp docs/*.md _pages/docs/
           cp SKILLS.md _pages/
+          # The evidence layer is published too. Docs cite evals/runs/ and evals/baselines/,
+          # and a citation nobody can follow is decoration: the setup-timing link 404'd on a
+          # live page until this line existed.
+          mkdir -p _pages/evals/runs _pages/evals/baselines _pages/evals/fixtures
+          cp evals/runs/*.md _pages/evals/runs/ 2>/dev/null || true
+          cp evals/baselines/*.md _pages/evals/baselines/
+          cp evals/fixtures/*.json _pages/evals/fixtures/
+          cp evals/README.md _pages/evals/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-09-01 (publish the evidence)
+
+- The Pages workflow now stages `evals/` alongside the docs, so `evals/runs/`, `evals/baselines/scorecard.md`, the fixtures and the evals README all resolve. The setup-timing record shipped with a citation from a live doc that returned 404, which is the same defect as citing a page that does not say what you claim: a reference nobody can follow is decoration. The scorecard is the product's strongest artifact and it was the one thing a reader could not reach.
+
 ## 2026-09-01 (the setup claim, measured)
 
 Audit finding 2: "Setup in 10 minutes" shipped on six surfaces with no measurement behind it, flagged in the July audit as needing a real timed run and never done.
