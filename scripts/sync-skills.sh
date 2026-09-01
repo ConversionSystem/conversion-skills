@@ -48,6 +48,7 @@ DOCS = [
     ("Eval method", "docs/eval.md", "how output quality is scored and tracked"),
     ("Portability", "docs/portability.md", "what moves with you and what stays"),
     ("Pricing", "docs/pricing.md", "plans and what each includes"),
+    ("Roadmap", "docs/roadmap.md", "where the product is going and what it cannot yet prove"),
 ]
 with open('llms.txt', 'w') as out:
     out.write("# Conversion Skills\n\n")
