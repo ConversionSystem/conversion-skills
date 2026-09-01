@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-01 (local-visibility)
+
+New skill for the businesses the ads skills must refuse. 113 skills to 114.
+
+- `/local-visibility` audits where a walk-in business gets found off its own site: the Google Business Profile behind the local pack, and the category directories (Weedmaps and Leafly for cannabis, Yelp and Apple Maps generally). Scored per-surface gap report, a NAP consistency table with mismatches quoted verbatim, quick wins, and draft listing copy plus review replies a human ships through the approval gate.
+- Constraints-first by design: it reads `constraints.md` before drafting a word, flags prohibited claims on live listings as critical findings, carries required disclosures into every draft, and never proposes a prohibited ad platform as a workaround · for a regulated category the channel ban is the reason these surfaces carry the whole acquisition load.
+- Honest about its reach: public fetches see listings, not rankings; displayed review counts are quoted, dated, `reported`-confidence values, never presented as measured analytics; a surface that will not fetch is unverified, not guessed.
+- Ships as the 20th heavy skill (Red flags, Verification, Rationalizations, SIGNAL DO NOT PATCH), gated by `check-sections.sh`; grouped under SEO and visibility.
+
 ## 2026-09-01 (coexistence)
 
 - Getting-started gains "Running alongside the packs it grew from": 60 of the 113 command names collide when the source packs (SEO, ads, marketing, YouTube, design, sales, creative, meta) are installed next to this plugin. The section ships the measured supersede map, 7 packs fully covered and safe to disable, 3 covered except a router or variant, 1 (`meta`) with unique skills worth keeping, plus the namespaced escape hatch `conversion-skills:{command}` for anyone running both.

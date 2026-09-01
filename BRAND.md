@@ -80,7 +80,7 @@ Conversion System is the parent, an AI agency for mid-market B2B (conversionsyst
 - **Studio**, service line, six-week conversion sprints, fixed price, a named team.
 - **Audit**, the free conversion audit, the lead-gen tool that feeds Studio.
 - **Conversion OS**, the self-serve business OS, the flagship operators run their own business on.
-- **Conversion Skills** (this repo): the 113-skill toolkit and marketplace for operators and agencies. It powers and complements Conversion OS, and carries the agency Client OS and delivery skills. Parent-branded for now; product wordmark `CONVERSION / SKILLS`.
+- **Conversion Skills** (this repo): the 114-skill toolkit and marketplace for operators and agencies. It powers and complements Conversion OS, and carries the agency Client OS and delivery skills. Parent-branded for now; product wordmark `CONVERSION / SKILLS`.
 
 Shared across the house: the hiring bar, the pricing philosophy (fixed, named, refundable), the stance on AI as a tool not the product. Not shared: typefaces, color palettes, component kits, voice, logo systems.
 

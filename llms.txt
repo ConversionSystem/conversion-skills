@@ -1,6 +1,6 @@
 # Conversion Skills
 
-> 113 Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/{name}/SKILL.md; the vault it operates on is the user's own folder.
+> 114 Claude skills for business operators and agencies, by Conversion System. Plain markdown and git, no database. Every skill is a prose contract in skills/{name}/SKILL.md; the vault it operates on is the user's own folder.
 
 ## Docs
 
@@ -71,6 +71,7 @@
 - [/lead-research](skills/lead-research/SKILL.md): Research a target account or prospect from public sources and write a fit-scored profile with outreach hooks, triggered by /lead-research, "research this lead", "research this account", "look up this prospect", "build a prospect profile", or "who are they and how do we get in"
 - [/linkedin-post-engagers](skills/linkedin-post-engagers/SKILL.md): Turn a LinkedIn post URL or an export of who reacted and commented into a prioritized outreach list scored against your ICP, each person carrying a personalized hook earned from a real signal · triggers on /linkedin-post-engagers, "who engaged with this post", "LinkedIn post engagers", "score the people who liked my post", "outreach list from a LinkedIn post", "warm leads from LinkedIn", "rank the commenters", "build prospects from engagement"
 - [/linkedin-writer](skills/linkedin-writer/SKILL.md): Draft LinkedIn posts in brand voice from an idea, lesson, result, or offer, with a hook-first main post and two variants, triggered by /linkedin-writer, "write a LinkedIn post", "draft a LinkedIn post", or "turn this into a LinkedIn post"
+- [/local-visibility](skills/local-visibility/SKILL.md): Audit and improve where a physical-location business gets found off its own site, the Google Business Profile behind the local pack plus the directories that own its category (Weedmaps, Leafly, Yelp, Apple Maps), and draft the fixes, when you say /local-visibility, local pack, Google Business Profile, GBP audit, Weedmaps listing, or dispensary visibility
 - [/mcp-builder](skills/mcp-builder/SKILL.md): Scaffold a runnable MCP server from a described capability with typed tools, transport, and skeleton code, triggered by /mcp-builder, "build an MCP", "scaffold MCP server", or "wrap this API as a tool"
 - [/meeting-capture](skills/meeting-capture/SKILL.md): Process a meeting transcript or notes into the vault · files the meeting record, routes decisions, actions, metrics, people and signals to their canonical homes, and logs to Daily · triggered by /meeting-capture, "capture meeting", "process this transcript", "log meeting notes", or "file these meeting notes"
 - [/memory](skills/memory/SKILL.md): Persistent business memory operations · append KPI ledger rows, record decisions, capture lessons, define glossary terms, and retrieve what we know about a metric or what moved; invoke when /memory, logging results or asking what do we know about X.
