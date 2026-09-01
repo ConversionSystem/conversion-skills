@@ -16,6 +16,7 @@ The daily autonomous operator that keeps the OS current: read, pull, synthesize,
 - Today's date (ISO `YYYY-MM-DD`) and cadence label (e.g. daily, twice-daily).
 - Root router `CLAUDE.md` and `_system/config.md` (budgets, signature, escalation contact, active profile).
 - `_system/rules.md`, `_system/connectors.md` (which connectors are ENABLED), `references/connectors.md`.
+- The bundled iCalendar connector `skills/_lib/ics_calendar.py` when a calendar row in `_system/connectors.md` is `active`: run it against the registered `.ics` URL for today's window and read the meetings from its JSON. It is the only connector with a shipped implementation. Every other row in that registry is a declaration with no code behind it, so a run with no active calendar row reads the vault alone and says so rather than implying it checked anything external.
 - Latest `Daily/` note and current state of `Memory/kpi-ledger.md`.
 - Optional setup flag: generate-run-prompt and/or schedule-cron.
 

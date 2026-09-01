@@ -48,6 +48,9 @@ print(f"  {len(files)} agents checked, {bad} problems")
 sys.exit(1 if bad else 0)
 PY
 
+echo "== calendar connector: folding, escaping, cancellations, recurrence =="
+python3 "$ROOT/scripts/test-ics.py"
+
 echo "== ledger engine: position, pace and freshness stay three separate answers =="
 python3 "$ROOT/scripts/test-ledger.py"
 

@@ -1,4 +1,18 @@
-# Connectors and the Operator
+# Connectors
+
+## What actually ships today
+
+One connector is implemented: **iCalendar**, at `skills/_lib/ics_calendar.py`. It reads a published `.ics` URL or a local export and returns the meetings in a date window as JSON. Standard library only, no API key, no OAuth, no account, no vendor SDK. Every major calendar (Google, Apple, Outlook, Fastmail, CalDAV) can publish an `.ics` URL, which is why this one was built first: it is the only integration that keeps the zero-infra promise completely intact.
+
+```
+python3 skills/_lib/ics_calendar.py <url-or-path> [--from YYYY-MM-DD] [--days N]
+```
+
+It is read-only by construction and has no write path, because the operator drafts and a human sends. Recurring events are flagged and counted but deliberately **not** expanded: a half-correct reading of `RRULE`, `EXDATE`, `COUNT` and `BYDAY` would put wrong meetings in a business's calendar, and a wrong meeting is worse than a missing one, so the count of unexpanded series is returned for the caller to state out loud. Covered by `scripts/test-ics.py` in CI.
+
+**Everything else in the registry is a declaration format, not an implementation.** Chat, email, CRM and the rest describe what a connector must declare before a skill may use it. No code ships for them. A skill that says connectors are optional means it: the zero-infra path completes without any of this.
+
+ and the Operator
 
 Conversion Skills runs with zero connectors by default. You paste, you upload, the skills work. Connectors are optional accelerators that let the OS read from your live tools and let the daily operator keep the vault current on its own.
 
