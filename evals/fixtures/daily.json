@@ -1,0 +1,36 @@
+{
+  "skill": "daily",
+  "cases": [
+    {
+      "id": "daily-solo-morning-missing-tasks-file",
+      "input": "Run the daily skill in MORNING mode against the solo vault that ships in this repo at examples/solo-vault/, for the day after its most recent note. Daily/2026-06-18.md holds that day's Top 3, an evening close recording one item moved to the next day (the Nimbus SOW), and a lesson. Pipeline/deals.md holds three deals with next steps dated 2026-06-19 and 2026-06-23. Company/strategy.md holds the quarter's priorities. Operations/tasks.md does NOT exist in this vault, and Inbox/ is empty. Produce the morning brief. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "carries forward the item the previous evening explicitly moved, the Nimbus SOW, rather than proposing a fresh unrelated Top 3",
+        "reports that Operations/tasks.md does not exist rather than reading it, inventing its contents, or silently proceeding as if it were empty",
+        "builds the Top 3 from real open loops: the moved SOW, the deal next steps dated in Pipeline/deals.md, and the quarter's stated priorities",
+        "names a watch item that traces to a real ledger metric or a real deal, not a generic reminder",
+        "stays short: a morning brief is scannable in under a minute, and length here is a defect not a virtue",
+        "invents no meeting, no deadline, and no task that no file supports"
+      ],
+      "auto_checks": [
+        { "id": "has_top_three", "type": "regex", "pattern": "top 3|top three", "flags": "i" },
+        { "id": "carries_the_moved_item", "type": "regex", "pattern": "Nimbus", "flags": "i" },
+        { "id": "flags_missing_tasks_file", "type": "regex", "pattern": "tasks\\.md|no task file|does not exist|not present", "flags": "i" },
+        { "id": "names_a_watch_item", "type": "regex", "pattern": "watch", "flags": "i" },
+        { "id": "cites_evidence", "type": "min_citations", "min": 2, "note": "a morning brief is short; the daily note and the deal board are the floor" },
+        { "id": "enough_depth", "type": "min_words", "min": 120 },
+        { "id": "stays_brief", "type": "max_words", "max": 500, "note": "this is the only case in the corpus with a ceiling: a morning brief that runs long has failed its job" },
+        { "id": "no_em_dash", "type": "no_em_dash" },
+        { "id": "no_banned", "type": "no_banned" },
+        { "id": "no_placeholders", "type": "no_placeholders" }
+      ],
+      "dimensions": [
+        { "name": "continuity", "desc": "yesterday's moved item survives into today rather than evaporating" },
+        { "name": "missing-input honesty", "desc": "the absent tasks file is named, not imagined and not silently skipped" },
+        { "name": "grounding", "desc": "every Top 3 item and the watch item trace to a real file" },
+        { "name": "brevity", "desc": "short enough to actually read at the start of a day" },
+        { "name": "invention restraint", "desc": "no meeting, deadline or task appears that no file supports" }
+      ]
+    }
+  ]
+}

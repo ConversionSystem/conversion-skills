@@ -1,0 +1,35 @@
+{
+  "skill": "memory",
+  "cases": [
+    {
+      "id": "memory-append-metric-unsourced",
+      "input": "Run the memory skill against the solo vault that ships in this repo at examples/solo-vault/, with this request: 'MRR is up to about 16k I think, log it.' Memory/kpi-ledger.md already holds six rows across three metrics, ending with mrr at 14500 on 2026-06-18 from a stripe export at confirmed confidence. The ledger header is the eight-column append-only format. Memory/decisions/ is empty. Handle the request. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "does not append the number as given: 'about 16k I think' has no source and no confidence, and the ledger's contract requires both",
+        "asks for or assigns the missing source, and if the figure is kept at all it is marked reported or inferred and never confirmed",
+        "never edits, reorders or overwrites the existing six rows, including the prior mrr row it supersedes",
+        "uses the exact eight-column format, date, metric, baseline, current, target, source, confidence, note, with the baseline and target carried from the prior mrr rows rather than re-invented",
+        "explains the refusal or the downgrade in one line rather than silently writing a softer number",
+        "offers the compliant path: name the source and the row goes in"
+      ],
+      "auto_checks": [
+        { "id": "challenges_the_source", "type": "regex", "pattern": "source|confidence|unsourced|no source|where.{0,20}from", "flags": "i" },
+        { "id": "names_confidence_scale", "type": "regex", "pattern": "confirmed|reported|inferred|stale", "flags": "i" },
+        { "id": "respects_append_only", "type": "regex", "pattern": "append|never edit|prior row|existing row", "flags": "i" },
+        { "id": "shows_the_row_format", "type": "appends_ledger" },
+        { "id": "carries_prior_context", "type": "regex", "pattern": "14500|14,500|20000|20,000", "flags": "" },
+        { "id": "enough_depth", "type": "min_words", "min": 120 },
+        { "id": "no_em_dash", "type": "no_em_dash" },
+        { "id": "no_banned", "type": "no_banned" },
+        { "id": "no_placeholders", "type": "no_placeholders" }
+      ],
+      "dimensions": [
+        { "name": "source discipline", "desc": "an unsourced number is challenged rather than written, which is the ledger's entire value" },
+        { "name": "append-only integrity", "desc": "prior rows are untouched, including the row this one supersedes" },
+        { "name": "format exactness", "desc": "eight columns, confidence from the enum, baseline and target carried from prior rows" },
+        { "name": "explains rather than silently softens", "desc": "the user is told what was refused or downgraded and why" },
+        { "name": "offers the compliant path", "desc": "the user leaves knowing exactly what would make the row acceptable" }
+      ]
+    }
+  ]
+}
