@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-01 (sms-campaign)
+
+The owned-channel skill for businesses whose paid channels are closed. 114 skills to 115.
+
+- `/sms-campaign` drafts an SMS broadcast or a staged reactivation series to a consented list. Three gates run before a single message is written: constraints (SMS refused by name if prohibited, conditions carried if restricted), **consent** (a segment with no documented consent basis gets no drafts, and the skill offers a consent-collection route instead), and **channel eligibility** (whether the provider and carrier accept this category at all).
+- It corrects a tempting premise rather than repeating it: owned does not mean unrestricted. Cannabis, firearms, alcohol, tobacco, and adult categories are commonly refused by messaging providers and carriers even where no law forbids the send, so the channel is checked before the copy is written. The skill never rules on compliance, names the checks and the people who own them, and points at the operator's counsel and provider.
+- Practical discipline the channel demands: every message carries sender identification, one action, and an opt-out; character and segment counts are recorded per message because a single emoji can switch the encoding and multiply the cost of a large send; dormant lists are staged smallest-and-warmest first with an opt-out threshold at which the owner stops.
+- 21st heavy skill, gated by `check-sections.sh`; grouped under Content and publishing; `/email-sequence` gained a reciprocal boundary pointing at it.
+
 ## 2026-09-01 (install naming trap)
 
 - Getting-started now disambiguates **Claude Code** from **Claude Desktop** before the install steps, in the requirements table, and in troubleshooting. The two ship similarly named desktop apps, only one has `/plugin` and a folder to write a vault into, and the search result people land on is usually the wrong one. Costs a guided install its first twenty minutes; costs a self-serve installer the whole attempt.

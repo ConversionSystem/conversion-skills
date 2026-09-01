@@ -11,7 +11,7 @@ Draft a 3-6 email outbound or nurture sequence in the business's voice, each ema
 - The user asks to "write an email sequence", "build a cold outreach drip", "create a nurture flow", "draft outbound emails", or "warm up these leads".
 - A new offer in Company/offers.md needs a multi-touch sequence to a defined ICP segment.
 - A list of prospects or signups exists and needs a structured, multi-email follow-up.
-- NOT for hand-tuning one message to one named prospect (use `/email-personalize`); this drafts 3-6 connected touches to an ICP segment.
+- NOT for hand-tuning one message to one named prospect (use `/email-personalize`) or texting a phone list (use `/sms-campaign`, which gates on consent first); this drafts 3-6 connected touches to an ICP segment.
 
 ## Inputs
 - Company/offers.md (the offer, promise, proof, price posture, primary CTA).
