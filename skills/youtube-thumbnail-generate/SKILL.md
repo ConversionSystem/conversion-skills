@@ -35,6 +35,7 @@ Turn a video topic into a click-worthy thumbnail concept, then produce the image
    - If an active image connector exists, send the chosen concept (composition, exact text, color, face crop, 1280x720) to it and save the returned image to the project `final/` folder. Log the external call to `_system/audit/`.
    - If no connector exists, write a precise designer brief: dimensions (1280x720, 16:9), exact text, font weight, hex colors, subject and crop, layered z-order, and 2 reference links if available.
 7. For Solo and Team, write under the relevant `Content/{slug}-{date}/` or `Projects/{slug}/`. For Agency, write only inside the active `Clients/{slug}/` context, mark outputs `confidential: true`, and use the client's voice from `Clients/{slug}/context/brand.md`.
+8. Append no `kpi-ledger.md` row at draft stage. State that the row belongs to a later run, once a published thumbnail's click rate can be measured against a baseline, and name the metric to measure.
 
 ## Outputs
 - `Content/{slug}-{date}/data/thumbnail-concept.md` (Solo/Team) or `Clients/{slug}/work/{slug}/data/thumbnail-concept.md` (Agency): the 3 variants, chosen concept, and either the designer brief or the generated image path.

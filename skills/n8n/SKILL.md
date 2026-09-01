@@ -29,6 +29,7 @@ Turn a described automation into an importable n8n workflow JSON, with the trigg
 8. Build the importable JSON. Produce a valid n8n workflow object: `name`, `nodes` (each with `id`, `name`, `type`, `typeVersion`, `position`, `parameters`), `connections`, and `settings`. Use placeholder credential names, no IDs, no tokens.
 9. Write the files (see Outputs). Mark the workflow draft and outbound nodes disabled.
 10. Write the run notes: how to import (`n8n` then Import from File), which credentials to attach, which nodes to enable, and how to test with a sample payload.
+11. Append the ledger row only once the workflow is actually enabled, for example `| {date} | runs/week (n8n {slug}) | 0 | 0 | {target} | n8n executions | low | drafted, not yet enabled |`. While it is still a draft import, append no row and say so.
 
 ## Outputs
 - `Projects/{slug}/final/n8n-workflow.json` · the importable workflow, credentials referenced by name only.

@@ -39,6 +39,7 @@ Ask only for what is absent: which page or files, and the intended use of each i
 6. **Set compression and dimension targets.** Per `references/image-targets.md`: recommend a modern format (WebP or AVIF with a fallback), a size budget per role (for example hero under 200 KB, content under 100 KB, thumbnail under 30 KB), the intrinsic dimensions to export at, and `width`/`height` attributes plus `loading="lazy"` for below-the-fold images to hold layout and cut shifting. Flag any image served larger than it renders.
 7. **Draft ImageObject markup where it earns a result.** For product and article hero images, emit a `<script type="application/ld+json">` ImageObject (or the `image` property nested in the page's existing Product or Article node), filled with `contentUrl`, `width`, `height`, and `caption`. Real values only, a missing dimension is a marked placeholder. Markup must match the visible image. Pairs with `/seo-schema`.
 8. **Write the deliverable** (paths in Outputs). End with the instruction to test rendered pages in the Rich Results Test and to re-check page weight after compression.
+9. Append the ledger row. Vault runs: `goals.md` in the exact format `- YYYY-MM-DD | {goal-id} | {value} | {note}`, creating the `images-fixed` definition (unit `count`, direction `up`) and flagging it for confirmation if it does not exist. If a measured metric moved, for example total image weight, also append a `Memory/kpi-ledger.md` row with a source and a confidence value. Standalone runs append nothing.
 
 ## Outputs
 

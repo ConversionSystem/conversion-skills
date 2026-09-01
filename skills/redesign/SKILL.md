@@ -37,6 +37,7 @@ Audit a page or screen as it stands today, then propose a stronger direction wit
 6. Write a before-to-after table: each fix, the old state, the new state, the reason.
 7. List what you did not change and why, so the rebuild does not over-correct.
 8. Write the draft to `Projects/{slug}/redesign-{date}.md`. If raw HTML or CSS is part of the direction, write it to `Projects/{slug}/data/` as a draft, never live.
+9. Append one row to `Memory/kpi-ledger.md` only if a baseline metric for this page already exists, recording the metric and its source. Append only, never edit a prior row. With no baseline, append no row and name the metric worth baselining.
 
 ## Outputs
 

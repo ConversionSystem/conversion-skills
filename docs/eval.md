@@ -1,9 +1,31 @@
 # Eval method
 
-The gates (clean-room, budgets, secrets, firewall, brand, sections) prove a skill is well formed.
-They do not prove its output is any good. A skill can pass every gate and still drift: shorter
-findings, fewer citations, vaguer fixes, a missing baseline. The eval harness exists to catch that
-drift before a client sees it.
+Three layers check three different things, and it is worth being exact about which is which.
+
+**The gates** (clean-room, budgets, secrets, firewall, brand, sections) prove a skill is well
+formed. They assert on surface: banned terms, em-dashes, missing headers, a planted string. They
+are formatting and safety, and nothing more.
+
+**The contract check** (`scripts/check-contract.py`) compares two sections of a skill against each
+other: every artifact named in `## Outputs` must be addressed by a step in `## Process`, one that
+writes it or one that explicitly declines to on this run. This is not a semantic checker. It is a
+cross-section consistency check, and it catches one specific failure the judges found repeatedly by
+hand: a skill promising a ledger row that its own procedure never reaches, so no run ever appends
+one. There is no per-skill exemption. A skill that should not write the artifact says so in a
+Process step, where the model executing those steps will actually read it.
+
+**The judge layer** is the only thing that reads. Four defect classes have been found in judged
+runs and not one of them is mechanically checkable, because each requires comparing an output to
+reality rather than a document to itself:
+
+- false self-description, an output claiming its artifact contains what it does not
+- attributing a claim to a file or page that does not contain it
+- asserting a ranking over data that only holds values
+- a three-month-old reading presented as current
+
+No gate will ever catch these. A skill can pass every gate and the contract check and still drift:
+shorter findings, fewer citations, vaguer fixes, a missing baseline. The eval harness exists to
+catch that drift before a client sees it.
 
 ## How it works
 

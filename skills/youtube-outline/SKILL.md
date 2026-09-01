@@ -32,6 +32,7 @@ Turn a video brief into a filmable outline: the hook, the beats, the retention t
 9. Mark the demo and example checklist. For each section, call out which points need a live demo, a use case, or a resource, so nothing is vague before scripting.
 10. Write the payoff and the call to action. State the resolution that closes the promise from the hook. Draft one call to action in the brand voice, tied to one next step. Draft only, never publish or post.
 11. Write the outline to `Content/{slug}-{date}/final/outline.md` (Solo and Team). Agency: write to `Clients/{slug}/work/{date}/final/outline.md` with `confidential: true`, and read only the active client.
+12. If this outline sets or revises a target view or watch time number, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) with the exact columns, never editing a prior row. If it sets no target, append no row and say so.
 
 ## Outputs
 - `Content/{slug}-{date}/final/outline.md` (Solo and Team), or `Clients/{slug}/work/{date}/final/outline.md` (Agency): hook options, beat structure with durations, retention turns, on screen plan, visual needs list, demo and example checklist, payoff, and call to action.

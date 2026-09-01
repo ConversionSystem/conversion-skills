@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Outputs/Process contract gate.
+
+Every artifact a skill names in `## Outputs` must be ADDRESSED by a step in
+`## Process` -- either a step that writes it, or a step that explicitly
+declines to write it on this run. A skill that promises an artifact its own
+procedure never reaches will not produce it: the model runs the numbered steps,
+writes the deliverable, and stops. That is the defect judged runs kept finding
+by hand (a promised ledger row that no run ever appended).
+
+There is no "this run is exempt" escape hatch on purpose. If a skill genuinely
+should not write the artifact, it says so IN a Process step, where the model
+executing the steps will actually read it.
+
+WHAT THIS CANNOT DO. It checks that a procedure exists, not that an output is
+honest. It cannot catch an output claiming its artifact contains something it
+does not, a citation to a file that lacks the claim, or a stale number called
+current. Those need a reader, and they stay with the judge layer (docs/eval.md).
+"""
+import glob
+import re
+import sys
+
+# (path pattern in Outputs, proof the Process addresses it, human label)
+CONCEPTS = [
+    (r"kpi-ledger|goals\.md", r"ledger|append .{0,25}row|kpi row", "a ledger row"),
+    (r"daily/", r"daily", "a Daily note entry"),
+    (r"memory/decisions", r"decision", "a decision record"),
+    (r"operations/sops", r"\bsop\b", "an SOP"),
+    (r"signals\.md", r"signal", "a signals row"),
+    (r"operations/tasks", r"task", "a task line"),
+]
+VAULT_PATH = re.compile(r"`([A-Z][A-Za-z]*/[A-Za-z0-9{}._/-]+\.(?:md|json))`")
+
+gaps = []
+checked = 0
+for path in sorted(glob.glob("skills/*/SKILL.md")):
+    slug = path.split("/")[1]
+    text = open(path).read()
+    mo = re.search(r"^## Outputs\n(.*?)^## Guardrails", text, re.S | re.M)
+    mp = re.search(r"^## Process\n(.*?)^## Outputs", text, re.S | re.M)
+    if not (mo and mp):
+        continue
+    outputs, process = mo.group(1), mp.group(1).lower()
+    seen = set()
+    for raw in VAULT_PATH.findall(outputs):
+        for pattern, proof, label in CONCEPTS:
+            if re.search(pattern, raw.lower()):
+                if label in seen:
+                    break
+                seen.add(label)
+                checked += 1
+                if not re.search(proof, process):
+                    gaps.append((slug, label))
+                break
+
+if gaps:
+    print("FAIL: Outputs promise an artifact no Process step addresses\n")
+    for slug, label in gaps:
+        print(f"  {slug}: Outputs name {label}, no Process step writes or declines it")
+    print("\nAdd a numbered Process step that writes it, or one that says")
+    print("plainly why this run does not, so the model executing the steps reads it.")
+    sys.exit(1)
+
+print(f"OK: {checked} Outputs artifacts, each addressed by a Process step")

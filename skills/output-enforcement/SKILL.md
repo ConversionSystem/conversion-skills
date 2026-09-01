@@ -36,6 +36,7 @@ Hold a produced output to a written standard, brand, spec, or accessibility bar,
    - work produced for a project goes to `Projects/{slug}/final/enforcement-{date}.md`,
    - standalone or recurring QA goes to `Operations/reviews/enforcement-{slug}-{date}.md`.
 9. Do not edit the output. This skill reports and prescribes. Hand the fixes back so the author or the relevant build skill applies them.
+10. Append no ledger row by default; this skill reports, it does not move a number. Append one row to `Memory/kpi-ledger.md` only when the run is tracking a recurring quality metric, using the exact columns.
 
 ## Outputs
 - A report at `Projects/{slug}/final/enforcement-{date}.md` or `Operations/reviews/enforcement-{slug}-{date}.md` containing:

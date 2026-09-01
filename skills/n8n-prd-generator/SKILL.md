@@ -34,6 +34,7 @@ Turn a rough automation idea into a build-ready product requirements doc for a s
 8. Define one success metric: the number that proves the automation works (e.g. runs completed without error, hours saved per week, records processed per day, lead response time in minutes). State its baseline, its target, and exactly how it is measured.
 9. Add a build checklist: credentials needed (named, stored outside the vault), the connectors to register in `_system/connectors.md`, a test plan with one happy-path and one failure-path case, and a rollback step.
 10. Write `Projects/{slug}/brief.md` with the sections from Outputs. Flag anything assumed with a `[CHECK]` tag for the reviewer.
+11. If the vault already tracks this metric, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) using the exact columns, append only. If the metric is not yet measured, append no row and leave it tagged `[CHECK]`.
 
 ## Outputs
 - `Projects/{slug}/brief.md`, an n8n PRD with these sections, in order:

@@ -34,6 +34,7 @@ Take a written script and produce everything a short video needs: a numbered sho
 7. Branch on connectors. If a video assembly connector is registered, assemble a draft cut from the shot list, available assets, and captions, and write it to `final/cut-draft.{ext}` with a `final/cut-notes.md` describing what was assembled and what is still a placeholder. If no connector is registered, write a build-ready package to `final/`: an edit decision list (`final/edit-decision-list.md` mapping each shot to its asset and timecode), the captions file, the on-screen text list, and `final/build-guide.md` with step-by-step assembly instructions for any editor.
 8. Note gaps and provenance. Cite the script and any source files used. List missing assets, placeholders, and any metric or claim in the script that needs a source before publish. Never invent footage, quotes, or numbers.
 9. Stop at draft. Do not publish, upload, or post. Hand back the paths and the open items.
+10. Append a `Memory/kpi-ledger.md` row (Agency: the active client's `Clients/{slug}/goals.md`) only if this run moves a tracked metric, for example a published-asset count. A draft moves nothing, so append no row and say so.
 
 ## Outputs
 

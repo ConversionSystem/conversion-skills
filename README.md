@@ -52,6 +52,12 @@ BRAND.md     the Conversion System brand, enforced by scripts/check-brand.sh
 ```
 
 ## Receipts
-115 skills. 6 gates green on every push. 0 em-dashes. 0 cross-client leaks (a planted leak was caught and removed in test V4).
+115 skills. 6 gates green on every push, checking form and safety: banned terms, em-dashes,
+budgets, secrets, section structure, and a planted cross-client leak caught on every push by the
+firewall test. A seventh check compares each skill's `## Outputs` against its own `## Process`, so a
+skill cannot promise an artifact its procedure never writes.
+
+Gates do not check whether an output is any good. That is the judged eval layer, and its scorecard
+records the failures as well as the passes: `evals/baselines/scorecard.md`.
 
 By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

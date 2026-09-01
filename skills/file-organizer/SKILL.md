@@ -31,6 +31,7 @@ Take a folder of loose files and move each one to its correct vault home. Classi
 8. On approval, move the approved files with `git mv` so history is preserved. Create any missing destination folders first. Files flagged needs-review stay put unless the user approves them by name.
 9. Re-list the source folder and confirm what remains. Write an audit line per move to `_system/audit/` with timestamp, source path, destination path, and the kind.
 10. Report the final tally: moved, held, and skipped, with counts and paths.
+11. Write the run summary to `Operations/tasks.md`: moved, held for review, and skipped, with counts and paths. If the user declined the write, print the same summary instead and say it was not filed.
 
 ## Outputs
 - Files moved to their vault homes via `git mv` (history preserved), only those you approved.

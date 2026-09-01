@@ -28,6 +28,7 @@ Draft a brutalist interface spec: raw structure, monospace plus heavy sans type,
 6. Set texture, optional. Terminal mode may layer faint scanlines from a 2px `repeating-linear-gradient`. Either mode may add a low-alpha noise texture on the root. Keep both near-invisible. No gradients as fills, no soft shadows, no translucency.
 7. Build one sample layout that uses every token: header band with oversized numeral, a 12-column grid, one dense monospace data block, one full-width rule, and a red accent on exactly one vital element.
 8. Write the spec and the sample to `Projects/{slug}/` as drafts. Stamp DRAFT at the top.
+9. Append one row to `Memory/kpi-ledger.md` only if a real metric exists, for example a measured load time. Use the exact columns and never edit a prior row. If the redesign has not been measured, append no row and say so.
 
 ## Outputs
 - `Projects/{slug}/brief.md` · mode, tokens, and rationale in plain text.
