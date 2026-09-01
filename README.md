@@ -10,7 +10,7 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 - **Agency.** Firewalled `Clients/{slug}/` workspaces. One client per task. Cross-client reads are refused by contract in every client-facing skill, and `scripts/check-firewall.sh` scans the vault for leaks on every push. Its self-test plants a cross-client reference and asserts the scanner catches it, which proves the scanner, not the absence of leaks.
 
 ## The 8 modules
-1. **Setup.** Empty folder to a governed vault in 10 minutes.
+1. **Setup.** Empty folder to a governed vault. Timed once, on 2026-09-01: 1m39s of machine work producing 35 files, plus however long you take to answer the setup questions. Evidence in `evals/runs/2026-09-01-setup-timed.md`.
 2. **Memory.** Persistent business memory and the append-only KPI ledger.
 3. **Operator.** A daily run that pulls meetings, chat, email, CRM, and calendar, on a budget, drafts only.
 4. **Optimizer.** Audits the vault and ships a fix per finding.
@@ -25,11 +25,11 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 ## Quickstart, zero infra
 1. Point Claude at an empty folder.
 2. Run `/setup`. Pick a profile. Paste your site, drop a few docs.
-3. Ten minutes later: a populated vault, a seeded ledger, a first deliverable.
+3. A couple of minutes of machine work and a few answers later: a populated vault, a seeded ledger, a first deliverable.
 
 ## Guides
 Start with `docs/`.
-- [docs/getting-started.md](docs/getting-started.md) · what you need, how to install, your first 10 minutes.
+- [docs/getting-started.md](docs/getting-started.md) · what you need, how to install, your first run.
 - [docs/commands.md](docs/commands.md) · all 115 commands, what each does, what it needs.
 - [docs/daily-use.md](docs/daily-use.md) · the operating rhythm, with worked examples.
 - [docs/setup-guide.md](docs/setup-guide.md) · the three profiles.

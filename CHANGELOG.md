@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-01 (the setup claim, measured)
+
+Audit finding 2: "Setup in 10 minutes" shipped on six surfaces with no measurement behind it, flagged in the July audit as needing a real timed run and never done.
+
+- **It has now been run and timed.** Empty folder, cold start, Agency profile, importing from the live `conversionsystem.com`, all nineteen Process steps through the report card: **1 minute 39 seconds of machine work, 35 files, 20 directories**, universal frontmatter complete on all 28 authored files, ledger header exact, root plus ten folder routers. Recorded in `evals/runs/2026-09-01-setup-timed.md` so the claim can be checked rather than believed.
+- **What the run does not measure is stated in the same breath.** One agent played both the skill and the operator, so the human's answers cost nothing. A real operator picks a profile, supplies a URL, answers the import gaps, names an approval contact, accepts or sets budgets, and answers the constraints question, which for a regulated business is not a ten-second answer. The honest sentence is that the machine work is under two minutes and the rest is however long you take.
+- **Every surface now says that instead.** README, getting-started, quickstart, the sales-page spec, and the site's module card and closing line. `docs/sales-page.md` carries a note forbidding restoration of a bare ten-minute promise, since a duration nobody has measured end to end is not a claim that page may make. A section titled "Your first 10 minutes" that headed the setup steps was a duration claim wearing a heading; it is now "Your first run".
+- **The run found two things by being run.** The live site advertises "112 AI skills" while the repo ships 115, caught by the import step reading the real page and logged to the produced vault's signals queue. And copied templates carry `{{placeholders}}`, so a strict reading of Process step 16 ("universal frontmatter on every `.md` written") fails 7 of 35 files; templates are copied rather than written, so this is wording to tighten rather than a defect in the run.
+
 ## 2026-09-01 (independent scoring, and honest receipts)
 
 Audit finding 1 said the evidence was self-issued and the site claimed more than its tests prove. Both are addressed.
