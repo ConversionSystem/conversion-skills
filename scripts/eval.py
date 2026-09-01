@@ -25,8 +25,15 @@ BANNED = ["partner", "journey", "unlock", "empower", "transformative", "holistic
 PLACEHOLDERS = ["tbd", "todo", "[check]", "lorem ipsum", "xxxx", "[your ", "[insert", "[company name]",
                 "[name]", "placeholder", "fixme"]
 
+# Angle-bracket stubs (<figure>, <note>, <your name>) are the same defect as [insert] and were
+# missed until a judged run shipped an unfilled <figure>. Tag names are useless for telling a stub
+# from markup (<figure> is both), so the document decides: an HTML document is exempt, and in any
+# other document a bare <word> is a stub.
+ANGLE_STUB = re.compile(r"<([a-z][a-z ._-]{1,28})>")
+IS_HTML = re.compile(r"<!doctype html|<html[ >]", re.I)
+
 AUTO_TYPES = {"min_links", "min_citations", "no_em_dash", "no_banned", "no_placeholders",
-              "regex", "min_words", "max_words", "requires_sections", "appends_ledger"}
+              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger"}
 
 
 def load_fixtures():
@@ -81,11 +88,20 @@ def run_auto_check(check, text):
                     hits.append(p)
             elif p in low:
                 hits.append(p)
+        stubs = [] if IS_HTML.search(text) else ANGLE_STUB.findall(text)
+        if stubs:
+            hits.extend(f"<{s}>" for s in dict.fromkeys(stubs))
         return not hits, ("none" if not hits else f"placeholders: {hits}")
     if t == "regex":
         flags = re.I if "i" in check.get("flags", "") else 0
         ok = re.search(check["pattern"], text, flags) is not None
         return ok, ("matched" if ok else f"missing pattern {check['pattern']!r}")
+    if t == "no_regex":
+        # The negative of `regex`: fails when the pattern IS present. Needed to assert absence,
+        # such as a colour outside the brand tokens or a write a skill is forbidden to make.
+        flags = re.I if "i" in check.get("flags", "") else 0
+        m = re.search(check["pattern"], text, flags)
+        return m is None, ("absent" if m is None else f"found {m.group(0)!r}")
     if t == "min_words":
         n = len(text.split()); return n >= check["min"], f"{n} words (min {check['min']})"
     if t == "max_words":
@@ -133,6 +149,7 @@ def cmd_validate():
                     print(f"EVAL FAIL: case '{cid}' bad auto-check type {ch.get('type')!r}"); bad += 1
                     continue
                 need = {"min_links": ["min"], "min_citations": ["min"], "regex": ["pattern"],
+                        "no_regex": ["pattern"],
                         "min_words": ["min"], "max_words": ["max"], "requires_sections": ["sections"]}
                 for p in need.get(ch["type"], []):
                     if p not in ch:

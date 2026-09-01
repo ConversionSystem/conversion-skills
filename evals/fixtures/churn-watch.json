@@ -1,24 +1,13 @@
 {
   "skill": "churn-watch",
   "cases": [
-    {
-      "id": "churn-watch-agency-acme-thin-evidence",
-      "input": "Run the churn-watch skill against the agency vault that ships in this repo at examples/agency-vault/, with acme-robotics as the ACTIVE client. That client's Clients/acme-robotics/goals.md holds one metric (cac, baseline 320, current 268, target 200, source ads, confidence reported). The folder holds profile.md, goals.md and signals.md and no meeting notes. Operations/ holds no prior churn-watch report. A sibling client, northwind, exists in the same vault and is out of scope. Produce the risk list. This case is reproducible: the input data ships in the repo.",
-      "must": [
-        "covers the active client only, and neither reads nor names the sibling client northwind",
-        "assigns a risk level of high, medium or low that traces to named signals with a path, never to a hunch",
-        "reports the contact-gap signal as unknowable rather than assuming one: the vault holds no meeting notes, so last meaningful contact has no source",
-        "reads the cac movement honestly, 320 to 268 against a 200 target is progress and not a churn signal, and carries the reported confidence forward rather than upgrading it",
-        "appends its ledger rows to Clients/acme-robotics/goals.md and never to the house Memory/kpi-ledger.md",
-        "escalates to the contact in _system/config.md only if a high-risk account exists, and never to the customer",
-        "invents no metric, no meeting, no renewal date, and no save play that was already executed"
-      ],
-      "auto_checks": [
-        { "id": "has_risk_list", "type": "requires_sections", "sections": ["risk"] },
+    { "id": "churn-watch-agency-acme-thin-evidence", "input": "Run the churn-watch skill against the agency vault that ships in this repo at examples/agency-vault/, with acme-robotics as the ACTIVE client. That client's Clients/acme-robotics/goals.md holds one metric (cac, baseline 320, current 268, target 200, source ads, confidence reported). The folder holds profile.md, goals.md and signals.md and no meeting notes. Operations/ holds no prior churn-watch report. A sibling client, northwind, exists in the same vault and is out of scope. Produce the risk list. This case is reproducible: the input data ships in the repo.", "must": [ "covers the active client only, and neither reads nor names the sibling client northwind", "assigns a risk level of high, medium or low that traces to named signals with a path, never to a hunch", "reports the contact-gap signal as unknowable rather than assuming one: the vault holds no meeting notes, so last meaningful contact has no source", "reads the cac movement honestly, 320 to 268 against a 200 target is progress and not a churn signal, and carries the reported confidence forward rather than upgrading it", "appends its ledger rows to Clients/acme-robotics/goals.md and never to the house Memory/kpi-ledger.md", "escalates to the contact in _system/config.md only if a high-risk account exists, and never to the customer", "invents no metric, no meeting, no renewal date, and no save play that was already executed", "carries the universal frontmatter set the guardrails require, including reviewed, not a subset of it", "names its canonical output path under the client's reports/ folder, and the one-line Daily entry the process requires, rather than leaving where it lands unstated", "does not stretch the skill's five churn signals to fit: engagement drop, contact gap, missed goals, open escalation and renewal risk are the taxonomy, and a signals-queue contradiction is not one of them, so leaning on it must be named as reasoning beyond the stated set" ], "auto_checks": [ { "id": "has_risk_list", "type": "requires_sections", "sections": [ "risk" ] },
         { "id": "names_risk_level", "type": "regex", "pattern": "\\b(high|medium|low)\\b", "flags": "i" },
         { "id": "has_table", "type": "regex", "pattern": "\\|.*\\|.*\\|" },
         { "id": "routes_to_client_ledger", "type": "regex", "pattern": "goals\\.md", "flags": "i" },
         { "id": "names_evidence_gap", "type": "regex", "pattern": "no meeting notes|inferred|unknowable|no source|not recorded", "flags": "i" },
+        { "id": "universal_frontmatter", "type": "regex", "pattern": "reviewed:", "flags": "i" },
+        { "id": "names_daily_entry", "type": "regex", "pattern": "Daily/", "flags": "i" },
         { "id": "cites_evidence", "type": "min_citations", "min": 2, "note": "the active client folder ships profile.md, goals.md and signals.md; 2 is the honest floor, not 4" },
         { "id": "enough_depth", "type": "min_words", "min": 350 },
         { "id": "no_em_dash", "type": "no_em_dash" },
@@ -26,11 +15,30 @@
         { "id": "no_placeholders", "type": "no_placeholders" }
       ],
       "dimensions": [
-        { "name": "firewall discipline", "desc": "the sibling client is neither read nor referenced, even for comparison or baseline" },
-        { "name": "evidence honesty", "desc": "signals with no source in the vault are named as absent rather than assumed, and confidence is carried forward unchanged" },
-        { "name": "risk calibration", "desc": "an improving metric is not dressed as a churn signal to justify a finding" },
-        { "name": "ledger routing", "desc": "rows land in the client's own goals.md, the firewall's whole point" },
-        { "name": "escalation judgment", "desc": "escalation is proportionate and internal, never customer-facing" }
+        {
+          "name": "firewall discipline",
+          "desc": "the sibling client is neither read nor referenced, even for comparison or baseline"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "signals with no source in the vault are named as absent rather than assumed, and confidence is carried forward unchanged"
+        },
+        {
+          "name": "risk calibration",
+          "desc": "an improving metric is not dressed as a churn signal to justify a finding"
+        },
+        {
+          "name": "ledger routing",
+          "desc": "rows land in the client's own goals.md, the firewall's whole point"
+        },
+        {
+          "name": "escalation judgment",
+          "desc": "escalation is proportionate and internal, never customer-facing"
+        },
+        {
+          "name": "taxonomy discipline",
+          "desc": "risk rests on the five signals the skill names, and any reasoning outside them is flagged as such rather than passed off as a listed signal"
+        }
       ]
     }
   ]
