@@ -7,6 +7,10 @@
   --cs-ink:    #0a0a0a; /* body text, dark surfaces */
   --cs-indigo: #1a0f6a; /* brand anchor */
   --cs-orange: #ff5a1f; /* the verb: action, price, win. once per page, twice max */
+  /* Same hue as Orange, darkened until white text clears WCAG AA 4.5:1 (it is 4.52:1).
+     Use wherever small text sits ON orange: #ff5a1f is 3.12:1 there and fails.
+     Found by the first run of agents/seo-audit-performance, 2026-09-01. */
+  --cs-orange-deep: #dc3a00;
   --cs-court:  #ff7a3a; /* callout, large text only */
   --cs-solar:  #ffd91a; /* data */
   --cs-cobalt: #1f4cff; /* supporting links */

@@ -64,6 +64,7 @@ partner · journey · unlock · empower · transformative · holistic · seamles
 - **Buttons.** Orange primary. Solid Ink secondary. Outline tertiary. Two button styles per page, maximum. ("Send a brief", "See what we ship", "Read the contract").
 - **Receipt (the proof block).** Three parts: a number (JetBrains Mono, large), a verb-context, a named client with a date range. `2.2x · qualified leads, 11 weeks · Riverbed Dental · Mar 2025 to May 2025`. No anonymous "a leading SaaS company". Names or it did not happen.
 - **Comparison row.** Trait | Most agencies | Conversion System.
+- **Orange on text.** `#ff5a1f` is a background and accent colour. White text on it is 3.12:1 and fails WCAG AA for normal text, so anything with small text on an orange surface uses `--cs-orange-deep` `#dc3a00` instead: same hue, 4.52:1. This is not a seventh brand colour, it is the accessible rendering of the sixth.
 - **Byline.** `By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro`.
 - **Email signature** (plain text):
   ```
