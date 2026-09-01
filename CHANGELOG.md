@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-09-02 (v2.0.0-alpha.5, the gates learn to read the skills)
+
+First tagged release. The version had not moved across 15 merged PRs, so it carried no information; from here a tag marks what shipped.
+
+Audit finding 5: six gates, 24 grep-class assertions, and not one that compares a skill against itself.
+
+- **`scripts/check-contract.py`**: every artifact named in a skill's `## Outputs` must be addressed by a step in its `## Process`, one that writes it or one that explicitly declines to on this run. It found **13 skills promising an artifact their own procedure never reached**. `ads-microsoft` promised an append to `Memory/kpi-ledger.md` with the exact columns and mentioned the ledger zero times in its Process. Most were conditional ("only when a real metric moves"), which is exactly where an append gets dropped: the model runs the numbered steps, writes the deliverable, and stops. All 13 fixed. Proven against a planted regression.
+- **No exemption mechanism, deliberately.** `youtube-thumbnail-generate` genuinely should not append at draft stage, and an "only later" escape hatch is something any skill could type its way out of. It now declines in a Process step, where the model executing those steps will read it.
+- **Stated honestly on every surface.** This is not a semantic checker; it is cross-section consistency. The four defect classes judged runs found stay judge-only, because each needs an output compared to reality rather than a document to itself. The site receipt said "6 gates, green on every push" beside the install count, selling formatting as quality; it now says what the gates cover and that judged evals, not gates, check whether output is any good.
+
+Audit finding 7: nobody had measured whether a router can pick correctly from 7,900 tokens of descriptions.
+
+- **`scripts/check-routing-accuracy.py`** measures it against a corpus the skills wrote themselves: 62 of them declare quoted trigger phrases, and those **277 phrases** are the cases, retrieved by tf-idf against all 115 descriptions. Top-1 **94.9%**, floor 90% as a regression floor rather than a target. Read the failures, not the score: every phrase is lifted from its owner's description, so a miss is strong evidence and a hit proves little. 15 misses remain, listed by the script.
+- **It caught a defect in its own first version.** Scoring on set membership alone made `ads-google` and `ads-microsoft` tie exactly on "google ads", and the tie fell to whichever slug sorted first, reported as a miss. That artifact was 17 of an apparent 32 failures, so more than half the first result was the test's own bug. Term frequency fixed it; genuine ties are now reported as ties.
+- **Trigger exclusivity, now assertion 3 in `check-routing.py`.** `social-post` and `linkedin-writer` both advertised "write a LinkedIn post"; a `NOT for` boundary line cannot help there, because the router never reaches it. Same for `content-plan` and `seo-plan` on "plan our content". Both fixed, the rule gated, proven against a planted regression.
+
+Audit finding 6, **overstated by its own author, and corrected rather than executed.**
+
+- It claimed six pairs at Jaccard 0.45 to 0.49 were "one skill wearing several names" padding the count of 115. Re-measured: **148 tokens of contract vocabulary appear in more than half of all 115 skills**, because every skill carries the same ledger columns, firewall language and guardrails by design. Strip that shared contract and the highest pair falls to **0.41**, which is same-domain siblings. The routing-relevant section diverges hardest: "When to use" overlap across those six pairs is **0.16 to 0.26**. **No skills were merged, because the evidence does not support merging them.**
+- What survives is smaller and real. `check-routing`'s threshold comment said 0.22 was "tuned against the corpus" to select 6 collisions, which is choosing a number to produce a count; 19 pairs sit in the 0.16 to 0.22 band, including `seo-content`/`seo-optimize` at **0.2199**, excluded by construction rather than by evidence. The comment now says so and points at the accuracy test as the evidence that should drive new boundary lines.
+
+Audit finding 8: the README contradicted itself inside a hole the count gate was designed with.
+
+- It said "8 modules" and "7 modules" in one file, "10 operating routines and 96 delivery skills" (106) against a library of 108, and "22 document templates" against 23 on disk. The cause was written into `check-counts.sh` itself: "Sub-counts are not total claims and are intentionally not policed here." The gate built after the audit found four wrong totals exempted the class that drifted next.
+- **Closed.** Every sub-count is derived from disk, and the core/library split comes from the generator's own hardcoded list rather than a second copy. Turning it on immediately caught a third instance nobody had noticed: `site/index.html` module 08 carried the same wrong 10-and-96. Proven against a planted regression.
+- **"10 operating routines" is gone rather than corrected.** No definition of an operating routine exists anywhere in the repo, so the number had no source and could not be checked. If a number cannot be derived, it does not get published.
+
 ## 2026-09-01 (the Operator gets one real connector)
 
 Audit finding 4: the Operator module was prose. README module 3 said it "pulls meetings, chat, email, CRM, and calendar" against zero connector implementations in the repo, and the connector registry's own example row was a placeholder calendar that nothing could enable.

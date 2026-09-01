@@ -64,6 +64,9 @@ echo "== bundled-engine smoke test =="
 python3 skills/business-review/scripts/rollup.py examples/solo-vault/Memory/kpi-ledger.md \
   | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['metrics'], 'no metrics'; print(f\"  engine ok: {len(d['metrics'])} metrics from {d['rows']} rows\")"
 
+echo "== scorecard summary: the dashboard matches the rows it summarizes =="
+python3 "$ROOT/scripts/scorecard-summary.py" --check
+
 echo "== eval corpus =="
 python3 "$ROOT/scripts/eval.py" validate
 
