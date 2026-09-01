@@ -44,6 +44,7 @@ Phase 5 · Escalate the few human decisions:
 
 Phase 6 · Draft-only for outbound:
 10. Anything outbound (emails, DMs, posts, replies) is written `status:draft` into the relevant file and surfaced to the escalation contact. Never send, publish, delete, change pricing/offers/permissions, or contact clients autonomously.
+11. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - `Daily/YYYY-MM-DD.md` · synthesis section appended, signed (created with universal frontmatter if new).
@@ -55,6 +56,7 @@ Phase 6 · Draft-only for outbound:
 - Outbound drafts written `status:draft` in their owning files.
 - `_system/state/escalations.md` · deduped escalation log; `_system/state/operator-schedule.md` · schedule record (setup).
 - `Library/prompts/operator-run.md` · the operator's run-prompt (setup, status:draft, generated:true).
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - Human-approval gates: never autonomously send messages/email/DM, publish, delete files, change pricing/offers, edit permissions, or contact clients · draft and escalate to the ONE contact in `_system/config.md`.

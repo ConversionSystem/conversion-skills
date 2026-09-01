@@ -39,12 +39,14 @@ Read closed deals and the conversations behind them, surface the patterns that d
 8. **Name the next play.** Recommend the single highest-leverage next action and the exact Conversion Skills skill to run it (e.g. `case-study` to convert a winning proof point, `pipeline-update` to re-stage at-risk deals, `email-sequence` to script an objection rebuttal, `business-review` to fold findings into strategy).
 9. **Write the report.** Solo/Team: `Operations/reviews/{date}-win-loss.md` with `generated:true`. Agency: `Clients/{slug}/reviews/{date}-win-loss.md`, `confidential:true`, in the client's voice. Include universal frontmatter and a sources list of every deal id cited.
 10. **Append the ledger row.** Add one APPEND-ONLY win-rate row to the KPI ledger (path per profile). Never edit or reorder prior rows.
+11. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - **Report** · `Operations/reviews/{date}-win-loss.md` (Solo/Team, `generated:true`) OR `Clients/{slug}/reviews/{date}-win-loss.md` (Agency, `confidential:true`). Sections: window + win-rate math, patterns (each with cited deal ids), won-vs-lost contrast, ranked recommendations, next play + skill to run, sources list.
 - **Ledger row** · one appended line to `Memory/kpi-ledger.md` (Solo/Team) OR `Clients/{slug}/goals.md` (Agency), exact columns:
   `| {date} | win-rate | {baseline} | {current} | {target} | Pipeline/deals.md ({window}) | {confidence} | {note} |`
   with `confidence` in {confirmed,reported,inferred,stale} based on data completeness.
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - DRAFT-ONLY: this is analysis and recommendations. Never contact a prospect, re-stage a deal in a live CRM, change pricing, or send anything · a human acts on the report.

@@ -31,6 +31,7 @@ This skill does not invent a new check. It wraps an existing one, stores its res
 6. DRAFT the deltas brief and the alert. Write a short "what changed since {last date}" brief grouped NEW / CHANGED / RESOLVED, each line citing the evidence behind it (a file path, a URL, a ledger row). Then draft a tight alert message for the chosen channel (Slack or email), `status: draft`: the headline count of material deltas, the two or three that matter most, and the link to the full brief. The alert is a draft for a human to approve and send; the monitor never sends it.
 7. STORE the new dated snapshot. Write `Projects/{monitor-slug}-{date}/data/snapshot.json` capturing every current item with its key, value, and evidence, plus the run's classification counts. This snapshot is what the NEXT run diffs against. A run that does not write a snapshot breaks the chain and the next run has nothing to compare to.
 8. APPEND the ledger if a tracked metric moved. When a CHANGED item is a tracked KPI, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`), append-only, exact columns, with `source` pointing at this run's snapshot and a `confidence` of confirmed, reported, inferred, or stale. Never edit or reorder a prior row. A no-change run appends nothing.
+9. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - `Projects/{monitor-slug}-{date}/data/snapshot.json` · every current item (key, value, evidence path or URL) plus classification counts (new / changed / resolved / unchanged). The diff anchor for the next run. Always written, even on a no-change run.
@@ -39,6 +40,7 @@ This skill does not invent a new check. It wraps an existing one, stores its res
 - Agency: the same three files under `Clients/{slug}/work/{monitor-slug}-{date}/`, `confidential: true`.
 - Ledger row appended only when a tracked metric moved: `Memory/kpi-ledger.md` (Agency: `Clients/{slug}/goals.md`), columns `| date | metric | baseline | current | target | source | confidence | note |`, with `source` = this snapshot path.
 - A returned summary: BASELINE or the material-delta count, the single biggest mover, whether an alert draft was written, and the snapshot path. On a clean run, "no material change since {date}, snapshot saved".
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - DRAFT-ONLY: the monitor writes a draft alert and never sends it, never posts to Slack, never emails, never contacts anyone. A human approves and sends.

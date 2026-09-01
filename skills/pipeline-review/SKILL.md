@@ -35,6 +35,7 @@ Assess the HEALTH of the pipeline (not just its data) and produce a forecast plu
 9. **Synthesize the three highest-leverage actions.** From the findings, pick the three moves that most change the forecast (e.g. unstick the two biggest stalled deals, add coverage to a thin stage, fix the worst-converting step). Each action names the specific deals/accounts behind it and the expected effect. Keep to three.
 10. **Write the review** to `Operations/reviews/{date}-pipeline-review.md` (Agency: `Clients/{slug}/operations/reviews/{date}-pipeline-review.md`) with full frontmatter, `generated:true`, and `confidential:true` for Agency. Cite the deal names/accounts behind every quantitative claim.
 11. **Append ledger rows.** Add APPEND-ONLY rows to `Memory/kpi-ledger.md` (Agency: `Clients/{slug}/goals.md`) for `pipeline-value`, `weighted-forecast`, and `win-rate`, each with `source: {date}-pipeline-review.md` and a confidence value. Never edit or reorder existing rows.
+12. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - `Operations/reviews/{date}-pipeline-review.md` (Agency: `Clients/{slug}/operations/reviews/{date}-pipeline-review.md`) · `type: review`, `generated:true`, containing: coverage vs target, stage-by-stage conversion, aging/stalls list, weighted forecast (best-case / weighted / commit), concentration risk, source mix, and the three highest-leverage actions · each claim citing the deals behind it.
@@ -42,6 +43,7 @@ Assess the HEALTH of the pipeline (not just its data) and produce a forecast plu
   - `pipeline-value` · total open pipeline, current vs target, confidence per data completeness.
   - `weighted-forecast` · probability-weighted forecast for the period.
   - `win-rate` · observed close rate used in the forecast (confidence:inferred when history is thin).
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - DIAGNOSIS, NOT MUTATION: read-only on pipeline data. Never edit `Pipeline/deals.md`, change a deal's stage, contact a prospect, or send anything. The output is a draft review for a human.
