@@ -4,7 +4,7 @@ Fixed prices. Named. You keep your files either way. The toolkit itself is publi
 
 ## Self-Serve · Free
 The full toolkit, public on GitHub. No card, no call, no catch.
-- All 113 skills, 3 example vaults, every template. Clone it and run `/setup`.
+- All 114 skills, 3 example vaults, every template. Clone it and run `/setup`.
 - The same repo the paid tiers are built on. Read every line before you trust it.
 - Install: `/plugin marketplace add ConversionSystem/conversion-skills`.
 

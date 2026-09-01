@@ -1,6 +1,6 @@
 # Conversion Skills
 
-**CONVERSION / SKILLS** · by Conversion System. Our toolkit: 113 Claude skills that run your growth and remember what moved. It powers Conversion OS, or runs on its own.
+**CONVERSION / SKILLS** · by Conversion System. Our toolkit: 114 Claude skills that run your growth and remember what moved. It powers Conversion OS, or runs on its own.
 
 Every business runs on context. Who you are, what you sell, who you serve, what you decided, what moved the number. Most of it evaporates. Conversion Skills keeps it. Plain markdown in your own folder, versioned with git. The AI is the runtime. The files are the database. Git is the journal. No platform. No lock-in.
 
@@ -30,7 +30,7 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 ## Guides
 Start with `docs/`.
 - [docs/getting-started.md](docs/getting-started.md) · what you need, how to install, your first 10 minutes.
-- [docs/commands.md](docs/commands.md) · all 113 commands, what each does, what it needs.
+- [docs/commands.md](docs/commands.md) · all 114 commands, what each does, what it needs.
 - [docs/daily-use.md](docs/daily-use.md) · the operating rhythm, with worked examples.
 - [docs/setup-guide.md](docs/setup-guide.md) · the three profiles.
 - [docs/connectors.md](docs/connectors.md) · connect tools and run the operator. Optional.
@@ -41,7 +41,7 @@ Start with `docs/`.
 
 ## Repo
 ```
-skills/      113 skills (7 modules, 10 workflows, 96 delivery)
+skills/      114 skills (7 modules, 10 workflows, 96 delivery)
 templates/   22 document templates Setup copies in
 examples/    3 seeded vaults: solo, team, agency
 scripts/     6 gates: clean-room, budgets, secrets, firewall, brand, sections
@@ -52,6 +52,6 @@ BRAND.md     the Conversion System brand, enforced by scripts/check-brand.sh
 ```
 
 ## Receipts
-113 skills. 6 gates green on every push. 0 em-dashes. 0 cross-client leaks (a planted leak was caught and removed in test V4).
+114 skills. 6 gates green on every push. 0 em-dashes. 0 cross-client leaks (a planted leak was caught and removed in test V4).
 
 By Angel Castro · AI & Automation Lead · linkedin.com/in/anglcstr

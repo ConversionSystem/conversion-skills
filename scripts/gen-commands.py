@@ -13,7 +13,7 @@ GROUPS = [
         "meeting-capture", "project-update", "content-plan", "sop-create", "exec-dashboard", "monitor", "signal"]),
     ("SEO and visibility", [
         "site-audit", "web-vitals", "a11y-audit", "seo-audit", "seo-optimize", "seo-schema", "seo-programmatic", "seo-compare", "geo-optimize",
-        "seo-content", "seo-technical", "seo-sitemap", "seo-hreflang", "seo-images", "seo-plan", "seo-competitor-pages"]),
+        "seo-content", "seo-technical", "seo-sitemap", "seo-hreflang", "seo-images", "seo-plan", "seo-competitor-pages", "local-visibility"]),
     ("Paid ads", [
         "ads-audit", "ads-plan", "ads-google", "ads-meta", "ads-linkedin", "ads-tiktok", "ads-microsoft",
         "ads-youtube", "ads-budget", "ads-creative", "ads-competitor", "ads-landing"]),
