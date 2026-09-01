@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-09-01 (trend-scan run 2)
+
+- Both trend-scan eval cases re-run to clear the run-1 coverage docks, each judged independently: single 20/25 (zero refuted across 11 claims), comparison 21/25 (15 of 16 real). GitHub joined the platform set and changed both stories: a 581-star memory-first Notion neighbor born in-window, and a 412-star self-hosted clone that targets Linear by name. Reddit is confirmed blocked at its own network edge for the run environment (evidence saved with the runs); the durable fix is a Reddit API connector in `_system/connectors.md`.
+- The judges' new findings landed as skill law, not run patches: trend-scan's Scope section must now enumerate every platform the Process names (the silent-omission failure recurred across two judged runs, GitHub then YouTube), a table headed "ranked by engagement" must be ordered by exactly that, and trimmed quotes carry an ellipsis. The comparison run's one refuted claim, a thread dismissed by its title as off-topic when its own capture shows it discussing linear.app, is recorded in the scorecard with the correction.
+
 ## 2026-09-01 (local-visibility)
 
 New skill for the businesses the ads skills must refuse. 113 skills to 114.
