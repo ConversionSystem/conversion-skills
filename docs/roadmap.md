@@ -1,14 +1,14 @@
 # Roadmap
 
-Where this product is going, and what it cannot yet prove. Updated 2026-09-01.
+Where this product is going, and what it cannot yet prove. Updated 2026-09-02.
 
 The posture is the same one the eval harness enforces: state what is measured, state what is not, and never let the second look like the first.
 
 ## Where it stands
 
-115 skills, 21 of them carrying the discipline sections (Red flags, Verification, Rationalizations) that CI enforces. 9 agents, 22 templates, 3 example vaults. Six gates and eight verify steps run on every push: clean-room, budgets, secrets, the agency firewall with a planted-leak self-test, brand, sections, plus catalog no-drift, count consistency, path canon, reference resolution, routing symmetry, ledger-engine tests, and the eval corpus.
+115 skills, 21 of them carrying the discipline sections (Red flags, Verification, Rationalizations) that CI enforces. 9 agents, 23 templates, 3 example vaults. Six gates and sixteen further verify steps run on every push. The gates check form: clean-room, budgets, secrets, the agency firewall with a planted-leak self-test, brand, sections. The verify steps check the repo against itself: catalog no-drift, count consistency derived from disk, path canon, reference resolution, template coverage, routing symmetry and trigger exclusivity, the Outputs-to-Process contract, routing accuracy against the skills' own declared triggers, constraints-first ordering, the firewall self-test, agent validation, the calendar connector, the ledger engine, the bundled-engine smoke test, the scorecard summary, and the eval corpus. None of them reads an output for truth; that is the judge layer.
 
-The output-quality harness has 14 judged rows across 5 skills. Every dimension score on record was assigned by an independent judge reading the cited evidence, not by the author of the output. Self-scoring was retired after the gap between the two was measured at four points on a twenty-five point scale.
+The output-quality harness has 20 judged runs across 14 skills. Three of those runs are independent, meaning a different model, no author checklist, blind to prior scores, every dimension counted from the fixture; the other 17 were judged by the session that wrote the fixture and the output, and are recorded as self-issued upper bounds. Self-issued scores average 85%, independent scores average 66%. That 19-point gap is the most important number in the repo, it is derived from the scorecard rows by a script rather than restated by hand, and it is why the site no longer calls the evals receipts.
 
 ## What we have learned to do
 
@@ -31,9 +31,9 @@ That has a cost we accept: fewer installs than an anonymous download would produ
 
 ## Near term
 
-- **Eval breadth.** Five skills of 115 have judged runs. The next increment targets the skills most often used client-facing, and prioritizes fixtures whose input data ships in the repo, because a case nobody can reproduce is not a case.
+- **Eval breadth, and independence before breadth.** Fourteen skills of 115 have judged runs and three runs are independent. More independent runs on the skills already covered matter more than new skills judged by their own author. The next increment targets the skills most often used client-facing, and prioritizes fixtures whose input data ships in the repo, because a case nobody can reproduce is not a case.
 - **Fixtures that need real engagements.** `local-visibility` and `sms-campaign` ship deliberately without eval fixtures. Each would require inventing the exact evidence its gates exist to demand, a listing capture and a consent record, and fabricating either is the failure those skills prevent. They wait for sanitized artifacts from real use.
-- **A first release tag.** No version has ever been tagged, across every change to date.
+- **Release tags, kept up.** `v2.0.0-alpha.5` was the first tag, cut 2026-09-02 after 15 PRs had shipped at one version number. The next one is due when the next judged round lands, not on a calendar.
 - **Connector coverage** for the sources that public fetching cannot reach, gated as connectors always are: optional, never required, and the zero-infrastructure path always completes without them.
 
 ## Medium term
