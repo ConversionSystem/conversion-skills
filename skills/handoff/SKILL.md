@@ -6,7 +6,7 @@ description: Save the thread so the next session or a teammate picks up cleanly,
 # Handoff
 
 ## When to use
-At the end of a working session, or when you are about to hand the task to a fresh session or another operator and you do not want them to lose the thread. Use it when context is about to reset (a new window, a different machine, a teammate taking over) and the next person needs to know the goal, what to read first, and what to run next. It complements `/memory` and `/daily`, it points at canonical homes, it does not store durable facts itself.
+At the end of a working session, or when you are about to hand the task to a fresh session or another operator and you do not want them to lose the thread. Use it when context is about to reset (a new window, a different machine, a teammate taking over) and the next person needs to know the goal, what to read first, and what to run next. It complements `/memory` and `/daily`, it points at canonical homes, it does not store durable facts itself. NOT for logging what happened today into the Daily note; that is /daily SAVE. Handoff writes the brief for whoever is next, daily writes the record of what was done.
 
 ## Inputs
 - The current task and its next goal, stated in a line or two.

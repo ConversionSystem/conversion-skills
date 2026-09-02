@@ -207,9 +207,17 @@ def cmd_score(skill, output_path, case_id=None):
     print("\nJudge dimensions still to score (0 to 5, manual):")
     for d in case["dimensions"]:
         print(f"  - {d['name']}")
-    # append to the scorecard
+    # append to the scorecard. The output column names the run, not a machine
+    # path: rows were landing with /private/tmp/... scratchpad paths in committed
+    # evidence, which nobody can follow and which leak a local layout.
     os.makedirs(os.path.dirname(SCORECARD), exist_ok=True)
-    line = f"| {date.today().isoformat()} | {skill} | {case['id']} | {passed}/{total} | {output_path} |\n"
+    line = f"| {date.today().isoformat()} | {skill} | {case['id']} | {passed}/{total} | {os.path.basename(output_path)} |\n"
+    # An exact duplicate carries no information. Re-scoring the same output on a
+    # later date is a new row (the date differs); scoring it twice in one sitting
+    # is not, and it inflated the run count by two before this check existed.
+    if os.path.isfile(SCORECARD) and line in open(SCORECARD).read():
+        print(f"\nnot appended: an identical row is already in {SCORECARD}")
+        return 0
     if not os.path.isfile(SCORECARD):
         with open(SCORECARD, "w") as fh:
             fh.write("# Eval scorecard\n\n")

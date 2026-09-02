@@ -1,6 +1,6 @@
 ---
 name: newsletter
-description: Draft one newsletter issue in brand voice from recent wins, lessons, and content, built on a single clear idea and a teardown or specific story with one offer-tied CTA, written to Content as a draft - triggers on /newsletter, "write a newsletter", "draft this week's newsletter", "newsletter issue", "broadcast email to my list", "email my subscribers", "monthly update"
+description: Draft one newsletter issue in brand voice from recent wins, lessons, and content, built on a single clear idea and a teardown or specific story with one offer-tied CTA, written to Content as a draft - triggers on /newsletter, "write a newsletter", "draft this week's newsletter", "newsletter issue", "broadcast email to my list", "email my subscribers", "monthly newsletter"
 ---
 
 # Newsletter
