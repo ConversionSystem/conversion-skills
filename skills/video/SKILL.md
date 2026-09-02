@@ -35,6 +35,7 @@ Take a written script and produce everything a short video needs: a numbered sho
 8. Note gaps and provenance. Cite the script and any source files used. List missing assets, placeholders, and any metric or claim in the script that needs a source before publish. Never invent footage, quotes, or numbers.
 9. Stop at draft. Do not publish, upload, or post. Hand back the paths and the open items.
 10. Append a `Memory/kpi-ledger.md` row (Agency: the active client's `Clients/{slug}/goals.md`) only if this run moves a tracked metric, for example a published-asset count. A draft moves nothing, so append no row and say so.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 

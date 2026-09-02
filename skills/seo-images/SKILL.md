@@ -40,6 +40,7 @@ Ask only for what is absent: which page or files, and the intended use of each i
 7. **Draft ImageObject markup where it earns a result.** For product and article hero images, emit a `<script type="application/ld+json">` ImageObject (or the `image` property nested in the page's existing Product or Article node), filled with `contentUrl`, `width`, `height`, and `caption`. Real values only, a missing dimension is a marked placeholder. Markup must match the visible image. Pairs with `/seo-schema`.
 8. **Write the deliverable** (paths in Outputs). End with the instruction to test rendered pages in the Rich Results Test and to re-check page weight after compression.
 9. Append the ledger row. Vault runs: `goals.md` in the exact format `- YYYY-MM-DD | {goal-id} | {value} | {note}`, creating the `images-fixed` definition (unit `count`, direction `up`) and flagging it for confirmation if it does not exist. If a measured metric moved, for example total image weight, also append a `Memory/kpi-ledger.md` row with a source and a confidence value. Standalone runs append nothing.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 

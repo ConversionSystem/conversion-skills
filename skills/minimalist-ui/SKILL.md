@@ -44,6 +44,7 @@ Write a restraint-first UI design spec to Projects/ as a draft: the rules, type 
 8. Add a short motion note: fade and rise on entry (translateY 12px, 600ms, ease-out), animate transform and opacity only.
 9. Write the spec to Projects/{slug}/final/minimalist-ui-spec.md. Mark it DRAFT at the top.
 10. Write a one-line brief to Projects/{slug}/brief.md noting the surface, the date, and the source of the brand voice.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - Projects/{slug}/final/minimalist-ui-spec.md (DRAFT) with restraint rules, type scale, spacing system, color tokens, sample layout, and motion note.

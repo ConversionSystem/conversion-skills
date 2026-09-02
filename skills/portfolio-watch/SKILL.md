@@ -47,6 +47,7 @@ Aggregate the whole client book into a single owner-only health board · per-cli
 13. Append firm-level rows to `Memory/kpi-ledger.md` for `active-clients`, `at-risk-value`, and `portfolio-mrr`, in the exact column order with a `confidence` from {confirmed, reported, inferred, stale}. Append only · never edit or reorder prior rows. (These are firm metrics, so they live in `Memory/kpi-ledger.md`, NOT in any client's `goals.md`.)
 14. Append a one-line entry to today's `Daily/YYYY-MM-DD.md`: portfolio watch ran, active-clients / at-risk-value / portfolio-mrr, and the high-risk client count.
 15. Return the board headline to the owner: the three firm numbers, the high-risk clients, and the next renewals.
+16. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh and no two sources disagreed, append no row and say that instead.
 
 ## Outputs
 - `Operations/reviews/{date}-portfolio.md` · the generated, owner-only board (`generated: true`, `confidential: true`); sections in order: CHANGE-SINCE-LAST (re-run only), PORTFOLIO ROLL-UP, PER-CLIENT BOARD, RENEWAL RADAR, RISK ROSTER, OPPORTUNITIES.

@@ -30,6 +30,7 @@ Take a set of claims, test each one against its sources, and record the verdict,
 7. Note any claim where sources disagree, and record both sides with their citations.
 8. Write the result. By default create a new file at `Projects/{slug}/data/fact-check-{date}.md`. If the user points to a doc under review, append a "Fact check" section to that file instead.
 9. If the check confirms or corrects a metric tracked in the KPI ledger, append a new row to `Memory/kpi-ledger.md` (never edit a prior row).
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/{slug}/data/fact-check-{date}.md`: a table with columns | claim | verdict | confidence | source | evidence quote | note |, one row per claim, plus a one-line summary count by verdict.

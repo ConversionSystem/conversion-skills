@@ -36,6 +36,7 @@ Take one specific page and one target query, and produce an improved on-page dra
 6. Build the apply checklist. A human-runnable checklist of every change (old -> new for title/meta/H1, structural edits, links to add, schema to add) so a person can apply it without re-reading the analysis.
 7. Cite sources. For any external fact, competitor observation, or claimed search behavior, cite the fetched source URL. Never invent metrics or positions.
 8. Write outputs to the canonical home and append the ledger row (see Outputs). Everything is `status:draft`; a human applies the changes and a human publishes.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - On-page draft + checklist, `status:draft`, written to:

@@ -36,6 +36,7 @@ Turns proven results into a draft ask for proof, and turns received proof into a
    - Agency (client proof): `Clients/{slug}/testimonials.md` (or the client's context folder) with `confidential: true` and `consent: pending`.
 8. **Update the ledger if a baseline/result is newly confirmed.** If the testimonial confirms or surfaces a metric not yet logged, APPEND a new row to the correct ledger (never edit prior rows) with `source` = the testimonial and an honest `confidence`.
 9. **Flag next step for the human.** End the draft/entry with a one-line note on what a person must do before any external use: send the request, or obtain consent and verify the figure.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - **Request draft (Solo/Team):** `Operations/testimonial-requests/{slug}-{date}.md` (`status: draft`), plus a task line in `Operations/tasks.md`.

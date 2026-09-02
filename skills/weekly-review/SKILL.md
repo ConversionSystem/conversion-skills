@@ -23,14 +23,15 @@ Compose the week's rollup: lead with what is behind, then wins, drag patterns, m
 ## Process
 1. **Resolve the window.** Compute the target ISO week (`YYYY-Www`) and its Monday–Sunday date range. Default to the week that just ended. List the `Daily/YYYY-MM-DD.md` files that fall inside it.
 2. **Read the week.** Load each daily note in range, `Pipeline/deals.md`, the operator's own `Clients/{slug}/` reports, and `Memory/kpi-ledger.md`. Load last week's review (`Daily/YYYY-W(ww-1)-review.md`) if it exists.
-3. **Lead with what is behind.** Before anything else, identify what slipped: carried-over Top 3 that did not land, deals that stalled, stale context (`reviewed` dates past their cadence), open rows in `Memory/signals.md`, missed cadence items. State it plainly at the top · this section opens the review.
-4. **Collect wins.** Pull concrete wins from the daily notes and deal movement. Every win links to its evidence file (e.g. `[shipped landing page](../Projects/acme-relaunch/final/index.html)`). No win without a file reference.
-5. **Name what dragged.** Identify the *pattern* behind the drag · a recurring cause (e.g. "discovery calls slipping to next day"), not a list of excuses. One pattern, stated honestly.
-6. **Read metric movement.** From `Memory/kpi-ledger.md`, report each tracked metric's baseline → current → target and direction. Flag any row with `confidence: stale` as needing a refresh. Never edit or reorder ledger rows · read only.
-7. **Cadence check.** Confirm whether the week's expected rituals ran (dailies written, reviews logged, pipeline touched). Note gaps.
-8. **Next-week Top 3 candidates.** Propose three candidate priorities for the coming week, drawn from what is behind plus open deals and stale context. Mark as candidates, not commitments · the operator confirms.
-9. **Compose the review.** Write `Daily/YYYY-Www-review.md` with full frontmatter (`generated: true`), in this section order: What's Behind → Wins → What Dragged → Metric Movement → Cadence Check → Next-Week Top 3 Candidates → Suggested Follow-up.
-10. **Suggest a follow-up.** End with one concrete nudge: e.g. run `/business-review` if a month has closed, refresh the stale ledger rows flagged in step 6, or re-review context files past their cadence.
+3. **Reconcile the sources before you rank anything.** Where two files in the window disagree on the same fact, for example a deal board whose next step reads "second call 2026-06-23" and a same-day note whose open loops read "second call not booked", show both verbatim and say they disagree. Never resolve it toward the more comfortable reading and never drop the open loop; the disagreement is the finding, and a review that writes "scheduled" over a note that says "not booked" sends the operator to a call that is not on the calendar. Append one row to `Memory/signals.md` (Agency: the client's `Clients/{slug}/signals.md`) per contradiction, then proceed on the more recent source and say so in the review.
+4. **Lead with what is behind.** Before anything else, identify what slipped: carried-over Top 3 that did not land, deals that stalled, stale context (`reviewed` dates past their cadence), open rows in `Memory/signals.md`, missed cadence items. State it plainly at the top · this section opens the review.
+5. **Collect wins.** Pull concrete wins from the daily notes and deal movement. Every win links to its evidence file (e.g. `[shipped landing page](../Projects/acme-relaunch/final/index.html)`). No win without a file reference.
+6. **Name what dragged.** Identify the *pattern* behind the drag · a recurring cause (e.g. "discovery calls slipping to next day"), not a list of excuses. One pattern, stated honestly.
+7. **Read metric movement.** From `Memory/kpi-ledger.md`, report each tracked metric's baseline → current → target and direction. Flag any row with `confidence: stale` as needing a refresh. Never edit or reorder ledger rows · read only.
+8. **Cadence check.** Confirm whether the week's expected rituals ran (dailies written, reviews logged, pipeline touched). Note gaps.
+9. **Next-week Top 3 candidates.** Propose three candidate priorities for the coming week, drawn from what is behind plus open deals and stale context. Mark as candidates, not commitments · the operator confirms.
+10. **Compose the review.** Write `Daily/YYYY-Www-review.md` with full frontmatter (`generated: true`), in this section order: What's Behind → Wins → What Dragged → Metric Movement → Cadence Check → Next-Week Top 3 Candidates → Suggested Follow-up.
+11. **Suggest a follow-up.** End with one concrete nudge: e.g. run `/business-review` if a month has closed, refresh the stale ledger rows flagged in step 6, or re-review context files past their cadence.
 
 ## Outputs
 - `Daily/YYYY-Www-review.md` · the generated weekly rollup, frontmatter `generated: true`, `type: review`, `status: final`, sections in the order above. Never hand-edited after generation; re-run this skill to refresh it.
@@ -42,6 +43,7 @@ Compose the week's rollup: lead with what is behind, then wins, drag patterns, m
 - Agency firewall: read only the operator's own `Clients/{slug}/` reports; never read sibling clients. If ownership is ambiguous, route the question to `Inbox/` and skip that client.
 - Human-approval gates: Top 3 are candidates, not commitments, and follow-up is a suggestion · never auto-send, publish, or contact clients. Any outbound stays `status: draft`; escalate to the contact in `_system/config.md`.
 - Honesty over comfort: "What's Behind" and "What Dragged" lead and name patterns, not excuses. Do not soften or bury the lede.
+- SIGNAL, DO NOT PATCH · when a required input is missing or stale, or two sources contradict, append one row to the signals queue (`Memory/signals.md`, or the active client's `Clients/{slug}/signals.md` on Agency work), proceed on the freshest source, and say so in the output. Never silently work around bad context.
 - Size budget: keep the review within the context budget (<=150 lines); link to evidence files rather than inlining their content.
 
 ## References

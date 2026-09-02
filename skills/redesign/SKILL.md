@@ -38,6 +38,7 @@ Audit a page or screen as it stands today, then propose a stronger direction wit
 7. List what you did not change and why, so the rebuild does not over-correct.
 8. Write the draft to `Projects/{slug}/redesign-{date}.md`. If raw HTML or CSS is part of the direction, write it to `Projects/{slug}/data/` as a draft, never live.
 9. Append one row to `Memory/kpi-ledger.md` only if a baseline metric for this page already exists, recording the metric and its source. Append only, never edit a prior row. With no baseline, append no row and name the metric worth baselining.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 

@@ -30,6 +30,7 @@ Work a significant choice through frame, options, criteria, trade-offs, and a re
 9. Write the recommendation: the chosen option, the one-paragraph reason, the first action, and a confidence from 0 to 100 percent with a one-line basis for that number.
 10. Record the decision to `Memory/decisions/YYYY-MM-DD-{slug}.md` using today's date and a short slug of the frame. Keep it inside `Clients/{slug}/` instead when the decision belongs to an active client.
 11. If the decision sets or moves a tracked number, append one row to `Memory/kpi-ledger.md` using the exact columns and never editing a prior row. If it moves no tracked number, append no row and say so.
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Memory/decisions/YYYY-MM-DD-{slug}.md` with sections: Frame, Options, Criteria and weights, Scoring table, Trade-offs, Bias pass, Pre-mortem, Recommendation, Confidence, First action, Sources. (Client decisions write to `Clients/{slug}/decisions/YYYY-MM-DD-{slug}.md`.)

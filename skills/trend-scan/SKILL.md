@@ -36,6 +36,7 @@ description: Research what people are actually saying about a topic, competitor,
 8. Cluster the same story across platforms. Group items that describe the same event, complaint, launch, or claim into one theme even when they sit on different platforms. Name each cluster in plain language and note which platforms carried it and how loud each was.
 9. Synthesize. For each major theme, write what people are saying, weave in 2 or more verbatim community quotes with attribution (handle or username, platform, date, link), then state the pattern and the implication for the business. In comparison mode, merge the per-entity themes into a head-to-head with a short verdict per dimension.
 10. Write the deliverable. Create `Projects/trend-scan-{slug}-{date}/` (under the active client if a slug is set) and write `findings.md` with the sections below. Append one ledger row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`).
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/trend-scan-{slug}-{date}/findings.md` containing:

@@ -30,6 +30,7 @@ Turns an approved outline into a complete, shootable script in the channel's voi
 9. Estimate runtime at roughly 130 to 150 spoken words per minute. Compare to the target and flag if the draft runs long or short.
 10. Save the script to `Content/{slug}-{date}/final/script.md`. Mark it DRAFT at the top. Do not publish, upload, or schedule anything.
 11. Append a ledger row only if this script ships and a tracked metric moves, for example planned video count. A DRAFT script has not shipped, so append no row and say so.
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Content/{slug}-{date}/final/script.md`: the full script, each section showing SPOKEN lines, an ON-SCREEN note, and a B-ROLL cue, plus hook, retention beats, call to action, and sign-off. Marked DRAFT.

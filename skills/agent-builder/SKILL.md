@@ -35,6 +35,7 @@ Turn a job into a runnable agent: what it does, what it touches, what it costs, 
 10. Write the agent brief to `Library/agents/{agent-slug}.md` for a reusable agent, or to `Projects/{project-slug}/agents/{agent-slug}.md` for a project-scoped one.
 11. Write the config skeleton to the same folder as `{agent-slug}.config.md` with the fields filled from the brief.
 12. Append one row to `Memory/kpi-ledger.md` recording the agent created and its budget cap, so spend has a baseline to chart against.
+13. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Library/agents/{agent-slug}.md` or `Projects/{project-slug}/agents/{agent-slug}.md`: the agent brief (role, trigger, reads, writes, budget, escalation, guardrails).

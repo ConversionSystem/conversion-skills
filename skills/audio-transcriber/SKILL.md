@@ -31,6 +31,7 @@ Turn a recording into clean, readable text, then route it to its canonical home.
    - Interview, voice memo, or content raw: write the cleaned transcript to Inbox/ for triage (Solo/Team) or the active client's Inbox path (Agency), with a one-line note on the suggested canonical home.
 7. Extract actions and metrics conservatively. Only list an action if an owner or task is stated; only list a metric if a number was actually spoken. Do not infer targets or assign owners that were not named.
 8. Ledger: if the meeting stated a real metric movement (a baseline and a current, or a current against a known prior), append one row per metric to the ledger. If a number was mentioned with no comparison point, record it in the note's Metrics section but do not invent a ledger baseline.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - Meeting, Solo/Team: `Operations/meetings/{date}-{slug}.md` (status:draft; Decisions, Actions, Metrics, then cleaned transcript).

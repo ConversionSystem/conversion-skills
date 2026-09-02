@@ -34,6 +34,7 @@ Turn Company files into a ready-to-build paid-ads campaign plan: one objective, 
 9. List launch prerequisites the operator owns: tracking or pixel in place, payment method, landing page live, and any connector setup. Mark each as a to-do, never as done.
 10. Assemble the plan and write it. Solo/Team: `Projects/ads-plan-{date}/brief.md`. Agency: the active client workspace at `Clients/{slug}/work/ads-plan-{date}/brief.md` with `confidential: true` in the frontmatter. Agency firewall: read only the active client, never a sibling.
 11. If a target metric is set or revised from a known baseline, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) recording the target. Never edit a prior row.
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/ads-plan-{date}/brief.md` (Solo/Team) or `Clients/{slug}/work/ads-plan-{date}/brief.md` (Agency, `confidential: true`), containing: objective and target, channel choice, account structure with naming convention, budget split (percent and currency), targeting per ad set, three creative angles, measurement plan, and launch prerequisites.

@@ -60,6 +60,7 @@ Resolve the active client first. Match the requested name to exactly one existin
    2. Produce an ownership/export bundle so the client OS survives the agency: a portable copy of `Clients/{slug}/` plus an `EXPORT.md` explaining the structure and that the files are theirs to keep.
    3. Harvest anonymized lessons -> `Memory/lessons.md`; create a consent-flagged case-study candidate (`generated:true`, `status:draft`, requires client sign-off before any use).
    4. Set every file `status:archived`, move the tree to `Clients/_archive/{slug}/`, and fix inbound links from Ops/Memory to the new path.
+8. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh and no two sources disagreed, append no row and say that instead.
 
 ## Outputs
 - NEW: `Clients/{slug}/CLAUDE.md`, `profile.md`, `goals.md` (seeded target row), `context/{brand,stack,people,icp,offers,constraints}.md`, `signals.md` (header only), `decisions.md`, empty `meetings/`, `work/`, `reports/`, `inbox/`; plus a report card (chat only).

@@ -29,6 +29,7 @@ Turn a finished or planned video into a package built for the click. Title optio
 6. Write the description: first 2 lines carry the hook and the promise (visible before the fold), then a 2 to 4 sentence summary, then chapters or key points, then 1 call to action, then links. Fold in target search terms naturally, no keyword stuffing.
 7. Set the click target. State the current click-through rate as the baseline and the target lift you expect (for example, 4.0% to 5.0%). If the baseline is `unknown`, set a target range to confirm after launch.
 8. Write the deliverable to the draft path below. Append one ledger row recording the click-through baseline and target. Do not publish, upload, or schedule anything.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - Solo/Team: `Content/{slug}-{date}/final/youtube-package.md` with title options and scores, the thumbnail brief, the description, and the click target. Working notes in `Content/{slug}-{date}/data/`.

@@ -32,6 +32,7 @@ Personalize a single outbound email to ONE named prospect, producing 1-2 variant
 8. When writing into the Pipeline file, append a dated "Personalized draft" section with status:draft and the signal cited inline; do not overwrite prior touches or history. When writing a standalone file, use universal frontmatter with status:draft.
 9. Record the signal and source explicitly next to the draft (one line: what the personalization is built on and where it came from) so the human can verify before sending.
 10. Ledger: if a prior reply-rate baseline for this prospect's segment exists, you may append one row (baseline, current = baseline, target from the user or a stated assumption, confidence per the source). If no baseline exists, do not invent one · note that the first send establishes it.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - Pipeline-home (preferred): an appended, dated `status:draft` "Personalized draft" section in `Pipeline/prospects/{slug}.md` (or the contact block in `Pipeline/accounts/{slug}.md`) containing 1-2 variants, subject-line options, and the cited signal. Agency: the equivalent file under `Clients/{slug}/`, confidential:true.

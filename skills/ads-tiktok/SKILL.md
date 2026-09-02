@@ -36,6 +36,7 @@ Draft native TikTok creative angles, hooks, targeting, and Spark Ad setup, then 
 7. Write a 5 to 7 day test plan: 3 to 5 hooks per concept, rotate every 5 to 7 days, kill a creative after 3 days under 0.5 percent CTR, scale a winner by duplicating rather than raising budget on the same ad.
 8. Write the output file. Solo or Team: `Projects/{slug}/final/tiktok-ads.md`. Agency: `Clients/{slug}/work/{slug}/final/tiktok-ads.md` with `confidential: true` in the frontmatter.
 9. If a metric moved versus a prior run, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) with the source and a confidence value.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/{slug}/final/tiktok-ads.md` (Agency: `Clients/{slug}/work/{slug}/final/tiktok-ads.md`), containing: health score by area (if an export was given), 3 to 5 creative angles with hooks and CTAs, targeting sets, Spark Ads plan, and the 5 to 7 day test plan.
