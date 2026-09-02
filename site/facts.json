@@ -1,0 +1,20 @@
+{
+  "skills": 115,
+  "core_module_skills": 7,
+  "workflow_library_skills": 108,
+  "modules": 8,
+  "profiles": 3,
+  "templates": 23,
+  "agents": 9,
+  "gates": 6,
+  "version": "2.0.0-alpha.7",
+  "requires": "Claude Code (terminal, desktop app, or IDE), not Claude Desktop",
+  "install_paths": [
+    "plugin: /plugin marketplace add, then /plugin install",
+    "folder: clone or download, open in Claude Code"
+  ],
+  "access": "free by request; pricing quoted in writing after the free plan",
+  "setup_timed_run": "evals/runs/2026-09-01-setup-timed.md",
+  "eval_scorecard": "evals/baselines/scorecard.md",
+  "derived_by": "scripts/sync-skills.sh, on every push; do not hand-edit"
+}

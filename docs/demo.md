@@ -18,6 +18,6 @@ Open `Memory/kpi-ledger.md`. Show the rows. Run `/business-review`. Show the sco
 Open two client folders. Try to reference one from the other. Run `scripts/check-firewall.sh`. Show it fail, then pass. "Your clients are sealed off from each other, and we can prove it."
 
 ## 14 to 15 min · The ask
-"You keep every file. Fixed price, refundable if the first deliverable is not useful." Point to `docs/pricing.md`. One next step: start the Self-Serve, or book the Done-With-You week.
+"You keep every file. Pricing is quoted in writing after the free plan." Point to `docs/pricing.md`. One next step: request access, or ask for a Done-With-You quote.
 
 By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro

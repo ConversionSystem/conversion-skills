@@ -1,6 +1,6 @@
 # Conversion Skills
 
-**CONVERSION / SKILLS** · by Conversion System. Our toolkit: 115 Claude skills that run your growth and remember what moved. It powers Conversion OS, or runs on its own.
+**CONVERSION / SKILLS** · by Conversion System. Our toolkit: 115 Claude skills that run your growth and remember what moved. It is the toolkit behind our Marketing and Operations builds. Free by request.
 
 Every business runs on context. Who you are, what you sell, who you serve, what you decided, what moved the number. Most of it evaporates. Conversion Skills keeps it. Plain markdown in your own folder, versioned with git. The AI is the runtime. The files are the database. Git is the journal. No platform. No lock-in.
 
@@ -38,7 +38,7 @@ Start with `docs/`.
 - [docs/connectors.md](docs/connectors.md) · connect tools and run the operator. Optional.
 - [docs/confidentiality.md](docs/confidentiality.md) · ownership, the firewall, permissions, secrets.
 - [docs/instruction-layer.md](docs/instruction-layer.md) · how routing and the ledger work.
-- [docs/pricing.md](docs/pricing.md) · the five tiers. Fixed, named, refundable.
+- [docs/pricing.md](docs/pricing.md) · the tiers, named. Pricing is quoted in writing after the free plan.
 - [docs/README.md](docs/README.md) · the full index.
 
 ## Repo

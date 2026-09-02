@@ -7,8 +7,8 @@ echo "== gates =="
 "$ROOT/scripts/sync-skills.sh"
 
 echo "== no-drift: generated catalogs match the committed copies =="
-git diff --exit-code -- SKILLS.md docs/commands.md llms.txt \
-  || { echo "  FAIL: SKILLS.md, docs/commands.md, or llms.txt is stale. Run scripts/sync-skills.sh and commit the result."; exit 1; }
+git diff --exit-code -- SKILLS.md docs/commands.md llms.txt site/facts.json \
+  || { echo "  FAIL: SKILLS.md, docs/commands.md, llms.txt, or site/facts.json is stale. Run scripts/sync-skills.sh and commit the result."; exit 1; }
 
 echo "== counts: skill and gate counts consistent across shipped surfaces =="
 "$ROOT/scripts/check-counts.sh"

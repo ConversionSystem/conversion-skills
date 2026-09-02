@@ -33,7 +33,7 @@ That has a cost we accept: fewer installs than an anonymous download would produ
 
 - **Eval breadth, and independence before breadth.** Fourteen skills of 115 have judged runs and four runs are independent. More independent runs on the skills already covered matter more than new skills judged by their own author. The next increment targets the skills most often used client-facing, and prioritizes fixtures whose input data ships in the repo, because a case nobody can reproduce is not a case.
 - **Fixtures that need real engagements.** `local-visibility` and `sms-campaign` ship deliberately without eval fixtures. Each would require inventing the exact evidence its gates exist to demand, a listing capture and a consent record, and fabricating either is the failure those skills prevent. They wait for sanitized artifacts from real use.
-- **Release tags, kept up.** `v2.0.0-alpha.5` was the first tag, cut 2026-09-02 after 15 PRs had shipped at one version number. The next one is due when the next judged round lands, not on a calendar.
+- **Release tags, kept up.** `v2.0.0-alpha.5` was the first tag, cut 2026-09-02 after 15 PRs had shipped at one version number; more have followed since. The current version is the one in `.claude-plugin/plugin.json` and in `site/facts.json`, never a number restated here. The next tag is due when the next judged round lands, not on a calendar.
 - **Connector coverage** for the sources that public fetching cannot reach, gated as connectors always are: optional, never required, and the zero-infrastructure path always completes without them.
 
 ## Medium term
