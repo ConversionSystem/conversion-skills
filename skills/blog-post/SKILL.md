@@ -1,6 +1,6 @@
 ---
 name: blog-post
-description: Drafts one long-form blog post optimized for a target search query and the ICP with a search-intent title, an intro that earns the read, scannable sourced H2/H3 sections, internal-link and schema suggestions, and one offer-tied CTA, written to Content as a draft - triggers on /blog-post, "write a blog post", "draft an article", "write a post targeting {query}", "rank an article for {keyword}", "long-form SEO content"
+description: Drafts one long-form blog post optimized for a target search query and the ICP with a search-intent title, an intro that earns the read, scannable sourced H2/H3 sections, internal-link and schema suggestions, and one offer-tied CTA, written to Content as a draft - triggers on /blog-post, "write a blog post", "draft an article", "write a post targeting {query}", "long-form SEO content"
 ---
 
 # Blog Post

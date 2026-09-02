@@ -14,6 +14,7 @@ The operating rhythm of Conversion Skills. One intent-routed entry point for res
 - The `Inbox/` has piled up and needs routing ("empty the inbox", "triage").
 - You want to close the day against the morning plan ("wrap up", "evening review", "end of day").
 - You want to log what just happened in this working session ("save this session", "log this").
+- NOT for briefing the next session or another operator on where to pick up; that is /handoff. SAVE logs what happened into today's note, handoff writes the brief for whoever is next.
 - Default when intent is unclear: run MORNING.
 
 ## Inputs
