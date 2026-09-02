@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-02 (independence before breadth: four self-issued scores, re-run and judged blind)
+
+The scorecard held 17 self-issued judge scores against 4 independent ones. Four skills with no independent run, two of them carrying the ranking-over-values defect named on 2026-09-01, were re-run by fresh Sonnet sessions told nothing about what was being tested, verified by `diff` before any judge read them, and judged blind by Opus. Record in `evals/runs/2026-09-02-rejudge-batch.md`.
+
+- **Independent runs 4 to 8, independent average 74% to 79%, cost of independence 11 points to 6.** memory 20/25, daily 22/25, weekly-review 26/30, exec-dashboard 25/30. Every score is derived into the scorecard summary rather than restated, and will keep moving.
+- **Three defect classes, three outcomes.** Ranking over values did not recur: both skills scoped their comparisons to values that exist. Invented colours recurred on `exec-dashboard`, a second independent refutation under a self-description naming the token file as the source, and is now skill law. Smoothing a contradiction split: the same deals-versus-daily-note conflict was surfaced by `exec-dashboard` and resolved toward the comfortable reading by `weekly-review`, which carries no `SIGNAL, DO NOT PATCH` and no Process step for contradicting sources.
+- **The em-dash finding is measured and points at its own fix.** Four of five runners across two batches wrote em-dashes (21, 16, 13, 3), and all four skills say "load `brand-voice.md` first". The fifth wrote zero, and it is the one whose contract states the rule inline. 81 skills load the brand file; 5 scan their own output. Loading a style is an input step; nothing executed checks the output against it. Follow-up PR.
+- **`memory` refused the unsourced append correctly and then handed the user a questionnaire** where the must list requires a ready-to-paste row it had every ingredient for. The judge found two contradictions inside the skill's own contract: Process says reject where the must list says offer a row, and Guardrails say "only within `Memory/`" where Process directs notes to `Inbox/`.
+- **Three more harness bugs found by running the harness, none rescuing a run.** The colour check hardcoded nine hex values while the token file defines eleven, reported an on-token grey as invented and hid the five that were; it now derives from `assets/brand-tokens.css` at score time and reports every miss. The wordmark regex could only match plain text, but the brand's Orange slash needs a span; markup between the tokens is now allowed. HTML detection required a doctype; a scored `.html` file is now HTML. Each probed in both directions before re-scoring.
+- **One fixture asserted something false about the vault it ships with.** `exec-dashboard`'s input said `_system/config.md` holds the business name; it never did. The runner caught it, took the name from `Company/profile.md`, and documented the substitution. Fixture corrected.
+
 ## 2026-09-02 (v2.0.0-alpha.6, the systemic finding tested)
 
 The audit's one recorded-not-fixed finding was that `SIGNAL, DO NOT PATCH` lived in Guardrails on 21 skills and both independently judged vault runs narrated a missing input without appending the row. The fix moved it into a numbered Process step and said the next vault run was the test. This is that run.

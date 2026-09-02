@@ -31,9 +31,30 @@ PLACEHOLDERS = ["tbd", "todo", "[check]", "lorem ipsum", "xxxx", "[your ", "[ins
 # other document a bare <word> is a stub.
 ANGLE_STUB = re.compile(r"<([a-z][a-z ._-]{1,28})>")
 IS_HTML = re.compile(r"<!doctype html|<html[ >]", re.I)
+# A scored file named .html is HTML whether or not it carries a doctype; a dashboard
+# that opened with a provenance comment and <title> had every tag reported as a stub.
+def _is_html(text, path=""):
+    return bool(IS_HTML.search(text)) or path.lower().endswith((".html", ".htm"))
+
+# Brand colours are derived from the token file at score time, never restated.
+# A fixture hardcoded nine hex values while assets/brand-tokens.css defined eleven,
+# so an on-token grey (#5e5e5e, --cs-mute) was reported as invented and the five
+# colours that actually were invented sat behind it, unreported.
+TOKEN_FILE = "assets/brand-tokens.css"
+def _off_token_colours(text):
+    try:
+        tokens = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", open(TOKEN_FILE).read())}
+    except FileNotFoundError:
+        return ["token file missing: " + TOKEN_FILE]
+    def expand(h):
+        h = h.lower()
+        return h if len(h) == 7 else "#" + "".join(c * 2 for c in h[1:])
+    used = {expand(h) for h in re.findall(r"#[0-9a-fA-F]{3}\b(?![0-9a-fA-F])|#[0-9a-fA-F]{6}\b", text)}
+    return sorted(h for h in used if h not in tokens)
 
 AUTO_TYPES = {"min_links", "min_citations", "no_em_dash", "no_banned", "no_placeholders",
-              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger"}
+              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger",
+              "on_token_colours"}
 
 
 def load_fixtures():
@@ -73,6 +94,9 @@ def _citations(text):
 
 def run_auto_check(check, text):
     t = check["type"]
+    if t == "on_token_colours":
+        off = _off_token_colours(text)
+        return (not off), ("all hex colours are in " + TOKEN_FILE) if not off else ("not in token file: " + ", ".join(off))
     if t == "min_links":
         n = len(_links(text)); return n >= check["min"], f"{n} markdown links (min {check['min']})"
     if t == "min_citations":
@@ -93,7 +117,7 @@ def run_auto_check(check, text):
                     hits.append(p)
             elif p in low:
                 hits.append(p)
-        stubs = [] if IS_HTML.search(text) else ANGLE_STUB.findall(text)
+        stubs = [] if _is_html(text, check.get("_path", "")) else ANGLE_STUB.findall(text)
         if stubs:
             hits.extend(f"<{s}>" for s in dict.fromkeys(stubs))
         return not hits, ("none" if not hits else f"placeholders: {hits}")
@@ -202,6 +226,7 @@ def cmd_score(skill, output_path, case_id=None):
     passed = 0
     rows = []
     for ch in case["auto_checks"]:
+        ch = {**ch, "_path": output_path}
         ok, detail = run_auto_check(ch, text)
         passed += 1 if ok else 0
         rows.append((ch["id"], "PASS" if ok else "FAIL", detail))

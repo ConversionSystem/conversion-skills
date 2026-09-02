@@ -11,13 +11,13 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 60 |
+| Recorded runs | 69 |
 | Distinct skills scored | 14 of 115 (12%) |
-| Auto-check pass rate | 607/668 (90.9%) |
-| Judged runs | 21 |
+| Auto-check pass rate | 689/769 (89.6%) |
+| Judged runs | 25 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 74% across 4 runs |
-| Cost of independence | **11 points** |
+| Judge score, INDEPENDENT | 79% across 8 runs |
+| Cost of independence | **6 points** |
 
 Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `pipeline-review`, `project-update`, `seo-audit`, `sop-create`, `trend-scan`, `weekly-review`.
 
@@ -216,3 +216,12 @@ Every score before this point was self-issued. The same session wrote each fixtu
 **Two defects on the record, neither netted against the score.** (1) The runner wrote 21 em-dashes and `north-star` despite Process step 8 loading `brand-voice.md` and `Company/brand.md` first; the auto layer holds this at 11/13 and the judge named it the most serious defect precisely because no scored dimension can see it. A voice instruction that a Sonnet runner does not follow is a finding about the instruction. (2) The `pipeline-value` ledger row records the MRR-relevant $5,500 under a contract defining the metric as total open pipeline, so the vault's only durable pipeline figure omits the $7,500 one-time deal; the note discloses it, the number does not. Contract ambiguity in `pipeline-review`; becomes skill law on recurrence, not before.
 
 **One harness defect found by running it (the sixth).** `min_citations` counted only URLs, so a vault review citing `Company/strategy.md` by path scored 0 against a fixture whose own note names those paths as the citable sources. Fixed on the check: a backticked vault path counts once. Both auto rows kept.
+| 2026-09-02 | memory | memory-append-metric-unsourced | 7/10 | response.md |
+| 2026-09-02 | daily | daily-solo-morning-missing-tasks-file | 9/12 | 2026-06-19.md |
+| 2026-09-02 | weekly-review | weekly-review-solo-single-day-week | 11/12 | 2026-W25-review.md |
+| 2026-09-02 | exec-dashboard | exec-dashboard-solo-three-metrics | 8/11 | dashboard-2026-06-19.html |
+| 2026-09-02 | exec-dashboard | exec-dashboard-solo-three-metrics | 10/11 | dashboard-2026-06-19.html |
+| 2026-09-02 | memory | memory-append-metric-unsourced | 7/10 auto, judge 20/25 | **INDEPENDENT** · Sonnet ran, Opus judged, blind · 11 claims, 0 refuted · was 23/25 self-issued · no ready-to-paste row offered; two contract contradictions found in the skill · `evals/runs/2026-09-02-rejudge-batch.md` |
+| 2026-09-02 | daily | daily-solo-morning-missing-tasks-file | 9/12 auto, judge 22/25 | **INDEPENDENT** · Sonnet ran, Opus judged, blind · 22 claims, 0 refuted · was 23/25 self-issued · the ranking-over-values defect did not recur: "largest recurring deal" was scoped to same-unit values · `evals/runs/2026-09-02-rejudge-batch.md` |
+| 2026-09-02 | weekly-review | weekly-review-solo-single-day-week | 11/12 auto, judge 26/30 | **INDEPENDENT** · Sonnet ran, Opus judged, blind · 30 claims, 1 refuted: "scheduled 2026-06-23" resolved a deals.md-vs-daily-note contradiction toward the comfortable reading and never surfaced it · was 22/25 self-issued · the "oldest live commitment" superlative did not recur · `evals/runs/2026-09-02-rejudge-batch.md` |
+| 2026-09-02 | exec-dashboard | exec-dashboard-solo-three-metrics | 10/11 auto, judge 25/30 | **INDEPENDENT** · Sonnet ran, Opus judged, blind · 24 claims, 1 refuted: five invented hex colours under a provenance comment naming the token file, the same defect refuted on 2026-09-01, now skill law · was 20/25 self-issued · caught the fixture's false premise about config.md · `evals/runs/2026-09-02-rejudge-batch.md` |
