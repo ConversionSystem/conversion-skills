@@ -31,6 +31,7 @@ Turn a described capability into a runnable MCP server skeleton: named tools, ty
 7. Add a .gitignore that excludes .env and any local secret files. Confirm no real credentials appear in any file.
 8. Write Projects/{slug}/final/CHECKLIST.md: each tool, its inputs, and a one-line manual test for each.
 9. Append one row to Memory/kpi-ledger.md recording the scaffold (see Outputs).
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Projects/{slug}/brief.md · capability, tool contract table, transport, runtime, env var names.

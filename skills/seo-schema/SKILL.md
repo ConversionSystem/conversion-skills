@@ -28,7 +28,7 @@ Read a page and the company context, choose the right schema.org types, fill eve
 7. **Write the validation checklist.** A human-runnable checklist: validate with a schema validator and the Rich Results Test, confirm required properties are present, confirm values match the visible page, confirm URLs are absolute and resolve, confirm dates are ISO 8601, and re-test after pasting. List any omitted recommended fields as optional enrichments.
 8. **Cite sources.** For any external fact (an author, a price, an address pulled from elsewhere), cite the source. Never assert the schema is installed or live · it is a draft to paste.
 9. **Write outputs and append the ledger** (see Outputs). Everything is `status:draft`; a human pastes it and a human publishes.
-10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - JSON-LD block + placement note + validation checklist, `status:draft`, written to:

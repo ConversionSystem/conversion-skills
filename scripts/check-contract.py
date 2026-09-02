@@ -42,12 +42,12 @@ VAULT_PATH = re.compile(r"`([A-Z][A-Za-z]*/[A-Za-z0-9{}._/-]+\.(?:md|json))`")
 # a Process step that appends only for missing inputs performs half of it. Measured:
 # weekly-review read signals.md, never said what to do on a contradiction, and wrote
 # "scheduled" over a same-day note that said "not booked".
-# A file the Process loads is an input; nothing about loading it checks the output.
-# Measured: 81 skills said "load brand-voice.md first" and 5 scanned their own output.
-# Four of five judged runs that loaded it wrote em-dashes; the one that wrote none was
-# the one whose contract told it to check. (marker anywhere in the skill, proof in Process)
-ENFORCED_LOADS = [(r"brand-voice\.md", r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blocklist|banned)",
-                   "an output scan for em-dashes and blocklist words")]
+# Every skill scans its own output before handing back. The first version keyed this on
+# loading brand-voice.md, and that keying was wrong: of the four judged runs that wrote
+# em-dashes, one loaded the brand file and three had no voice instruction at all. The
+# brand rule applies to everything the product writes, so the proof is universal.
+ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blocklist|banned)",
+                    "an output scan for em-dashes and blocklist words")]
 
 ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"(?s)signal.*contradict|contradict.*signal", "the signals append, including for contradicting sources")]
 
@@ -84,20 +84,20 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
     for marker, proof, label in ENFORCED_GUARDRAILS:
         if marker in text and not re.search(proof, process):
             guardrail_gaps.append((slug, marker, label))
-    for marker, proof, label in ENFORCED_LOADS:
-        if re.search(marker, text) and not re.search(proof, process):
-            guardrail_gaps.append((slug, f"a load of {marker.replace(chr(92), '')}", label))
+    for proof, label in ENFORCED_ALWAYS:
+        if not re.search(proof, process):
+            guardrail_gaps.append((slug, "a universal rule", label))
 
 if gaps or guardrail_gaps:
     print("FAIL: a skill promises something its own Process never reaches\n")
     for slug, label in gaps:
         print(f"  {slug}: Outputs name {label}, no Process step writes or declines it")
     for slug, marker, label in guardrail_gaps:
-        where = "" if marker.startswith("a load of") else " in Guardrails only"
+        where = "" if marker == "a universal rule" else " in Guardrails only"
         print(f"  {slug}: carries {marker}{where}; no Process step performs {label}")
     print("\nAdd a numbered Process step that does it, or one that says plainly why this")
     print("run does not, so the model executing the steps actually reads it.")
     sys.exit(1)
 
 print(f"OK: {checked} Outputs artifacts, {len(ENFORCED_GUARDRAILS)} enforced guardrail(s) and "
-      f"{len(ENFORCED_LOADS)} enforced load(s), each addressed by a Process step")
+      f"{len(ENFORCED_ALWAYS)} universal rule(s), each addressed by a Process step")

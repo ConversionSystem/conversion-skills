@@ -34,7 +34,7 @@ Score a UI or page against five design principles, then hand back the exact chan
 6. Rank the fixes by points gained per minute of effort, so the cheapest wins come first.
 7. If a second variant was given, repeat steps 3 to 5 for it and add a short verdict on which wins and why.
 8. Write the critique to Projects/{slug}/final/taste-{date}.md as a draft. Append one row to Memory/kpi-ledger.md recording the overall score so re-runs chart the trend.
-9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Projects/{slug}/final/taste-{date}.md, a draft holding: goal, the five scores with reasons, overall score, blockers, the ranked fix list, and the variant verdict if any.

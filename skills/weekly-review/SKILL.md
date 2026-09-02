@@ -32,6 +32,7 @@ Compose the week's rollup: lead with what is behind, then wins, drag patterns, m
 9. **Next-week Top 3 candidates.** Propose three candidate priorities for the coming week, drawn from what is behind plus open deals and stale context. Mark as candidates, not commitments · the operator confirms.
 10. **Compose the review.** Write `Daily/YYYY-Www-review.md` with full frontmatter (`generated: true`), in this section order: What's Behind → Wins → What Dragged → Metric Movement → Cadence Check → Next-Week Top 3 Candidates → Suggested Follow-up.
 11. **Suggest a follow-up.** End with one concrete nudge: e.g. run `/business-review` if a month has closed, refresh the stale ledger rows flagged in step 6, or re-review context files past their cadence.
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Daily/YYYY-Www-review.md` · the generated weekly rollup, frontmatter `generated: true`, `type: review`, `status: final`, sections in the order above. Never hand-edited after generation; re-run this skill to refresh it.

@@ -29,7 +29,7 @@ Turn a use case plus your brand into a ready image, or a precise prompt and brie
 6. If no connector is registered, skip generation. Write the prompt and a brief (use case, dimensions, palette, references, three direction notes) to the target folder so the user can run it in any external tool.
 7. Solo and Team: write to `Content/{slug}-{date}/data/` or `Projects/{slug}/data/`. Agency: write under the active `Clients/{slug}/` asset folder, mark outputs `confidential: true`.
 8. Append a ledger row only if the image ships against a tracked metric (for example a test variant). Otherwise no ledger row.
-9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Generated image at `Content/{slug}-{date}/data/visual-{label}.png` or `Projects/{slug}/data/visual-{label}.png` (agency: under `Clients/{slug}/`), when a connector ran.

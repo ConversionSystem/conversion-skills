@@ -33,6 +33,7 @@ Turn a raw meeting (pasted transcript, typed notes, or uploaded file) into a fil
 7. Route people and signals. New people, account intel, competitor mentions, or strategy signals go to their canonical homes · `Pipeline/accounts/`, `Pipeline/prospects/`, `Company/competitors/`, `Company/market.md`, `Memory/lessons.md`, or the relevant `Clients/{slug}/` file on Agency. If a fact has no clear home, drop a note in `Inbox/`.
 8. Log to Daily. Append a one-line entry to `Daily/YYYY-MM-DD.md` (today's note) summarizing the meeting and linking the meeting record.
 9. Respect approval gates. Any outbound follow-up drafted from the meeting (emails, client messages) is written as `status: draft` only · never sent, published, or shared. Escalate sends to the contact in `_system/config.md`.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Meeting record: `Operations/meetings/YYYY-MM-DD-{topic}.md` (internal) or `Clients/{slug}/meetings/YYYY-MM-DD-{topic}.md` (Agency, confidential).

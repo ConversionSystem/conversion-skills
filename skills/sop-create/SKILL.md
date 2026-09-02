@@ -29,6 +29,7 @@ Capture a process once and turn it into a clear, runnable SOP that someone new c
 6. Write the SOP file to `Operations/sops/{slug}.md` using the template in Outputs. Apply universal frontmatter. Set `generated: false` (a human owns and maintains this SOP).
 7. Cross-link it. Add a one-line link to the new SOP from the most relevant folder router (the owning department's `CLAUDE.md` or `README.md`, or `Operations/CLAUDE.md`). If no router exists, note the gap in `Inbox/` rather than guessing.
 8. Review for runnability. Re-read the SOP as if you were new. Confirm every step has an actor, an action, and a destination. Fix gaps or escalate open questions to the contact in `_system/config.md`.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Operations/sops/{slug}.md` · the SOP, with frontmatter and this body structure:

@@ -27,6 +27,7 @@ Take text that reads like a machine wrote it and rewrite it in the business's vo
 6. Check sources. If the original cited a metric, keep the citation. Never invent a number to fill a gap.
 7. Self-check the rewrite against the brand rules: scan for em-dashes, scan for each blocklist word, confirm the facts survived. Fix any miss before you return it.
 8. Return the rewrite as a draft. Do not send it and do not publish it. If the input came from a file, write the rewrite next to it as a new draft and leave the original alone.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - The rewritten text, returned in chat as a draft.

@@ -27,6 +27,7 @@ Keep the vault's knowledge honest by closing the loop between using it and fixin
 5. **TRIAGE · read the open set.** List every row with status `open`, oldest first. For each, propose one of: fix now (name the exact edit and the file), schedule (name the skill run or conversation that will fix it, e.g. a `/client` session or a context re-review), or dismiss (say why it is not worth fixing).
 6. **TRIAGE · act on approval.** The human picks per row. For a fix, make the edit and cite the signal row in the change. For a schedule, add the action to `Operations/tasks.md`. Then flip that row's status cell to `resolved`, `scheduled`, or `dismissed` · the status cell is the only cell that ever changes.
 7. **Report.** One line per row touched · what came in, what happened to it.
+8. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - One appended row per logged signal in `Memory/signals.md` or `Clients/{slug}/signals.md` (header `| date | type | detail | evidence | status |`).

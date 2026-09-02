@@ -27,7 +27,7 @@ This is the same method as `2026-09-02-signals-judged.md`, run four times in par
 
 ## Results
 
-_Pending per skill. Each section below is filled from the bytes and the blind judgment, not from the runner's own account of itself._
+Each section is filled from the bytes and the blind judgment, not from the runner's own account of itself.
 
 ### daily · 22/25 INDEPENDENT (was 23/25 self-issued)
 
@@ -96,7 +96,7 @@ Four skills, four scores, none refuted more than once: memory 20/25, daily 22/25
 - **Invented colours: recurred, now skill law.** Second independent refutation of the same defect on `exec-dashboard`, both times under a self-description naming the token file as the source. The fix is procedural, a Process step that enumerates every hex against `assets/brand-tokens.css` before writing, and goes to the follow-up PR.
 - **Smoothing a contradiction: split.** The same deals-versus-daily-note conflict was surfaced by one runner and resolved toward the comfortable reading by another. The one that smoothed it, `weekly-review`, carries no `SIGNAL, DO NOT PATCH` and no Process step for contradicting sources; only 10 of the 21 skills that carry the rule name contradiction in Process at all. Same shape as the systemic finding, still open for the contradiction case.
 
-**The em-dash finding is now measured, and the measurement points at the fix.** Four of five runners across the two batches wrote em-dashes: pipeline-review 21, daily 16, weekly-review 13, memory 3. All four of those skills say "load `brand-voice.md` first" in Process. The fifth, `exec-dashboard`, wrote zero, and it is the one whose contract states the rule inline: "No em-dashes in any rendered copy." Loading a style file is an input step; nothing in the executed sequence checks the output against it. Across the corpus, 81 skills load the brand file and 5 tell the model to scan its own output. The Guardrails-versus-Process lesson, a third time. Follow-up PR.
+**The em-dash finding is now measured, and the measurement points at the fix.** Four of five runners across the two batches wrote em-dashes: pipeline-review 21, daily 16, weekly-review 13, memory 3. **[CORRECTED 2026-09-02, same day.]** This record originally said all four of those skills "load `brand-voice.md` first", and the follow-up PR keyed its fix on that load. The claim was false and was not checked before it shipped: `pipeline-review` loads the brand file, and `daily`, `weekly-review` and `memory` carry no voice instruction of any kind. The fifth, `exec-dashboard`, wrote zero, and it is the one whose contract states the rule inline: "No em-dashes in any rendered copy." So the honest reading is simpler than the one first written here: skills with no rule wrote em-dashes, the skill that loaded a file and never checked wrote them too, and the skill told to check its output did not. The scan step is now on all 115 skills, not on the 77 that load a file. The Guardrails-versus-Process lesson, a third time, and the audit's first defect class, false self-description, committed here by its author.
 
 **Three harness defects found by running the harness, seven through nine by the running count**, all fixed on the check, none rescuing a run: a hardcoded colour list that drifted from the token file, a wordmark regex that the brand-correct rendering necessarily fails, and HTML detection that missed a file with no doctype. And one fixture asserted something false about the vault it ships with; a runner caught it by trusting the files over its instructions.
 

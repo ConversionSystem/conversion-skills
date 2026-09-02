@@ -45,6 +45,7 @@ Phase 5 · Escalate the few human decisions:
 Phase 6 · Draft-only for outbound:
 10. Anything outbound (emails, DMs, posts, replies) is written `status:draft` into the relevant file and surfaced to the escalation contact. Never send, publish, delete, change pricing/offers/permissions, or contact clients autonomously.
 11. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Daily/YYYY-MM-DD.md` · synthesis section appended, signed (created with universal frontmatter if new).
