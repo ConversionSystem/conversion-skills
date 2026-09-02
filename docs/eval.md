@@ -27,6 +27,34 @@ No gate will ever catch these. A skill can pass every gate and the contract chec
 shorter findings, fewer citations, vaguer fixes, a missing baseline. The eval harness exists to
 catch that drift before a client sees it.
 
+## Routing, measured
+
+Choosing the right skill happens before any of the above. 115 descriptions are about **7,900
+tokens** that a router reads to pick one, and until now nothing measured whether the pick is
+possible. `scripts/check-routing-accuracy.py` does.
+
+The corpus was not invented for the test: 62 skills declare quoted trigger phrases inside their own
+descriptions, and those **277 phrases** are the cases. Each is retrieved against all 115
+descriptions with tf-idf; the owning skill should rank first. Current top-1 is **94.9%**.
+
+**Read the failures, not the score.** Every phrase is lifted from its owner's description, so the
+owner has home-field advantage no real user query gives it, and the retriever is a bag of words
+rather than Claude. The number is an upper bound on a proxy. A miss is strong evidence of a real
+hazard; a hit proves very little. The floor is set at 90% as a regression floor, not a quality
+target, and it is deliberately below the current score so the next drift trips it.
+
+The test has already paid for itself twice. It found `social-post` and `linkedin-writer` both
+advertising `"write a LinkedIn post"`, where a `NOT for` boundary line cannot help because the
+router never reaches it, and that is now assertion 3 in `check-routing.py`. It also found a defect
+in its own first version: scoring on set membership alone made `ads-google` and `ads-microsoft` tie
+on `"google ads"`, and the tie fell to whichever slug sorted first, reported as a miss. That
+artifact accounted for 17 of an apparent 32 failures. Term frequency fixed it, and genuine ties are
+now reported as ties.
+
+**15 misses remain and are not hidden.** Some are real (`fact-checker` losing `"fact-check this"`
+to `deep-research`); some are phrases too vague to own, like `daily` claiming `"wrap up"`. Run the
+script to see the current list.
+
 ## How it works
 
 Each skill under eval has a fixture in `evals/fixtures/<skill>.json`. A fixture holds one or more

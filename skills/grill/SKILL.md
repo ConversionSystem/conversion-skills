@@ -25,12 +25,14 @@ Before you build or spend on a NEW plan: a campaign, a launch, an offer, a hire,
 5. TRACK. After each answer, mark the branch resolved and restate the running list of resolved versus open in one line so the human always sees what is left. Stop grilling when every load-bearing branch is concrete, or the human calls it, whichever comes first. A branch the human refuses to settle is recorded as an open assumption, not quietly closed.
 6. SYNTHESIZE. Write the sharpened plan as it now stands, the assumptions it now rests on (each tagged solid, thin, or unproven), and the top two or three risks. Close with a verdict: GO if every load-bearing branch is concrete and the assumptions are solid, REWORK if a load-bearing branch is still thin and name it, STOP if the plan contradicts strategy or rests on an unproven assumption it cannot survive. State the one number that would prove the plan, the metric and the threshold that would say it worked.
 7. HAND OFF. Optionally record the sharpened plan, its open assumptions, and the verdict to `Memory/decisions/YYYY-MM-DD-{slug}.md`. Append a row to `Memory/kpi-ledger.md` only if grilling set a real baseline or a target for the success metric. Then offer the final adversarial pass: hand the sharpened plan to doubt-check for the STOP or GO on whether to actually commit the spend.
+8. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - A live interrogation in the reply: one question at a time, each with a recommended answer, and after every answer the running resolved-versus-open branch list.
 - A sharpened plan summary: the restated plan and outcome, every branch and its concrete answer, the assumptions tagged solid/thin/unproven, the top risks, and a GO/REWORK/STOP with the one number that would prove it.
 - Optional `Memory/decisions/YYYY-MM-DD-{slug}.md` with the plan, branches, assumptions, open items, and verdict, status:draft.
 - Optional appended row in `Memory/kpi-ledger.md` when a baseline or target was set: `| date | metric | baseline | current | target | source | confidence | note |`, append-only.
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - One question at a time. This is the rule the skill is built on. Never batch, never send a numbered list of questions, never race ahead while a branch is still open.

@@ -28,6 +28,9 @@ python3 "$ROOT/scripts/check-routing.py"
 echo "== contract: every artifact Outputs promise is addressed by a Process step =="
 python3 "$ROOT/scripts/check-contract.py"
 
+echo "== routing accuracy: skills win the trigger phrases they declare =="
+python3 "$ROOT/scripts/check-routing-accuracy.py"
+
 echo "== constraints: channel and claim skills read the constraints file first =="
 python3 "$ROOT/scripts/check-constraints.py"
 
@@ -60,6 +63,9 @@ python3 "$ROOT/scripts/test-ledger.py"
 echo "== bundled-engine smoke test =="
 python3 skills/business-review/scripts/rollup.py examples/solo-vault/Memory/kpi-ledger.md \
   | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['metrics'], 'no metrics'; print(f\"  engine ok: {len(d['metrics'])} metrics from {d['rows']} rows\")"
+
+echo "== scorecard summary: the dashboard matches the rows it summarizes =="
+python3 "$ROOT/scripts/scorecard-summary.py" --check
 
 echo "== eval corpus =="
 python3 "$ROOT/scripts/eval.py" validate

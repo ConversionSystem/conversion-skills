@@ -46,6 +46,7 @@ Turn the KPI ledger into a period scorecard that makes the compounding visible: 
 11. If a prior snapshot exists, open the report with the trend versus last review (which metrics improved, held, or regressed since the last snapshot) before the scorecard.
 12. Write the report to `Operations/reviews/{date}-business-review/{date}-business-review.md` with `generated: true` in frontmatter. Write the snapshot `data/baseline.json` beside it as the artifact the next review diffs against.
 13. Append a one-line entry to today's `Daily/YYYY-MM-DD.md` noting the review was generated and the headline read.
+14. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - `Operations/reviews/{date}-business-review/{date}-business-review.md` · the generated review (`generated: true`); sections in order: TREND (re-run only), SCORECARD, BY-AREA, NARRATIVE, DO-NEXT.
@@ -65,6 +66,7 @@ Pass the dated goal window from `Company/strategy.md` so the engine can judge pa
 It reads the ledger (latest row per metric), takes the baseline from `baseline.json` or the first ledger row per metric, and prints a JSON scorecard per metric: `delta`, `movement` (up/down/flat), `gap_closed`, `vs_target` (hit/behind), `regressed`, `vs_pace` (ahead/on-pace/behind, null without `--window`), `elapsed`, `stale`, and `days_since`. `--as-of` defaults to the latest date in the ledger rather than today, so the same ledger always produces the same scorecard. Reads only, writes nothing, no credentials. Shared parsing lives in `skills/_lib/ledger.py`, covered by `scripts/test-ledger.py`.
 
 If Python is not available or the script is missing, follow the Process by hand. The columns and the vocabulary are the same by hand, and so is every number that comes straight off a ledger row. What the prose path cannot match is arithmetic reproducibility: `gap_closed`, `elapsed`, and the pace verdict are ratios, and a hand-computed ratio is an estimate. Say which path produced the scorecard, and treat a hand-run pace verdict as the judgement call it is.
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - Reads only, with three exceptions: its own report file, its own `data/baseline.json`, and the one-line Daily Activity entry. Touch nothing else.

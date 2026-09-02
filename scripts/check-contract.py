@@ -32,7 +32,16 @@ CONCEPTS = [
 ]
 VAULT_PATH = re.compile(r"`([A-Z][A-Za-z]*/[A-Za-z0-9{}._/-]+\.(?:md|json))`")
 
+# A control that appears only under `## Guardrails` is decoration. The model
+# executes the numbered steps; it reads the guardrails as background. Measured,
+# not assumed: SIGNAL, DO NOT PATCH shipped on 21 skills, 9 of them with no
+# Process step at all, and both independently judged vault runs narrated the
+# missing input without ever appending the signals row. pipeline-review was one
+# of the 9. Each entry is (guardrail marker, proof the Process performs it).
+ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"signal", "the signals append")]
+
 gaps = []
+guardrail_gaps = []
 checked = 0
 for path in sorted(glob.glob("skills/*/SKILL.md")):
     slug = path.split("/")[1]
@@ -54,12 +63,26 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
                     gaps.append((slug, label))
                 break
 
-if gaps:
-    print("FAIL: Outputs promise an artifact no Process step addresses\n")
+for path in sorted(glob.glob("skills/*/SKILL.md")):
+    slug = path.split("/")[1]
+    text = open(path).read()
+    mp = re.search(r"^## Process\n(.*?)^## Outputs", text, re.S | re.M)
+    if not mp:
+        continue
+    process = mp.group(1).lower()
+    for marker, proof, label in ENFORCED_GUARDRAILS:
+        if marker in text and not re.search(proof, process):
+            guardrail_gaps.append((slug, marker, label))
+
+if gaps or guardrail_gaps:
+    print("FAIL: a skill promises something its own Process never reaches\n")
     for slug, label in gaps:
         print(f"  {slug}: Outputs name {label}, no Process step writes or declines it")
-    print("\nAdd a numbered Process step that writes it, or one that says")
-    print("plainly why this run does not, so the model executing the steps reads it.")
+    for slug, marker, label in guardrail_gaps:
+        print(f"  {slug}: carries {marker} in Guardrails only; no Process step performs {label}")
+    print("\nAdd a numbered Process step that does it, or one that says plainly why this")
+    print("run does not, so the model executing the steps actually reads it.")
     sys.exit(1)
 
-print(f"OK: {checked} Outputs artifacts, each addressed by a Process step")
+print(f"OK: {checked} Outputs artifacts and {len(ENFORCED_GUARDRAILS)} enforced guardrail(s), "
+      f"each addressed by a Process step")

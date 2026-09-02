@@ -29,11 +29,13 @@ One orchestrated pass over a site: fan out the specialists, merge, judge, and re
 5. Judge. Spawn the `judge` on every finding. Cut the ones it refutes (thin or uncited).
 6. Decide. Compute a GO or NO-GO: NO-GO if any blocker (a critical with cited evidence) survives the judge. List blockers first, then the ranked rest.
 7. Write `final/site-audit.md` (`status:draft`) with the verdict, the blockers, the scorecard, and the quick wins. Write `data/baseline.json`. Append a ledger row (`site-readiness`) with source and confidence.
+8. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - `Projects/site-audit-{domain}-{date}/final/site-audit.md` (Agency: under the client workspace, `confidential:true`): GO or NO-GO, blockers first, the merged scorecard, quick wins.
 - `data/baseline.json` for the re-run delta; the raw signals under `data/`.
 - One appended ledger row (`site-readiness`) with source and confidence.
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - Draft-only. Never changes the live site, never publishes, never sends.

@@ -27,6 +27,7 @@ Fan out across many sources, read them, verify the load-bearing claims, and writ
 5. Verify. For each key claim, run a 3-vote adversarial check: try three times to refute it from independent sources. A claim is killed only when 2 of 3 votes refute it. Record the votes and the surviving verdict in `Projects/{slug}/data/verification.md`.
 6. Synthesize. Merge claims that say the same thing, rank by confidence, and write the report to `Projects/{slug}/final/report.md`. Every claim gets an inline source citation and a confidence tag from exactly three values, high, medium, or low, with one line on why; no hybrids like medium-low, no untagged claims, and load-bearing claims carry their own access date rather than leaning on a blanket one. Open with a 5-line summary, close with open questions and gaps.
 7. If a finding changes a tracked number or a standing decision, append it: a row to `Memory/kpi-ledger.md` for a metric, or a note under `Memory/decisions/` for a decision. Never edit prior ledger rows.
+8. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh, append no row and say that instead.
 
 ## Outputs
 - `Projects/{slug}/brief.md` · the question, the 5 angles, and scope.
@@ -35,6 +36,7 @@ Fan out across many sources, read them, verify the load-bearing claims, and writ
 - `Projects/{slug}/data/verification.md` · 3-vote results per key claim.
 - `Projects/{slug}/final/report.md` · the cited report, claims ranked by confidence, each tagged high, medium, or low.
 - Optional: one appended row in `Memory/kpi-ledger.md` (columns: date, metric, baseline, current, target, source, confidence, note) and/or a note in `Memory/decisions/` when a finding moves a number or a decision.
+- A row appended to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) for each missing, stale, or contradictory input, or an explicit statement that every input was present and fresh.
 
 ## Guardrails
 - FETCHED OR IT IS NOT A SOURCE: no claim ships attributed to a URL this run did not itself fetch and read. Search snippets, engine summaries, and model memory are leads, not sources; attributing a number to a page that does not contain it is worse than no citation, because it launders a guess into evidence.
