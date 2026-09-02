@@ -34,6 +34,7 @@ Turn a confirmed result into a draft case study, sourcing every number from the 
 9. **Write to the canonical home** (see Outputs) with `status:draft` and full universal frontmatter. This is a candidate draft only.
 10. **Append a ledger row** recording that the result was packaged into a case-study draft (provenance), without editing or reordering any prior row.
 11. **Hand off.** Tell the user the draft is ready, which metric/row it cites, any confidence or consent flags, and that publishing requires a human (and, for Agency, client consent).
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - **Solo/Team:** `Content/{slug}-{date}/final/case-study.md` · `status:draft`, full frontmatter, `confidential:false` (unless sensitive), `generated:true`. Save supporting figures under `Content/{slug}-{date}/data/` if any.

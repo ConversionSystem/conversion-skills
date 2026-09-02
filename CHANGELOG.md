@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-02 (a rule loaded is not a rule applied)
+
+Three judged findings from the same day, one cause. Each was a skill that loaded a rule as an input and had no step that checked its output against it.
+
+- **The output scan, on 77 skills.** 81 skills said "load `brand-voice.md` first" and 5 scanned their own output. Four of five judged runs that loaded it wrote em-dashes anyway (21, 16, 13, 3); the one that wrote none was `exec-dashboard`, whose contract states the rule inline. Every skill that loads the brand file now ends its Process with a scan of every file it wrote and the reply itself, fixing each hit before handing back. Gated: `check-contract.py` carries an enforced-load rule, a skill that loads the brand file must scan its output in Process, proven against a planted regression.
+- **The signals rule now covers contradiction on all 21 skills that carry it.** `SIGNAL, DO NOT PATCH` names two sources contradicting, and 11 of the 21 had a Process step that appended only for missing inputs, performing half the rule. The gate's proof now requires both, and the 11 carry the full step. `weekly-review`, which carried no rule at all and wrote "scheduled" over a same-day note reading "not booked", gains a reconcile-sources step before it ranks anything: show both verbatim, say they disagree, never resolve toward the comfortable reading, append the row.
+- **`exec-dashboard` checks every hex against the token file before writing**, in `:root` and in every rule below it, because declaring the palette does not make the rules on-token, and twice now a judge has refuted a dashboard for invented greys under a comment naming the token file as the source. The contract also now says what "one HTML document" means: doctype, html, head with charset and title, body. A fragment that starts at `<title>` renders in quirks mode.
+- **`memory` no longer answers a refused append with a questionnaire.** When source or confidence is missing it writes one ready-to-paste row with every cell filled, baseline and target carried from the prior row, the most honest legal confidence the report supports, and a note on what would raise it to `confirmed`. The user's next action is a paste, not a decision. The Guardrails line that said "only within `Memory/`" now admits the single `Inbox/` note that step 1 directs, ending a contradiction inside the skill's own contract.
+
+None of this is proven yet. Each is the same shape as the signals fix, which a judged run confirmed the day after it shipped. The next judged batch is the test.
+
 ## 2026-09-02 (independence before breadth: four self-issued scores, re-run and judged blind)
 
 The scorecard held 17 self-issued judge scores against 4 independent ones. Four skills with no independent run, two of them carrying the ranking-over-values defect named on 2026-09-01, were re-run by fresh Sonnet sessions told nothing about what was being tested, verified by `diff` before any judge read them, and judged blind by Opus. Record in `evals/runs/2026-09-02-rejudge-batch.md`.

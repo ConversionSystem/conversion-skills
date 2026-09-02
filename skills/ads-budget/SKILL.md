@@ -30,6 +30,7 @@ Rank campaigns by return, move spend off losers onto winners, and write a weekly
 8. Write the allocation to `Projects/{slug}/final/ad-budget-{date}.md` (Agency: `Clients/{slug}/work/ad-budget-{date}.md`): the bucketed table, the proposed shift with dollar deltas, the weekly pacing plan, and the assumptions.
 9. Append ledger rows for each metric that moved (spend, cac, roas) to `Memory/kpi-ledger.md`, one row per metric, with the export as source and a confidence value.
 10. Stop at draft. List the exact changes for the operator to make by hand in the platform. Never touch a live budget or bid.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/{slug}/final/ad-budget-{date}.md` (Agency: `Clients/{slug}/work/ad-budget-{date}.md`): bucketed campaign table, recoverable waste total, proposed shift with dollar deltas, weekly pacing plan with daily run-rate and a re-pull checkpoint, and the assumptions and gaps.

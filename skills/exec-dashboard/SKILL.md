@@ -22,7 +22,7 @@ Render one self-contained, plugin-free HTML snapshot of where the business stand
 ## Process
 1. Resolve profile and business name from `_system/config.md`. Agency: operate inside the active client only. Mark the file confidential if any source is.
 2. Read the latest row per metric (scan the ledger from the bottom). Read pipeline, recent decisions and meetings, and today's Top 3. Read only. Never write a source file.
-3. Compose ONE HTML document, all CSS inline in a `<style>` block. No external stylesheet, no script, no CDN. Inline the brand tokens:
+3. Compose ONE complete HTML document: `<!doctype html>`, `<html>`, a `<head>` with charset and `<title>`, and a `<body>`. A fragment that starts at `<title>` renders in quirks mode and is not a document. All CSS inline in a `<style>` block. No external stylesheet, no script, no CDN. Inline the brand tokens:
    - colors, exactly as in `assets/brand-tokens.css`: Paper `#ffffff`, Ink `#0a0a0a`, Indigo `#1a0f6a`, Orange `#ff5a1f`, Solar `#ffd91a`, Cobalt `#1f4cff`; text shades Mute `#5e5e5e` and Dim `#8a8a8a`; callout Court `#ff7a3a`.
    - fonts: `font-family:'Inter Tight',system-ui,sans-serif` for everything, `'JetBrains Mono',ui-monospace,monospace` for every number. Brand fonts first, system fallback, so it stays self-contained.
 4. Header: an Indigo bar carrying the wordmark `CONVERSION / SYSTEM` (slash in Orange, the rest Paper), the descriptor `an AI agency` in small caps, the business name, and the snapshot date in JetBrains Mono.
@@ -31,7 +31,8 @@ Render one self-contained, plugin-free HTML snapshot of where the business stand
 7. Panels: Pipeline (deal, stage, value), Recent decisions, Recent meetings, today's Top 3. Numbers in Mono. Links in Cobalt.
 8. Orange discipline: use Orange at most twice on the whole page. Spend it on the single most important number against target, and the one primary action. Everything else is Ink, Indigo, Mute.
 9. Snapshot banner: state in the page that this is a point-in-time view generated on the snapshot date, and that numbers reflect the ledger at generation time. Never present it as live.
-10. Write to `Operations/reviews/dashboard-{YYYY-MM-DD}.html`. Lead the file with an HTML comment carrying `generated: true`, the source files read, and the generation date.
+10. **Check every colour against the token file before writing.** List every hex value in the document, in `:root` and in every rule below it, and confirm each one is defined in `assets/brand-tokens.css`. Declaring the palette in `:root` does not make the rules on-token; the values in the rules are what render. Replace anything not in the file with the nearest token. `--cs-orange-deep` is text colour for copy sitting on Orange, never a background. Twice now an independent judge has refuted a dashboard for invented greys and lavenders under a provenance comment naming the token file as the colour source.
+11. Write to `Operations/reviews/dashboard-{YYYY-MM-DD}.html`. Lead the file with an HTML comment carrying `generated: true`, the source files read, and the generation date.
 
 ## Outputs
 - `Operations/reviews/dashboard-{YYYY-MM-DD}.html`: a self-contained brand dashboard, provenance in a leading HTML comment (`generated: true`, sources, date). Agency: confidential if any source is.

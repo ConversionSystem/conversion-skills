@@ -26,7 +26,7 @@ The persistent, compounding memory layer of the vault and the read/write operati
 
 ## Process
 1. **Classify the request** as one of: append-metric, record-decision, capture-lesson, define-term, retrieve, or resolve-conflict. If ambiguous, ask once; if still unclear, file a note to `Inbox/` and stop.
-2. **APPEND a KPI row** (`Memory/kpi-ledger.md`): Read the file. Confirm the header columns are exactly `| date | metric | baseline | current | target | source | confidence | note |`. Require `source` and `confidence` to be present; reject if `confidence` is not in {confirmed, reported, inferred, stale}. Append one new row to the bottom with today's ISO date. NEVER edit, reorder, or delete any prior row. If the metric is new, set baseline = current.
+2. **APPEND a KPI row** (`Memory/kpi-ledger.md`): Read the file. Confirm the header columns are exactly `| date | metric | baseline | current | target | source | confidence | note |`. Require `source` and `confidence` to be present. When either is missing, do not append, and do not hand the user a form: write one ready-to-paste row with every cell filled, baseline and target carried from the prior row for that metric, the reported value in `current`, the most honest legal confidence the report supports (a hedged verbal figure is `reported`, source `user report (chat)`), and a note saying what would raise it to `confirmed`. The user's next action is a paste, not a decision. Reject outright only if `confidence` is not in {confirmed, reported, inferred, stale}. Append one new row to the bottom with today's ISO date. NEVER edit, reorder, or delete any prior row. If the metric is new, set baseline = current.
 3. **RECORD a decision** (`Memory/decisions/YYYY-MM-DD-{slug}.md`): First scan `Memory/decisions/` for prior or contradicting decisions on the same subject. If found, link them and note whether this supersedes or conflicts. Write a new file with universal frontmatter (`source` + `confidence` REQUIRED) and sections: Context, Decision, Rationale, Confidence, Supersedes/Related. Use a kebab-case slug.
 4. **CAPTURE a lesson** (`Memory/lessons.md`): Append a dated bullet · what happened, the lesson, and where it applies. Never rewrite earlier lessons.
 5. **DEFINE a term** (`Memory/glossary.md`): If the term exists, surface the existing definition and ask before overwriting; otherwise append the term and definition in alphabetical position.
@@ -47,7 +47,7 @@ The persistent, compounding memory layer of the vault and the read/write operati
 - Route every fact to its canonical home; one concept per file; kebab-case slugs; ISO dates.
 - Ambiguous entity or subject → file to `Inbox/`, never guess.
 - Conflicts are logged, not hidden · newer + higher-confidence wins, loser retained, Optimizer flagged.
-- No external sends, deletes, or pricing/permission changes; this skill only reads and appends within `Memory/`.
+- No external sends, deletes, or pricing/permission changes; this skill only reads and appends within `Memory/`, plus a single note to `Inbox/` when a request cannot be classified or an append is refused, as step 1 directs.
 - Honor operator budgets in `_system/config.md`; stop cleanly at caps.
 
 ## References

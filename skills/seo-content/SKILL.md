@@ -42,6 +42,7 @@ Write a new piece or rework an existing one so it answers a target query and the
    - For each rubric, write the score and the specific gaps to close to raise it: the named section to rewrite, the source to add, the author bio to attach, the passage to make self-contained. Gaps are concrete edits, not adjectives. Cite, never invent: if a claim has no source, the fix is to find one or cut the claim, not to fabricate a citation.
 11. If optimizing an existing piece, keep what ranks, mark added and cut sections, and note the before state so the metric move is attributable.
 12. Append one row to Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md) for the metric this piece targets (organic sessions, ranking position, or assisted conversions), baseline = current state, confidence per the source (confirmed, reported, inferred, or stale). Never edit a prior row.
+13. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - Solo or Team: Content/{slug}-{date}/final/{slug}.md (the draft), Content/{slug}-{date}/final/links.md (anchor plus destination list), Content/{slug}-{date}/final/schema-note.md (the suggested type and fields), Content/{slug}-{date}/brief.md.

@@ -46,6 +46,7 @@ Sweep the active book of accounts for early warning signs of churn · usage drop
 10. Append rows to the ledger source (`Memory/kpi-ledger.md` Solo/Team, or `Clients/{slug}/goals.md` Agency) for `at-risk-count` and `at-risk-value`, using the exact column order and a `confidence` from {confirmed, reported, inferred, stale}. Append only · never edit or reorder prior rows.
 11. Escalate every `high`-risk account to the contact in `_system/config.md`: surface the account, its signals, and the recommended save play as a flagged callout. Do not contact the customer.
 12. Append a one-line entry to today's `Daily/YYYY-MM-DD.md` noting the watch ran, the at-risk count/value, and the high-risk names.
+13. Close the signals loop before you hand anything back. If a required input was missing or stale, or two sources contradicted each other, append one row to `Memory/signals.md` (Agency: the active client's `Clients/{slug}/signals.md`) naming the input, what was wrong with it, and the source you proceeded on. Then say so in the output. Narrating the gap without appending the row is the failure this step exists to prevent: append first, then describe. If every input was present and fresh and no two sources disagreed, append no row and say that instead.
 
 ## Outputs
 - `Operations/reviews/{date}-churn-watch.md` · the generated risk list (`generated: true`); sections in order: CHANGE-SINCE-LAST (re-run only), RISK LIST, HIGH-RISK CALLOUTS.

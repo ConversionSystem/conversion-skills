@@ -29,6 +29,7 @@ A design spec for calm interfaces: gentle depth, rounded forms, restrained color
 8. Define motion: 200ms ease for hover, press states that deepen the inset shadow, no bounce.
 9. Compose one sample layout for the chosen surface. Show header, a 2 by 2 card grid, one primary button, one input, and one toggle, each annotated with the tokens it uses.
 10. Write the spec and a paste-ready token block to `Projects/{slug}/final/soft-ui-spec.md`, and the sample layout notes to `Projects/{slug}/final/soft-ui-sample.md`. Mark both DRAFT at the top.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/{slug}/brief.md` (one paragraph: surface, base mode, accent, density).

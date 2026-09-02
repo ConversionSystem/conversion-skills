@@ -29,6 +29,7 @@ Read the site's locale structure and company context, build a language-and-regio
 7. **Write the validation checklist.** A human-runnable checklist: confirm every URL returns links to all others and to itself, confirm exactly one x-default exists, confirm canonicals are self-referencing, confirm language/region codes are valid ISO, confirm all hreflang URLs are absolute and return 200 (no redirects, no noindex), confirm the same block appears on every locale page, and re-test with a hreflang checker or Search Console's international targeting report after deploy.
 8. **Cite sources and stay truthful.** Cite where each locale URL came from (the sitemap, the supplied list, the crawl). Never invent a locale the site does not serve or a URL that does not resolve. Never assert the tags are installed or live · it is a draft to paste.
 9. **Write outputs and append the ledger** (see Outputs). Everything is `status:draft`; a human pastes it and a human publishes.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - Language-region map + paste-ready hreflang block(s) + placement note + validation checklist, `status:draft`, written to:

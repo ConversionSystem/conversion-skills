@@ -33,6 +33,7 @@ Audit and restructure a Google Ads account from an export or a described setup, 
 9. Read bids and budget. Note the bid strategy on each campaign against the recorded target, whether the conversion volume supports a value based strategy yet, and budgets that cap a profitable campaign or feed a losing one.
 10. Prioritize. Sort every finding into Fix now (bleeding money or broken tracking), Fix this week (structure and coverage), and Watch (needs more data). Each line states the change, the exact location in the account, the reason, and the expected effect.
 11. Draft, never apply. Write a numbered change list a person can execute step by step in Google Ads Editor or the UI. Mark it draft only. Append a KPI ledger row when a tracked metric (cost per acquisition, conversion rate, wasted spend) is measured at audit time so re-audits chart against it.
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/{slug}/final/ads-google-audit.md` (Agency: `Clients/{slug}/work/ads-google-audit.md`, `confidential: true`): account map, graded findings, and the prioritized change list marked draft only.

@@ -33,6 +33,7 @@ Turn one source (an idea, a lesson, a result, or an offer) into a hook-first Lin
 9. Pass each post through the voice rules: numbers over adjectives, verbs over nouns, terse lines, no banned words, no em-dashes. Rewrite any line that fails.
 10. Mark the file confidential:true in the front matter for the Agency profile (a client deliverable). Solo and Team leave it standard.
 11. If you cited a metric that has moved since its last ledger row, append a new row to Memory/kpi-ledger.md. Never edit a prior row.
+12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - Content/{slug}-{date}/final/linkedin-post.md: the main hook-first post plus variant A and variant B, each labeled, each ready to copy. Front matter records the source, the voice used, and (Agency) confidential:true.

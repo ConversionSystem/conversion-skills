@@ -38,6 +38,7 @@ Take ONE source asset (a newsletter, post, transcript, case study, or page) and 
    - Respect each platform's length and format norms. Tag anything assumed or unverifiable with `[CHECK]`.
 6. **Tag each piece with the metric it serves.** Under every derivative, note its top-of-funnel metric (impressions, reach, profile clicks, link clicks/click-through to the source, opens, follows, saves/shares) and how it is measured (native analytics, UTM on the CTA, or a connector in `_system/connectors.md`).
 7. **Persist as channel-labeled drafts.** Write each derivative with `status:draft` and full universal frontmatter, grouped/labeled by channel; write the brief and data intermediates; append the ledger row (see Outputs); append one audit line. Hand back the folder path and a short summary. Stop · a human edits and ships each piece.
+8. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 

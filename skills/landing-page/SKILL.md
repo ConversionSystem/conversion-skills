@@ -40,6 +40,7 @@ Drafts one conversion-focused landing page around a single offer and one primary
 6. **Draft in voice.** Write the full copy for every section in the business's voice (Agency: the CLIENT's voice). One headline, one offer, one primary CTA repeated - no competing secondary asks above the fold. Concrete over generic; every number real and traceable; original expression only.
 7. **Instrument.** Add a `## How this is measured` block: the named conversion metric, its definition (CTA completions / visitors), where it's read (form/checkout analytics, UTM, or a `_system/connectors.md` connector), a sensible benchmark band, and the one decision the result drives.
 8. **Persist as a draft.** Write the deliverable with `status:draft` and full universal frontmatter, write the section outline and data intermediates, and append the ledger row (see Outputs). Close with the next action (a human builds/publishes the page; pair with social-post or email-sequence to drive traffic). Never publish to the live site.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 

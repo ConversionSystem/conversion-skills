@@ -37,6 +37,7 @@ Draft a Microsoft Advertising build or optimization: import from Google as a sta
 
 Solo and Team write to `Projects/{slug}/`. Agency writes to `Clients/{slug}/work/{slug}/` for the active client only, with `confidential: true` in the front matter.
 9. Append the ledger row only when a real metric reads back from the platform, for example a first cost per conversion. Use the exact columns `| date | metric | baseline | current | target | source | confidence | note |`, set confidence to `inferred` for a projection and `confirmed` only for a platform-reported number, and never edit a prior row. If nothing has been measured yet, append no row and say so.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - `Projects/{slug}/brief.md` (Agency: `Clients/{slug}/work/{slug}/brief.md`): the plan, import-vs-build decision, and the difference fixes from step 3.

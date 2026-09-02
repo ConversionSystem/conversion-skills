@@ -29,6 +29,7 @@ Take a narrative (or a source document) and render it as a single self-contained
 7. **Self-check the render.** Confirm: one idea per slide, six colors only, numbers in mono, zero em-dashes, zero blocklist words, every number sourced, opens offline with no network calls. Fix anything that fails before writing.
 8. **Cite sources.** On a final sources slide or in an HTML comment, cite the source for every external fact and metric. Never assert the deck has been presented or sent · it is a draft to open and review.
 9. **Write outputs and append the ledger** (see Outputs). Everything is `status:draft`; a human opens it, reviews it, and presents it.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
 
 ## Outputs
 - A self-contained `.html` deck, `status:draft`, written to:
