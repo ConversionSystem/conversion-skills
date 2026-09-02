@@ -17,10 +17,26 @@ os.chdir(ROOT)
 FIX_DIR = "evals/fixtures"
 SCORECARD = "evals/baselines/scorecard.md"
 
-BANNED = ["partner", "journey", "unlock", "empower", "transformative", "holistic", "seamless",
-          "synergize", "ecosystem", "best-in-class", "world-class", "cutting-edge", "scalable",
-          "reimagined", "elevate", "solutions", "circle back", "touch base", "north star",
-          "north-star", "10x", "thought leadership", "drive value"]
+# The blocklist is read from BRAND.md at import, never restated. The earlier hand-typed
+# copy had not drifted yet, but the colour check's copy had, and the daily run that
+# wrote "north-star" after scanning the vault's own brand file showed the two lists
+# were already being read from different places.
+def _banned_from_brand(path="BRAND.md"):
+    try:
+        text = open(path).read()
+    except FileNotFoundError:
+        return []
+    m = re.search(r"^## The blocklist\n(?:.*\n)*?^([^#\n][^\n]*\u00b7[^\n]*)$", text, re.M)
+    if not m:
+        return []
+    words = [w.strip() for w in m.group(1).split("\u00b7") if w.strip()]
+    out = []
+    for w in words:
+        out.append(w)
+        if " " in w:
+            out.append(w.replace(" ", "-"))
+    return out
+BANNED = _banned_from_brand()
 
 PLACEHOLDERS = ["tbd", "todo", "[check]", "lorem ipsum", "xxxx", "[your ", "[insert", "[company name]",
                 "[name]", "placeholder", "fixme"]
@@ -241,7 +257,13 @@ def cmd_score(skill, output_path, case_id=None):
     # path: rows were landing with /private/tmp/... scratchpad paths in committed
     # evidence, which nobody can follow and which leak a local layout.
     os.makedirs(os.path.dirname(SCORECARD), exist_ok=True)
-    line = f"| {date.today().isoformat()} | {skill} | {case['id']} | {passed}/{total} | {os.path.basename(output_path)} |\n"
+    # The output column carries the basename plus eight hex characters of the file's
+    # SHA-1, so two different runs of one case on one day with the same score are two
+    # rows. Without it, a re-run after a skill fix was refused as a duplicate of the run
+    # before the fix, which is the one comparison the row exists to make.
+    import hashlib
+    digest = hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()[:8]
+    line = f"| {date.today().isoformat()} | {skill} | {case['id']} | {passed}/{total} | {os.path.basename(output_path)}@{digest} |\n"
     # An exact duplicate carries no information. Re-scoring the same output on a
     # later date is a new row (the date differs); scoring it twice in one sitting
     # is not, and it inflated the run count by two before this check existed.

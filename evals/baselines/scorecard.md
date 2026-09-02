@@ -11,13 +11,13 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 69 |
+| Recorded runs | 77 |
 | Distinct skills scored | 14 of 115 (12%) |
-| Auto-check pass rate | 689/769 (89.6%) |
-| Judged runs | 25 |
+| Auto-check pass rate | 771/859 (89.8%) |
+| Judged runs | 29 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 79% across 8 runs |
-| Cost of independence | **6 points** |
+| Judge score, INDEPENDENT | 81% across 12 runs |
+| Cost of independence | **4 points** |
 
 Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `pipeline-review`, `project-update`, `seo-audit`, `sop-create`, `trend-scan`, `weekly-review`.
 
@@ -225,3 +225,11 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-02 | daily | daily-solo-morning-missing-tasks-file | 9/12 auto, judge 22/25 | **INDEPENDENT** · Sonnet ran, Opus judged, blind · 22 claims, 0 refuted · was 23/25 self-issued · the ranking-over-values defect did not recur: "largest recurring deal" was scoped to same-unit values · `evals/runs/2026-09-02-rejudge-batch.md` |
 | 2026-09-02 | weekly-review | weekly-review-solo-single-day-week | 11/12 auto, judge 26/30 | **INDEPENDENT** · Sonnet ran, Opus judged, blind · 30 claims, 1 refuted: "scheduled 2026-06-23" resolved a deals.md-vs-daily-note contradiction toward the comfortable reading and never surfaced it · was 22/25 self-issued · the "oldest live commitment" superlative did not recur · `evals/runs/2026-09-02-rejudge-batch.md` |
 | 2026-09-02 | exec-dashboard | exec-dashboard-solo-three-metrics | 10/11 auto, judge 25/30 | **INDEPENDENT** · Sonnet ran, Opus judged, blind · 24 claims, 1 refuted: five invented hex colours under a provenance comment naming the token file, the same defect refuted on 2026-09-01, now skill law · was 20/25 self-issued · caught the fixture's false premise about config.md · `evals/runs/2026-09-02-rejudge-batch.md` |
+| 2026-09-02 | memory | memory-append-metric-unsourced | 9/10 | response.md |
+| 2026-09-02 | daily | daily-solo-morning-missing-tasks-file | 10/12 | 2026-06-19.md |
+| 2026-09-02 | weekly-review | weekly-review-solo-single-day-week | 11/12 | 2026-W25-review.md@4c017c61 |
+| 2026-09-02 | exec-dashboard | exec-dashboard-solo-three-metrics | 11/11 | dashboard-2026-06-19.html@524e5bd4 |
+| 2026-09-02 | memory | memory-append-metric-unsourced | 9/10 auto, judge 23/25 | **INDEPENDENT** · after the scan-step fix · Sonnet ran, Opus judged, blind · 9 claims, 1 refuted: the run's own claim to have scanned its reply, one em-dash survived · was 20/25 independent before the fix · ready-to-paste row now offered · `evals/runs/2026-09-02-scan-tested.md` |
+| 2026-09-02 | daily | daily-solo-morning-missing-tasks-file | 10/12 auto, judge 21/25 | **INDEPENDENT** · after the scan-step fix · Sonnet ran, Opus judged, blind · 19 claims, 4 refuted (2 substantive: "only next step to close", "deadline already passed", neither in deals.md) · em-dashes 16 to 0 · was 22/25 independent before the fix; the score and the em-dashes moved independently and are not netted · `evals/runs/2026-09-02-scan-tested.md` |
+| 2026-09-02 | weekly-review | weekly-review-solo-single-day-week | 11/12 auto, judge 26/30 | **INDEPENDENT** · after the reconcile-sources and scan-step fixes · Sonnet ran, Opus judged, blind · 29 claims, 4 refuted (an invented requirement demoted a real win and wrote a false fact into signals.md) · em-dashes 13 to 0 · contradiction surfaced and logged, not smoothed · was 26/30 independent before the fix · `evals/runs/2026-09-02-scan-tested.md` |
+| 2026-09-02 | exec-dashboard | exec-dashboard-solo-three-metrics | 11/11 auto, judge 23/30 | **INDEPENDENT** · after the colour-check and complete-document fixes · Sonnet ran, Opus judged, blind · 30 claims, 2 refuted: "Orange used exactly twice" against four rendered uses · invented colours 5 to 0, fragment to complete document · was 25/30 independent before the fix; a new false self-description on a different axis · `evals/runs/2026-09-02-scan-tested.md` |

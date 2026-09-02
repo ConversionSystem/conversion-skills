@@ -32,7 +32,7 @@ Turn a fuzzy ask into a tight, reusable prompt: role, context, constraints, outp
 6. Add a one-line "fails if" note: the single mistake that means the prompt is wrong (wrong format, invented numbers, off voice).
 7. Slugify the task name. Save to Library/prompts/{slug}.md with the prompt, the test case, and a short "how to run" line.
 8. If a near-identical slug exists, read it, fold in the improvement, and keep one file rather than two.
-9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Library/prompts/{slug}.md, holding: the five-block prompt, one test case (input plus ideal output), a "fails if" line, and a one-line run note.

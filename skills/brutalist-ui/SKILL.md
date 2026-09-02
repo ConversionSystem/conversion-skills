@@ -29,7 +29,7 @@ Draft a brutalist interface spec: raw structure, monospace plus heavy sans type,
 7. Build one sample layout that uses every token: header band with oversized numeral, a 12-column grid, one dense monospace data block, one full-width rule, and a red accent on exactly one vital element.
 8. Write the spec and the sample to `Projects/{slug}/` as drafts. Stamp DRAFT at the top.
 9. Append one row to `Memory/kpi-ledger.md` only if a real metric exists, for example a measured load time. Use the exact columns and never edit a prior row. If the redesign has not been measured, append no row and say so.
-10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Projects/{slug}/brief.md` · mode, tokens, and rationale in plain text.
