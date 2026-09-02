@@ -33,7 +33,7 @@ Walk the user through a guided interview that pulls a process out of their head 
 11. Read the full ordered list back to the user. Mark any step the user was unsure about as "needs review" so it is not lost.
 12. Write the captured process to Operations/processes/{slug}.md using the structure in Outputs.
 13. Offer the handoff: tell the user the file is ready and ask whether to run sop-create against Operations/processes/{slug}.md now.
-14. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+14. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Operations/processes/{slug}.md with: goal (one line), owner, trigger and frequency, end state, ordered steps (each with action, owner, tool or file, done-when), decision points, handoffs, inputs, outputs, and an open-questions list of anything marked "needs review".

@@ -31,7 +31,7 @@ Turn a sequence of screens, frames, or a described motion into a short looping g
    - If absent: write a render spec to `Projects/{slug}/final/gif-spec.md` with the exact ordered frame list, per-frame durations, fps, loop style, output dimensions, color note, and a ready-to-run command line a person or a connector can execute later. Do not fabricate a rendered file.
 7. Append a ledger row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) noting the asset was drafted (metric: gif drafted, source: this skill).
 8. Stop at draft. Never post, send, or publish the gif or attach it to a live channel.
-9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Projects/{slug}/data/gif-storyboard.md` (Agency: `Clients/{slug}/work/{slug}/data/gif-storyboard.md`): the frame-by-frame plan.

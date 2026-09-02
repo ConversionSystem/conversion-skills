@@ -37,7 +37,7 @@ Drafts one long-form, publish-ready blog post built to match a single target que
    - **CTA:** one offer-tied CTA from `Company/offers.md` (Agency: the client's offers), placed where the reader has earned the ask. Never append an audit/report CTA into the body.
 8. **Instrument.** Add a `## Metrics to track` block tied to a traffic/conversion metric: target query rank and/or organic sessions for the post, and the post's conversion to the CTA offer, each with a benchmark band and the one decision it drives.
 9. **Persist as a draft.** Write the deliverable with `status:draft` and full universal frontmatter, write the brief and data intermediates, and append the ledger row (see Outputs). Close with the next action (a human reviews and publishes; pair with the repurpose skill).
-10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 

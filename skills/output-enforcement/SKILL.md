@@ -37,7 +37,7 @@ Hold a produced output to a written standard, brand, spec, or accessibility bar,
    - standalone or recurring QA goes to `Operations/reviews/enforcement-{slug}-{date}.md`.
 9. Do not edit the output. This skill reports and prescribes. Hand the fixes back so the author or the relevant build skill applies them.
 10. Append no ledger row by default; this skill reports, it does not move a number. Append one row to `Memory/kpi-ledger.md` only when the run is tracking a recurring quality metric, using the exact columns.
-11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - A report at `Projects/{slug}/final/enforcement-{date}.md` or `Operations/reviews/enforcement-{slug}-{date}.md` containing:

@@ -66,7 +66,7 @@ Rollout note worth saying to a fresh team vault: run it solo for 2-3 weeks, then
 1. Build a table: person × clients/projects from each `Team/{slug}/access.md` and `_system/permissions.md`, versus the actual `team:` arrays across `Projects/` (and Agency `Clients/`).
 2. Flag every mismatch as a finding (over-access, orphaned access, missing ACL, scoping-without-storage-partition).
 3. Recommend running this quarterly; record the run as a decision in `Memory/decisions/`.
-4. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+4. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 
