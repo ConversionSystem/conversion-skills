@@ -29,6 +29,7 @@ Work a significant choice through frame, options, criteria, trade-offs, and a re
 8. Pre-mortem the front-runner. Assume it failed six months out and write the top 3 reasons, then mark which are inside your control and which are early warning signs to watch.
 9. Write the recommendation: the chosen option, the one-paragraph reason, the first action, and a confidence from 0 to 100 percent with a one-line basis for that number.
 10. Record the decision to `Memory/decisions/YYYY-MM-DD-{slug}.md` using today's date and a short slug of the frame. Keep it inside `Clients/{slug}/` instead when the decision belongs to an active client.
+11. If the decision sets or moves a tracked number, append one row to `Memory/kpi-ledger.md` using the exact columns and never editing a prior row. If it moves no tracked number, append no row and say so.
 
 ## Outputs
 - `Memory/decisions/YYYY-MM-DD-{slug}.md` with sections: Frame, Options, Criteria and weights, Scoring table, Trade-offs, Bias pass, Pre-mortem, Recommendation, Confidence, First action, Sources. (Client decisions write to `Clients/{slug}/decisions/YYYY-MM-DD-{slug}.md`.)

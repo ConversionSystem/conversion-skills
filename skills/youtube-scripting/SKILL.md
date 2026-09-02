@@ -29,6 +29,7 @@ Turns an approved outline into a complete, shootable script in the channel's voi
 8. Add an end screen line: what to watch next and the sign-off the channel always uses.
 9. Estimate runtime at roughly 130 to 150 spoken words per minute. Compare to the target and flag if the draft runs long or short.
 10. Save the script to `Content/{slug}-{date}/final/script.md`. Mark it DRAFT at the top. Do not publish, upload, or schedule anything.
+11. Append a ledger row only if this script ships and a tracked metric moves, for example planned video count. A DRAFT script has not shipped, so append no row and say so.
 
 ## Outputs
 - `Content/{slug}-{date}/final/script.md`: the full script, each section showing SPOKEN lines, an ON-SCREEN note, and a B-ROLL cue, plus hook, retention beats, call to action, and sign-off. Marked DRAFT.

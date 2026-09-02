@@ -36,6 +36,7 @@ Draft a Microsoft Advertising build or optimization: import from Google as a sta
 8. Write the draft to the output location below. Flag every item that needs a human to push it live in the platform. Change nothing in any live account.
 
 Solo and Team write to `Projects/{slug}/`. Agency writes to `Clients/{slug}/work/{slug}/` for the active client only, with `confidential: true` in the front matter.
+9. Append the ledger row only when a real metric reads back from the platform, for example a first cost per conversion. Use the exact columns `| date | metric | baseline | current | target | source | confidence | note |`, set confidence to `inferred` for a projection and `confirmed` only for a platform-reported number, and never edit a prior row. If nothing has been measured yet, append no row and say so.
 
 ## Outputs
 - `Projects/{slug}/brief.md` (Agency: `Clients/{slug}/work/{slug}/brief.md`): the plan, import-vs-build decision, and the difference fixes from step 3.

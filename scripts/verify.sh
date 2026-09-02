@@ -25,6 +25,9 @@ echo "== templates: every template is named by setup or a skill =="
 echo "== routing: collision pairs disambiguated both ways; one severity vocabulary =="
 python3 "$ROOT/scripts/check-routing.py"
 
+echo "== contract: every artifact Outputs promise is addressed by a Process step =="
+python3 "$ROOT/scripts/check-contract.py"
+
 echo "== constraints: channel and claim skills read the constraints file first =="
 python3 "$ROOT/scripts/check-constraints.py"
 
