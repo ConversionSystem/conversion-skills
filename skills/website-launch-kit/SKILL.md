@@ -35,7 +35,7 @@ Turns a website go-live into a tracked, repeatable checklist so nothing ships br
 6. Mark each item with a status box `[ ]`, an owner, and a one-line note. Leave items you cannot verify as unchecked with a note saying why.
 7. Append one row to `Memory/kpi-ledger.md` recording the launch readiness as a metric (count of items passing out of total), using the exact columns. Never edit an existing row.
 8. Note any item that touches a published or outbound surface (live copy, public redirects, the production domain) as DRAFT-ONLY: prepare it, but the human flips the switch.
-9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Projects/{slug}/final/launch-checklist.md`: the five-section pre-launch checklist with owners.

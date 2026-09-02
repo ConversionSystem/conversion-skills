@@ -29,6 +29,7 @@ Refresh a `Projects/{slug}/` with current status, progress, and moved metrics, t
 6. **Surface blockers and the next step.** In the brief, list open blockers plainly and write a single concrete next action (who does what next). If a blocker needs a human-approval gate (send, publish, pricing, permissions), mark the action `status:draft` and note the escalation contact from `_system/config.md`.
 7. **Hand off published assets.** If the project published something, create `Content/{slug}-{date}/` with a `brief.md` capturing the asset, its source project, and where it lives in `final/`. Do not publish or send anything; record only.
 8. **Record decisions.** For any decision made during the update, write `Memory/decisions/{date}-{topic}.md` with the decision, rationale, and owner, and reference it from the brief.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Projects/{slug}/brief.md` · updated frontmatter (`status`, `date`, `reviewed`), refreshed acceptance criteria, appended progress log, blockers, and next step.

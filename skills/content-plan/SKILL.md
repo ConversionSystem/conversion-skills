@@ -30,7 +30,7 @@ Plan marketing content grounded in the company's strategy, ICP pains, and recent
 6. Present plan for approval. Summarize themes, formats, cadence, the KPI, and per-piece targets. Get human confirmation on which pieces to scaffold before writing files.
 7. Scaffold chosen pieces. For each approved piece, create `Content/{slug}-{date}/` with a kebab-case slug and ISO date, write `brief.md` (with universal frontmatter, `status:draft`, `generated:false`), write `data/baseline.json` capturing the starting metric values and measurement source, and create an empty `final/` directory for the eventual deliverable.
 8. Log the plan. Append one summarizing row to `Memory/kpi-ledger.md` recording the target for the top-of-funnel KPI this plan is meant to move. Never edit or reorder prior rows.
-9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - One directory per chosen piece under `Content/{slug}-{date}/`, each containing:

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-02 (correction: the previous entry's keying was wrong, and so was its claim)
+
+The entry below says four of five judged runs that wrote em-dashes came from skills that "say load `brand-voice.md` first", and it keyed the output-scan step on that load. **The claim was false and I did not check it before shipping it.** Of the four skills whose runs wrote em-dashes, one loads the brand file (`pipeline-review`) and three have no voice instruction of any kind (`daily`, `weekly-review`, `memory`). The step keyed on the load therefore reached 77 skills and missed the three that had demonstrably failed, which the staging of the test batch caught the moment it counted the steps.
+
+- **The scan is now universal: 115 of 115 skills** end their Process with it, and `check-contract.py` proves it on every skill rather than on those that load a file. Proven against a planted regression on `daily`, one of the three the first version missed.
+- **The wording on all 77 is corrected** to what the evidence supports: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check its output.
+- **The false sentence is corrected in `evals/runs/2026-09-02-rejudge-batch.md` with a visible marker**, on the merged PR #52 description, and in the entry below it is left standing with this entry above it, because a changelog that quietly rewrites yesterday is worse than one that shows the mistake.
+
+This is the audit's first defect class, false self-description, committed by the author of the audit in a commit about it. The record shows it because the rules say the record shows it.
+
 ## 2026-09-02 (a rule loaded is not a rule applied)
 
 Three judged findings from the same day, one cause. Each was a skill that loaded a rule as an input and had no step that checked its output against it.

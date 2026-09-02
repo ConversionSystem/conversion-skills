@@ -33,6 +33,7 @@ The persistent, compounding memory layer of the vault and the read/write operati
 6. **RETRIEVE**: For a metric, scan `Memory/kpi-ledger.md` from the bottom up and return the latest row for that metric. When multiple sources exist, prefer the row with higher confidence and a named `source`. For decisions/lessons/terms, read the relevant file and return the canonical entry with its date and confidence.
 7. **RESOLVE a conflict**: When two facts disagree, the one with the newer `reviewed`/`date` and higher `confidence` wins. Record the contradiction as a dated entry in `Memory/lessons.md` and append a `contradiction` row to `Memory/signals.md` so triage schedules the fix. Do not silently delete the losing fact.
 8. **Stay within budget**: respect read/write caps in `_system/config.md` and stop cleanly when a cap is hit.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Appended row(s) in `Memory/kpi-ledger.md` (append-only).

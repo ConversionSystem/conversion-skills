@@ -64,6 +64,7 @@ Scheduled vault hygiene that audits structure, links, freshness, budgets, firewa
 
 ### Phase 5 · Report
 18. Write `Operations/reviews/{date}-vault-audit.md` (`generated:true`) with before/after metrics, the score, every finding with its cited path and disposition (applied/planned/declined), and an audit-trail note appended under `_system/audit/`.
+19. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Operations/reviews/{date}-vault-audit.md` · the audit report (`generated:true`), with before/after metrics, score, and per-finding dispositions citing paths.

@@ -30,7 +30,7 @@ Pull the pages ranking for your target queries, score their intent coverage, dep
 7. Synthesize a page spec to beat the set: the intent to serve, the heading outline, the must-cover subtopics, the proof and original data to add, internal links to place, and word-count range anchored to the SERP, not padded.
 8. Solo/Team: write outputs under `Projects/{slug}/`. Agency: write under `Clients/{slug}/work/{slug}/` for the active client only, never read a sibling, mark client outputs `confidential:true`.
 9. If a tracked metric moves (for example a target page's rank for a query), append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`). Never edit prior rows.
-10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Projects/{slug}/data/competitor-pages.md` (agency: `Clients/{slug}/work/{slug}/data/competitor-pages.md`): per-query ranking table, per-page scorecards, and the source for every figure.

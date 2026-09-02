@@ -39,7 +39,7 @@ Audit a page or topic for how well AI assistants and generative search engines c
 7. **Build the checklist.** Produce an ordered, do-this GEO checklist (claims, Q&A, stats, entity, schema, freshness, internal links) the owner can work through before publishing.
 8. **Tie to a visibility metric.** Define the metric this targets · AI-citation count / share of AI answers if trackable, otherwise a tracked proxy (presence in AI answers for the question set, sampled monthly). If a baseline can be measured now, record it; otherwise mark the baseline as to-be-measured. Append one ledger row (see Outputs).
 9. **Write the brief.** Summarize scope, the question set, top gaps, the chosen metric, and the publish-by-human next step in `brief.md`.
-10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - `Content/{slug}-{date}/data/source.md` · captured source text/structure with `source` + fetch date (generated:true).

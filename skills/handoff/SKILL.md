@@ -21,6 +21,7 @@ At the end of a working session, or when you are about to hand the task to a fre
 4. SUGGEST THE SKILLS. Name the next skills to run, in order, with a word on why each (for example run `/daily` to set the day, then `/pipeline-review` to triage the deals).
 5. REDACT. Scrub the brief before writing it. Never include a credential, token, API key, password, or personal contact detail. If a file holds secrets, point at the file by path and let the next session open it themselves.
 6. WRITE THE BRIEF. Write the paste-able fresh-session brief to today's `Daily/` note under a `## Handoff` heading. If no daily note exists, write it to `Inbox/` as a dated handoff note instead.
+7. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - A short, paste-able fresh-session brief written under a `## Handoff` heading in today's `Daily/` note, or to `Inbox/` if no daily note exists, containing: the next goal, the canonical files to read first (paths only), the open loops and last decision, and the suggested next skills.

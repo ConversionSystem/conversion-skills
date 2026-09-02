@@ -39,7 +39,7 @@ Plan a YouTube video ad campaign before a single dollar is spent. Pick formats, 
 8. Write the budget split and flight. Divide the budget across campaign types, set a daily pace, name the flight window, and define a read date to judge results.
 9. Assemble the plan file. Solo or Team: write to Projects/{slug}/. Agency: write to Clients/{slug}/work/{slug}/ with confidential:true and only the active client in context.
 10. If a target metric is named, append one row to Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md) with confidence inferred. Never edit a prior row.
-11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - Solo or Team: Projects/{slug}/brief.md, the campaign plan (formats, targeting, three hooks, the sequence, budget split, flight, read date).

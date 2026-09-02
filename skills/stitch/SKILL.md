@@ -33,7 +33,7 @@ Take a pile of approved sections and components and assemble them into one coher
 7. Assemble the full page in order, section by section, with the system applied and the transitions written in.
 8. Walk the page top to bottom once as a reader. Mark any spot where the rhythm breaks, a style drifts, or the next section does not follow. Fix each, then walk it again.
 9. Write the assembled page and an assembly map to `Projects/{slug}/final/`. Keep it a draft.
-10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+10. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 

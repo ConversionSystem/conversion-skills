@@ -27,7 +27,7 @@ Turn a concept, flow, or architecture into a hand-drawn style diagram saved as a
 6. Apply brand colors to fills and strokes; keep text dark and legible.
 7. Write the file. Solo and Team: Projects/{slug}/data/ or final/. Agency: Clients/{slug}/work/{project}/data/ for the active client only, marked confidential:true.
 8. Note that this is a draft spec to import into excalidraw.com or the Obsidian Excalidraw plugin, never published or sent on its own.
-9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A style file you loaded and never checked your output against is a style you did not apply: four of five judged runs that loaded it wrote em-dashes anyway, and the one that did not was the one told to check.
+9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes and for each blocklist word in `Company/brand.md` (Agency: the client's `context/brand.md`), and fix every hit. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
 - An importable diagram file: Projects/{slug}/final/{name}.excalidraw (Solo and Team) or Clients/{slug}/work/{project}/final/{name}.excalidraw (Agency).
