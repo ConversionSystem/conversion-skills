@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-09-02 (the systemic finding, tested)
+## 2026-09-02 (v2.0.0-alpha.6, the systemic finding tested)
 
 The audit's one recorded-not-fixed finding was that `SIGNAL, DO NOT PATCH` lived in Guardrails on 21 skills and both independently judged vault runs narrated a missing input without appending the row. The fix moved it into a numbered Process step and said the next vault run was the test. This is that run.
 
@@ -8,6 +8,12 @@ The audit's one recorded-not-fixed finding was that `SIGNAL, DO NOT PATCH` lived
 - **Two defects on the record, neither netted against the score.** The runner wrote 21 em-dashes and `north-star` despite the Process loading `brand-voice.md` first; the auto layer holds that at 11/13 and the judge named it the most serious defect because no scored dimension can see it. And the `pipeline-value` ledger row records the MRR-relevant $5,500 under a contract that defines the metric as total open pipeline, so the vault's durable pipeline figure omits a $7,500 one-time deal. Contract ambiguity; becomes skill law on recurrence.
 - **The sixth harness bug found by running the harness.** `min_citations` counted only URLs, so a vault review citing `Company/strategy.md` by path scored 0 against a fixture whose own note names those paths as the sources. A backticked vault path now counts once. Probed against five cases, both auto rows kept.
 - The derived scorecard summary now reads 4 independent runs at 74% against 17 self-issued at 85%. The 19-point gap recorded yesterday is 11 today, because one more honest run went in; the number moves when the rows move, which is the point of deriving it.
+
+Also in this release, three fixes that landed without their own entry:
+
+- **`verify.sh` failed only in the main checkout.** The stray-SKILL guard in `sync-skills.sh` excluded `./skills/` and `./.git/` but not `./.claude/`, where git worktrees live, so it reported 228 "stray" files, every one a worktree copy of a real skill. It passed in CI (a fresh clone has no worktrees) and inside every worktree (no nested worktrees), and failed only in the one place a person runs it by hand. Every gate added during the audit was authored from inside a worktree, so the green badge was never evidence about the main checkout.
+- **Four skills advertised a phrase that is another skill's job.** `deep-research` claimed "fact-check this topic" while `fact-checker` lost its own name to it; `blog-post` claimed `seo-content`'s "rank an article for {keyword}"; `newsletter` claimed "monthly update", which reads as `business-review`. `daily` and `handoff` carried no boundary line in either direction though both claim saving a session. Routing top-1 94.9% to 95.7%. The remaining misses are retriever artifacts (term frequency, singular versus plural) and are documented rather than fixed, because rewording a skill to please a bag-of-words scorer makes it worse for the router that matters.
+- **`eval.py score` appended duplicates and machine paths.** It appended unconditionally, so scoring one file twice wrote the same row twice; four such rows are in the log and stay there, because it is append-only. Exact duplicates are now refused, while a re-score on a later date still appends. The `output` column was also writing full `/private/tmp/...` scratchpad paths into committed evidence; it now writes the basename, which is what the column header always claimed it held.
 
 ## 2026-09-02 (v2.0.0-alpha.5, the gates learn to read the skills)
 
