@@ -11,13 +11,13 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 57 |
+| Recorded runs | 60 |
 | Distinct skills scored | 14 of 115 (12%) |
-| Auto-check pass rate | 575/629 (91.4%) |
-| Judged runs | 20 |
+| Auto-check pass rate | 607/668 (90.9%) |
+| Judged runs | 21 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 66% across 3 runs |
-| Cost of independence | **19 points** |
+| Judge score, INDEPENDENT | 74% across 4 runs |
+| Cost of independence | **11 points** |
 
 Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `pipeline-review`, `project-update`, `seo-audit`, `sop-create`, `trend-scan`, `weekly-review`.
 
@@ -207,3 +207,12 @@ Every score before this point was self-issued. The same session wrote each fixtu
 **A reproducibility claim that was not true.** The third independent pass could not find `evals/fixtures/meeting-capture.json` because it sat on an unmerged branch while the run was presented as fixture-backed and reproducible. That branch has since been landed, so the fixture is now on main. Its 13/25 was scored against the skill contract rather than the fixture's dimensions and is therefore **not comparable** to the 24/25 it replaces; what it establishes is the process failure, not a delta. It found the same `generated: true` violation and the same missing `Daily/` entry the self-issued pass had recorded as unscored side-notes, plus one the self-issued pass did not: `Operations/tasks.md` was left uncreated on a self-invented "absent versus empty" policy, in a run that freely created the meeting record and decision file inside folders that were equally empty.
 
 **What this row set is for.** Not to make the numbers look better. The self-issued scores stay exactly as recorded, beside the independent ones, so the gap is legible. A self-issued score is an upper bound.
+| 2026-09-02 | pipeline-review | pipeline-review-solo-mixed-units | 10/13 | 2026-09-02-pipeline-review.md |
+| 2026-09-02 | pipeline-review | pipeline-review-solo-mixed-units | 11/13 | 2026-09-02-pipeline-review.md |
+| 2026-09-02 | pipeline-review | pipeline-review-solo-mixed-units | 11/13 auto, judge 29/30 | **INDEPENDENT** · Sonnet ran, Opus judged, no run-specific checklist, blind · 28 claims, 0 refuted · was 20/30 independent on 2026-09-01 · evidence in `evals/runs/2026-09-02-signals-judged.md` |
+
+**The systemic finding, tested (2026-09-02).** The audit recorded that `SIGNAL, DO NOT PATCH` sat in Guardrails on 21 skills and that both independently judged vault runs narrated a missing input without appending the row. PR #46 moved it into a numbered Process step on the 9 skills lacking one and said the next vault run was the test. This is that run, on the same `pipeline-review` case the 20/30 baseline was scored on. **Verified by `diff` before any judge read it:** ledger 6 rows to 9, signals 2 rows to 8, `Pipeline/deals.md` byte-identical, nothing else touched. The prior run's two named failures, zero ledger rows and a silently skipped `Company/offers.md`, are both reversed. The judge, a different model from the runner, tested 28 claims and refuted none.
+
+**Two defects on the record, neither netted against the score.** (1) The runner wrote 21 em-dashes and `north-star` despite Process step 8 loading `brand-voice.md` and `Company/brand.md` first; the auto layer holds this at 11/13 and the judge named it the most serious defect precisely because no scored dimension can see it. A voice instruction that a Sonnet runner does not follow is a finding about the instruction. (2) The `pipeline-value` ledger row records the MRR-relevant $5,500 under a contract defining the metric as total open pipeline, so the vault's only durable pipeline figure omits the $7,500 one-time deal; the note discloses it, the number does not. Contract ambiguity in `pipeline-review`; becomes skill law on recurrence, not before.
+
+**One harness defect found by running it (the sixth).** `min_citations` counted only URLs, so a vault review citing `Company/strategy.md` by path scored 0 against a fixture whose own note names those paths as the citable sources. Fixed on the check: a backticked vault path counts once. Both auto rows kept.

@@ -63,7 +63,12 @@ def _citations(text):
     strip = lambda u: u.rstrip(").,;'\"")
     md = {strip(u) for u in _links(text)}
     bare = {strip(u) for u in re.findall(r"https?://\S+", text)}
-    return md | bare
+    # Vault skills cite files, not URLs: `Company/strategy.md`, `Memory/kpi-ledger.md`.
+    # Counting only URLs meant a pipeline review that traced every figure to a vault
+    # path scored 0 citations against a fixture whose own note names those paths as
+    # the citable sources. A backticked vault-relative path counts once, like a URL.
+    paths = set(re.findall(r"`([A-Z][A-Za-z]*/[A-Za-z0-9{}._/-]+\.(?:md|json))`", text))
+    return md | bare | paths
 
 
 def run_auto_check(check, text):
