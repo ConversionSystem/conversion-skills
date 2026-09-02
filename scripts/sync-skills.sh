@@ -69,6 +69,38 @@ LLMS
 stray="$(find . -name 'SKILL.md' -not -path './skills/*' -not -path './.git/*' -not -path './.claude/*' 2>/dev/null; find . -maxdepth 1 -name '*-SKILL.md' 2>/dev/null)"
 if [ -n "$stray" ]; then echo "FAIL: stray SKILL files outside skills/:"; echo "$stray"; exit 1; fi
 
+# facts.json: the numbers the public site pins, derived from disk so the site's tests
+# can read the source instead of a copy. The site pinned v2.0.0-alpha.5 while the repo
+# was at alpha.7; a restated number drifts, a derived one cannot.
+python3 - <<'PYF'
+import glob, json, re
+core = re.search(r"^core=\[(.*?)\]", open("scripts/sync-skills.sh").read(), re.M).group(1)
+n_core = len(re.findall(r"'([a-z-]+)'", core))
+n_skills = len(glob.glob("skills/*/SKILL.md"))
+readme = open("README.md").read()
+modules = int(re.search(r"^## The (\d+) modules", readme, re.M).group(1))
+version = json.load(open(".claude-plugin/plugin.json"))["version"]
+facts = {
+  "skills": n_skills,
+  "core_module_skills": n_core,
+  "workflow_library_skills": n_skills - n_core,
+  "modules": modules,
+  "profiles": len(glob.glob("examples/*-vault")),
+  "templates": len(glob.glob("templates/*.md")),
+  "agents": len(glob.glob("agents/*.md")),
+  "gates": 6,
+  "version": version,
+  "requires": "Claude Code (terminal, desktop app, or IDE), not Claude Desktop",
+  "install_paths": ["plugin: /plugin marketplace add, then /plugin install", "folder: clone or download, open in Claude Code"],
+  "access": "free by request; pricing quoted in writing after the free plan",
+  "setup_timed_run": "evals/runs/2026-09-01-setup-timed.md",
+  "eval_scorecard": "evals/baselines/scorecard.md",
+  "derived_by": "scripts/sync-skills.sh, on every push; do not hand-edit"
+}
+json.dump(facts, open("site/facts.json", "w"), indent=2); open("site/facts.json", "a").write("\n")
+print(f"  facts.json: {n_skills} skills, {modules} modules, {facts['templates']} templates, {version}")
+PYF
+
 echo "== run gates =="
 "$ROOT/scripts/lint-cleanroom.sh"
 "$ROOT/scripts/check-budgets.sh"

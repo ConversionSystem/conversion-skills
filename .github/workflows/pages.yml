@@ -24,6 +24,7 @@ jobs:
           mkdir -p _pages/docs
           cp site/index.html _pages/
           cp llms.txt _pages/
+          cp site/facts.json _pages/
           cp docs/*.md _pages/docs/
           cp SKILLS.md _pages/
           # The evidence layer is published too. Docs cite evals/runs/ and evals/baselines/,

@@ -13,7 +13,7 @@ Start here.
 - **[quickstart.md](quickstart.md)** · The 60-second version.
 
 Selling it:
-- **[pricing.md](pricing.md)** · The five tiers. Fixed, named, refundable.
+- **[pricing.md](pricing.md)** · The tiers, named. Pricing is quoted in writing after the free plan.
 - **[sales-page.md](sales-page.md)** · The page build spec, in brand.
 - **[demo.md](demo.md)** · The 15-minute demo flow.
 
