@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-02 (the systemic finding, tested)
+
+The audit's one recorded-not-fixed finding was that `SIGNAL, DO NOT PATCH` lived in Guardrails on 21 skills and both independently judged vault runs narrated a missing input without appending the row. The fix moved it into a numbered Process step and said the next vault run was the test. This is that run.
+
+- **`pipeline-review`, same case as the 20/30 independent baseline, re-run by a fresh Sonnet session told nothing about what was being tested.** Verified by `diff` before any judge read it: `Memory/kpi-ledger.md` 6 rows to 9, `Memory/signals.md` 2 rows to 8, `Pipeline/deals.md` byte-identical, nothing else touched. The baseline's two named failures, zero ledger rows and a silently skipped `Company/offers.md`, are both reversed. Judged blind by Opus: **28 claims, 0 refuted, 29/30.** Record in `evals/runs/2026-09-02-signals-judged.md`.
+- **Two defects on the record, neither netted against the score.** The runner wrote 21 em-dashes and `north-star` despite the Process loading `brand-voice.md` first; the auto layer holds that at 11/13 and the judge named it the most serious defect because no scored dimension can see it. And the `pipeline-value` ledger row records the MRR-relevant $5,500 under a contract that defines the metric as total open pipeline, so the vault's durable pipeline figure omits a $7,500 one-time deal. Contract ambiguity; becomes skill law on recurrence.
+- **The sixth harness bug found by running the harness.** `min_citations` counted only URLs, so a vault review citing `Company/strategy.md` by path scored 0 against a fixture whose own note names those paths as the sources. A backticked vault path now counts once. Probed against five cases, both auto rows kept.
+- The derived scorecard summary now reads 4 independent runs at 74% against 17 self-issued at 85%. The 19-point gap recorded yesterday is 11 today, because one more honest run went in; the number moves when the rows move, which is the point of deriving it.
+
 ## 2026-09-02 (v2.0.0-alpha.5, the gates learn to read the skills)
 
 First tagged release. The version had not moved across 15 merged PRs, so it carried no information; from here a tag marks what shipped.
