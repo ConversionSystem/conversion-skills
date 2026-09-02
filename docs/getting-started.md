@@ -20,7 +20,7 @@ You do not need to be technical. If you can use a chat box and a folder, you can
 
 Conversion Skills is free, and distributed by request rather than as a public download.
 
-Email **steve@conversionsystem.com** with your business, your site, and what you are trying to fix. You get reader access to the repository, usually the same day. That is the whole gate: no card, no call, no trial clock.
+Email **steve@conversionsystem.com** with your business, your site, what you are trying to fix, and your GitHub handle. The handle is what gets added as a reader, so a request without one waits on a reply. You get reader access to the repository, usually the same day. That is the whole gate: no card, no call, no trial clock.
 
 It is by request for one reason worth stating plainly. These skills write to your business's real files and read your real numbers. When one of them changes in a way that affects what it writes, we would rather tell the people running it than publish a diff and hope. Knowing who you are is what makes that possible.
 

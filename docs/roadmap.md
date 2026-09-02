@@ -23,7 +23,7 @@ The pattern generalizes and is the plan: **coverage of the eval harness is the r
 
 ## How you get it, and why that is a roadmap item
 
-The toolkit is free and distributed by request rather than as a public download. You email steve@conversionsystem.com with your business, your site, and what you are trying to fix, and you get reader access, usually the same day. No card, no call, no trial clock. See `getting-started.md` for the install that follows and `pricing.md` for what the paid tiers add.
+The toolkit is free and distributed by request rather than as a public download. You email steve@conversionsystem.com with your business, your site, your GitHub handle, and what you are trying to fix, and you get reader access, usually the same day. No card, no call, no trial clock. See `getting-started.md` for the install that follows and `pricing.md` for what the paid tiers add.
 
 It belongs in a roadmap rather than only in the pricing page because the reason is a commitment about how this product is maintained, not a sales mechanic. These skills write to a business's real files and read its real numbers. When one of them changes in a way that alters what it writes, the people running it should hear that from us rather than discover it. Publishing a diff into a void does not discharge that obligation; knowing who is running what does.
 
