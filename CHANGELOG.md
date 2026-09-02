@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-09-02 (the output-scan step, tested: 32 em-dashes to 1, and the scores barely moved)
+## 2026-09-02 (v2.0.0-alpha.7, the output-scan step tested: 32 em-dashes to 1, and the scores barely moved)
 
 The scan step shipped in #52 and #53 with the note that none of it was proven. Same four skills, same vaults, fresh Sonnet runners told nothing, Opus judging blind. Record in `evals/runs/2026-09-02-scan-tested.md`.
 
@@ -10,6 +10,7 @@ The scan step shipped in #52 and #53 with the note that none of it was proven. S
 - **Independent runs 8 to 12, average 79% to 81%, gap to self-issued 6 points to 4.** Derived, so it keeps moving.
 - **The blocklist mismatch.** The scan step told runners to check the vault's own `Company/brand.md`, whose list is four words; the scorer checks the house list in `BRAND.md`, which forbids "north star"; the daily run quoted the vault's own `strategy.md`, which uses that word, and was flagged. The step now names both lists. `eval.py` now reads the house list from `BRAND.md` instead of a hand-typed copy, the same drifted-copy shape as the colour list two batches ago. Whether a skill should rewrite a client's own vocabulary to satisfy the house list is a design question, recorded and not decided.
 - **The scorecard dedupe refused a genuine re-run** because it matched the prior run on date, skill, case, score and filename. Rows now carry eight characters of the scored file's hash; two runs of one case on one day are two rows.
+- **`memory`: a refused append now files the Inbox note its own Guardrails already permitted.** The scan-test judge flagged the clause as dead text, because step 2's refusal branch directed no such note and a refused append left no trace in the vault. One line; the first independent run of this case had filed exactly that note and been scored well for it.
 
 ## 2026-09-02 (correction: the previous entry's keying was wrong, and so was its claim)
 
