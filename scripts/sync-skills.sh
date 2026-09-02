@@ -63,7 +63,10 @@ print(f"  OK: llms.txt written ({len(rows)} skills, {len(DOCS)} docs)")
 LLMS
 
 # guard: no stray SKILL.md outside skills/
-stray="$(find . -name 'SKILL.md' -not -path './skills/*' -not -path './.git/*' 2>/dev/null; find . -maxdepth 1 -name '*-SKILL.md' 2>/dev/null)"
+# .claude/ is excluded because git worktrees live under .claude/worktrees/. Without
+# it this guard passed in CI and in every worktree, and failed only in the main
+# checkout, which is the one place a person runs it by hand.
+stray="$(find . -name 'SKILL.md' -not -path './skills/*' -not -path './.git/*' -not -path './.claude/*' 2>/dev/null; find . -maxdepth 1 -name '*-SKILL.md' 2>/dev/null)"
 if [ -n "$stray" ]; then echo "FAIL: stray SKILL files outside skills/:"; echo "$stray"; exit 1; fi
 
 echo "== run gates =="
