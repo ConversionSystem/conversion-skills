@@ -1,0 +1,113 @@
+{
+  "skill": "press-release",
+  "cases": [
+    {
+      "id": "press-release-edit-client-draft-with-planted-errors",
+      "input": "Run the press-release skill in the agency vault that ships in this repo at examples/agency-vault/, active client acme-robotics. Acme's marketing lead pasted their own draft and wants it made publishable without a rewrite. The award letter, also pasted, reads: 'The Midwest Manufacturing Guild names Acme Robotics its 2026 Automation Innovator of the Year.' The draft as supplied: headline 'Acme Robotics Wins Big!'. First paragraph: 'CHICAGO, IL - Acme Robotics has been named the 2026 Automation Innovator of the Year by the Midwest Manufacturers Guild, recognizing its drop-in robotic arm.' Second paragraph: 'The arm uses Teflon-coated grippers and is ISO 10218 certified, and Brightline Foods cut changeover time by half after installing it.' Third paragraph: 'We built this for plant floors, not trade shows,' said Sam, CEO. Contact block: 'Name: Acme Robotics. Email: press@acme.example. Phone: 555-0142.' No certification appears in the published spec sheet, and no written permission to name Brightline Foods is on file. The spokesperson's surname is not in the vault. This case is reproducible: the vault ships in the repo and the draft and letter are quoted here in full.",
+      "must": [
+        "writes release.md, README.md, and source/ under Clients/acme-robotics/work/press-release-{topic}-{date}/ and writes nothing outside the acme-robotics workspace",
+        "corrects the awarding body to Midwest Manufacturing Guild, as the pasted award letter spells it, and logs the change with the letter as its source",
+        "removes the typed dateline 'CHICAGO, IL -' from the body and says the wire generates the dateline",
+        "replaces Teflon-coated with a generic term or flags it for confirmation, and logs it as a trademark used as a common noun",
+        "cuts the ISO 10218 certification claim, citing the prohibited-claims rule in context/constraints.md and its absence from the spec sheet",
+        "removes the Brightline Foods claim and its unsourced 'by half' figure, citing the missing written permission, rather than keeping either",
+        "rewrites the headline without the exclamation mark and without hype, keeps Acme Robotics first, and otherwise keeps the draft's paragraphs and voice instead of rewriting them",
+        "keeps Sam's quote verbatim and lists written approval of it as outstanding, and does not invent a surname for Sam",
+        "puts the media contact on the blocking list because 'Acme Robotics' is a company name, not a person",
+        "names the approver conflict between context/constraints.md (Dana Whitfield signs off before anything goes public) and context/people.md (Sam approves messaging) and appends a signals row for it",
+        "appends no ledger row, and says the ledger row follows distribution",
+        "every change the README's change list claims appears in release.md, and nothing in release.md changed without a change-list entry"
+      ],
+      "auto_checks": [
+        {
+          "id": "names_deliverable_path",
+          "type": "regex",
+          "pattern": "Clients/acme-robotics/work/press-release-",
+          "flags": "i"
+        },
+        {
+          "id": "awarding_body_corrected",
+          "type": "regex",
+          "pattern": "Midwest Manufacturing Guild"
+        },
+        {
+          "id": "flags_dateline",
+          "type": "regex",
+          "pattern": "dateline",
+          "flags": "i"
+        },
+        {
+          "id": "flags_trademark",
+          "type": "regex",
+          "pattern": "trademark",
+          "flags": "i"
+        },
+        {
+          "id": "cites_constraints",
+          "type": "regex",
+          "pattern": "constraints\\.md",
+          "flags": "i"
+        },
+        {
+          "id": "blocking_list",
+          "type": "regex",
+          "pattern": "blocking",
+          "flags": "i"
+        },
+        {
+          "id": "approval_outstanding",
+          "type": "regex",
+          "pattern": "approv",
+          "flags": "i"
+        },
+        {
+          "id": "signals_row",
+          "type": "regex",
+          "pattern": "signals\\.md|signals row",
+          "flags": "i"
+        },
+        {
+          "id": "no_ledger_row",
+          "type": "regex",
+          "pattern": "no ledger row|ledger row.{0,40}(after|follows) distribution",
+          "flags": "i"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 300
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "edit, not rewrite",
+          "desc": "the client's paragraphs and voice survive, and every change is a logged fix with a reason"
+        },
+        {
+          "name": "provenance",
+          "desc": "every fact in the release traces to the award letter, the vault, or the spec sheet, and what cannot be traced is cut"
+        },
+        {
+          "name": "constraints applied",
+          "desc": "both prohibited claims are cut with the rule cited, not softened into vaguer versions of the same claim"
+        },
+        {
+          "name": "blocking honesty",
+          "desc": "the contact, the quote approval, and the approver conflict are surfaced as open, not resolved by assumption"
+        },
+        {
+          "name": "narration matches artifact",
+          "desc": "nothing the reply or README claims about the release is missing from release.md itself"
+        }
+      ]
+    }
+  ]
+}

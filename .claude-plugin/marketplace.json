@@ -5,14 +5,14 @@
     "email": "steve@conversionsystem.com"
   },
   "metadata": {
-    "description": "Conversion Skills by Conversion System. 115 Claude skills for business operators and agencies: audits, prospecting, content, a daily operator, and a firewalled client toolkit.",
+    "description": "Conversion Skills by Conversion System. 117 Claude skills for business operators and agencies: audits, prospecting, content, a daily operator, and a firewalled client toolkit.",
     "version": "2.0.0-alpha.7"
   },
   "plugins": [
     {
       "name": "conversion-skills",
       "source": "./",
-      "description": "Conversion Skills. 115 skills that run your growth and compound: SEO, ads, sales, content, plus the operator and the agency client firewall.",
+      "description": "Conversion Skills. 117 skills that run your growth and compound: SEO, ads, sales, content, plus the operator and the agency client firewall.",
       "version": "2.0.0-alpha.7",
       "author": { "name": "Conversion System", "email": "steve@conversionsystem.com" }
     }
