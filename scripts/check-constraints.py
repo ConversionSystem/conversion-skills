@@ -27,7 +27,7 @@ ads-linkedin ads-meta ads-microsoft ads-plan ads-tiktok ads-youtube""".split()
 
 CLAIM = """blog-post landing-page social-post linkedin-writer newsletter email-sequence
 email-personalize repurpose copy-optimize case-study testimonial wp-publish wp-refresh
-seo-content""".split()
+seo-content press-release newswire-submit""".split()
 
 MARKER = "CONSTRAINTS FIRST"
 
@@ -59,7 +59,7 @@ def main():
 
     # 3. the file the guardrail names is actually created
     if not os.path.isfile("templates/constraints.md"):
-        print("  templates/constraints.md does not ship, but 26 skills tell users to read it")
+        print(f"  templates/constraints.md does not ship, but {len(CHANNEL) + len(CLAIM)} skills tell users to read it")
         bad = 1
     for slug, needle, what in (
         ("setup", "Company/constraints.md", "the Company constraints file"),

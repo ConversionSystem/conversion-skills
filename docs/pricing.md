@@ -4,7 +4,7 @@ Fixed. Named. Quoted in writing after the free plan. You keep your files either 
 
 ## Self-Serve · Free
 The full toolkit, by request. No card, no call, no catch.
-- All 115 skills, 3 example vaults, every template. Yours to run and keep.
+- All 117 skills, 3 example vaults, every template. Yours to run and keep.
 - The same repository the paid tiers are built on. Read every line before you trust it.
 - Email steve@conversionsystem.com with your business, your site, what you are trying to fix, and your GitHub handle. The handle is what gets added as a reader. You get access, usually the same day, and then the install is two commands.
 - Why by request rather than a public download: we would rather know who is running it, so that when something you depend on changes, you hear it from us instead of finding out.

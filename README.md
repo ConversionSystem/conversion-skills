@@ -1,6 +1,6 @@
 # Conversion Skills
 
-**CONVERSION / SKILLS** · by Conversion System. Our toolkit: 115 Claude skills that run your growth and remember what moved. It is the toolkit behind our Marketing and Operations builds. Free by request.
+**CONVERSION / SKILLS** · by Conversion System. Our toolkit: 117 Claude skills that run your growth and remember what moved. It is the toolkit behind our Marketing and Operations builds. Free by request.
 
 Every business runs on context. Who you are, what you sell, who you serve, what you decided, what moved the number. Most of it evaporates. Conversion Skills keeps it. Plain markdown in your own folder, versioned with git. The AI is the runtime. The files are the database. Git is the journal. No platform. No lock-in.
 
@@ -11,7 +11,7 @@ Every business runs on context. Who you are, what you sell, who you serve, what 
 
 ## The 8 modules
 
-Seven are one skill each. The eighth, the Workflow Library, is the other 108.
+Seven are one skill each. The eighth, the Workflow Library, is the other 110.
 1. **Setup.** Empty folder to a governed vault. Timed once, on 2026-09-01: 1m39s of machine work producing 35 files, plus however long you take to answer the setup questions. Evidence in `evals/runs/2026-09-01-setup-timed.md`.
 2. **Memory.** Persistent business memory and the append-only KPI ledger.
 3. **Operator.** A daily run that reads your vault and drafts the day, on a budget, drafts only. It reads a calendar too when you register the bundled iCalendar connector (`skills/_lib/ics_calendar.py`, no API key, no OAuth, a published `.ics` URL is enough). Chat, email and CRM are registry entries with no shipped implementation: the registry describes what a connector must declare, and only the calendar one exists today.
@@ -19,7 +19,7 @@ Seven are one skill each. The eighth, the Workflow Library, is the other 108.
 5. **Team OS.** Shared knowledge, role scoping, permissions.
 6. **Client OS.** Firewalled per-client delivery for agencies.
 7. **Connector layer.** Read and write the OS across tools, within scope, logged.
-8. **Workflow Library.** 108 delivery skills across ads, SEO, sales, content, YouTube, creative, and design, all logging what moved.
+8. **Workflow Library.** 110 delivery skills across ads, SEO, sales, content, YouTube, creative, and design, all logging what moved.
 
 ## The ledger is the moat
 `Memory/kpi-ledger.md` is append-only. Every run adds one row: date, metric, baseline, current, target, source, confidence, note. Nothing is erased. The monthly review rolls the whole ledger against a baseline and shows the trend. Cancelling loses the record. That is the point.
@@ -32,7 +32,7 @@ Seven are one skill each. The eighth, the Workflow Library, is the other 108.
 ## Guides
 Start with `docs/`.
 - [docs/getting-started.md](docs/getting-started.md) · what you need, how to install, your first run.
-- [docs/commands.md](docs/commands.md) · all 115 commands, what each does, what it needs.
+- [docs/commands.md](docs/commands.md) · all 117 commands, what each does, what it needs.
 - [docs/daily-use.md](docs/daily-use.md) · the operating rhythm, with worked examples.
 - [docs/setup-guide.md](docs/setup-guide.md) · the three profiles.
 - [docs/connectors.md](docs/connectors.md) · connect tools and run the operator. Optional.
@@ -43,7 +43,7 @@ Start with `docs/`.
 
 ## Repo
 ```
-skills/      115 skills: 7 core module skills, 108 workflow library
+skills/      117 skills: 7 core module skills, 110 workflow library
 templates/   23 document templates Setup copies in
 examples/    3 seeded vaults: solo, team, agency
 scripts/     6 gates: clean-room, budgets, secrets, firewall, brand, sections
@@ -54,7 +54,7 @@ BRAND.md     the Conversion System brand, enforced by scripts/check-brand.sh
 ```
 
 ## Receipts
-115 skills. 6 gates green on every push, checking form and safety: banned terms, em-dashes,
+117 skills. 6 gates green on every push, checking form and safety: banned terms, em-dashes,
 budgets, secrets, section structure, and a planted cross-client leak caught on every push by the
 firewall test. A seventh check compares each skill's `## Outputs` against its own `## Process`, so a
 skill cannot promise an artifact its procedure never writes.

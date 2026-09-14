@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased (two skills for press releases: press-release and newswire-submit)
+
+Built from a real agency run: a client-written award release taken to a newswire, where the mistakes that would have cost a moderation cycle were a misspelled awarding body, a company name in the contact field, a typed dateline, a trademark used as a common noun, and a product photo carrying a legible cannabinoid ratio.
+
+- **`press-release`** writes or edits one release to newswire standard. It edits a supplied draft instead of rewriting it and logs each change, traces every fact to a document in `source/`, runs the judge on every claim, marks agency-drafted quotes FOR APPROVAL, and exports a Word copy styled from the client's own draft when pandoc is installed.
+- **`newswire-submit`** makes a finished release ready for one wire's form. It reads the wire's rules live every run, checks each rule with the actual counts, rejects images with readable prices or potency figures, writes a paste-ready sheet in the form's field order with the defaults to change, and never submits. Rules recorded on the first run live in `skills/newswire-submit/references/newswire-rules.md`, dated.
+- **Both are gated.** They join the heavy list in `scripts/check-sections.sh`, which now requires their Red flags, Verification, and Rationalizations, and the claim list in `scripts/check-constraints.py`, which now requires their CONSTRAINTS FIRST guardrail. Each gate was proven against a planted regression on each skill: the section or the guardrail removed, the gate red, the file restored. The constraints gate's failure message now derives its skill count instead of restating 26. Each skill also has an eval fixture on the fictional example client `acme-robotics`, planting the same classes of mistake.
+- Counts move from 115 to 117 skills and 108 to 110 in the library on every surface `check-counts.sh` polices.
+
 ## 2026-09-02 (v2.0.0-alpha.7, the output-scan step tested: 32 em-dashes to 1, and the scores barely moved)
 
 The scan step shipped in #52 and #53 with the note that none of it was proven. Same four skills, same vaults, fresh Sonnet runners told nothing, Opus judging blind. Record in `evals/runs/2026-09-02-scan-tested.md`.

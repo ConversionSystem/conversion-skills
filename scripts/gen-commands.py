@@ -22,7 +22,8 @@ GROUPS = [
         "linkedin-writer", "linkedin-post-engagers", "sales-rep-analyzer", "free-audit", "hiring-signals"]),
     ("Content and publishing", [
         "email-sequence", "email-personalize", "social-post", "newsletter", "blog-post",
-        "landing-page", "repurpose", "wp-publish", "wp-refresh", "copy-optimize", "sms-campaign"]),
+        "landing-page", "repurpose", "wp-publish", "wp-refresh", "copy-optimize", "sms-campaign",
+        "press-release", "newswire-submit"]),
     ("YouTube", [
         "youtube-ideation", "youtube-brief", "youtube-outline", "youtube-scripting",
         "youtube-packaging", "title-generation", "youtube-thumbnail-generate"]),

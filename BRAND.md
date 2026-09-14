@@ -80,7 +80,7 @@ Conversion System is the parent, an AI agency for mid-market B2B (conversionsyst
 - **Kyra**, product, an AI receptionist for local service businesses (meetkyra.com).
 - **Studio**, service line, six-week conversion sprints, fixed price, a named team.
 - **Audit**, the free conversion audit, the lead-gen tool that feeds Studio.
-- **Conversion Skills** (this repo): the 115-skill toolkit behind the Marketing and Operations builds, for operators and agencies. Free by request. Carries the agency Client OS and the delivery skills. Parent-branded for now; product wordmark `CONVERSION / SKILLS`.
+- **Conversion Skills** (this repo): the 117-skill toolkit behind the Marketing and Operations builds, for operators and agencies. Free by request. Carries the agency Client OS and the delivery skills. Parent-branded for now; product wordmark `CONVERSION / SKILLS`.
 
 Shared across the house: the hiring bar, the pricing philosophy (fixed, named, quoted in writing), the stance on AI as a tool not the product. Not shared: typefaces, color palettes, component kits, voice, logo systems.
 

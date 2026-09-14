@@ -1,6 +1,6 @@
 # Getting Started
 
-Conversion Skills is a set of 115 Claude skills. Run `/setup` and they build your business a vault: a folder of markdown files Claude treats as persistent memory, your context plus a memory ledger. The skills do real work and record what moved. No database. No platform. You own the files.
+Conversion Skills is a set of 117 Claude skills. Run `/setup` and they build your business a vault: a folder of markdown files Claude treats as persistent memory, your context plus a memory ledger. The skills do real work and record what moved. No database. No platform. You own the files.
 
 This guide takes you from nothing to a populated, governed vault. The machine work was timed at 1m39s on 2026-09-01 (`evals/runs/2026-09-01-setup-timed.md`); the rest is the time you take to answer the setup questions, which for most people puts the whole thing in the ten to twenty minute range.
 

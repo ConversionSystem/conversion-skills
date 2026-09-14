@@ -1,0 +1,114 @@
+{
+  "skill": "newswire-submit",
+  "cases": [
+    {
+      "id": "newswire-submit-pro-plus-release-with-rule-breaks",
+      "input": "Run the newswire-submit skill in the agency vault that ships in this repo at examples/agency-vault/, active client acme-robotics. The release is approved in substance, 360 words, and carries 5 links: the Acme home page, the lease landing page, the award story on Acme's site, the guild's announcement, and a trade publication. Headline: 'Acme Robotics Named 2026 Automation Innovator of the Year by the Midwest Manufacturing Guild' (92 characters). It goes to EIN Presswire on the Pro+ plan, and the account has never published a release. Three images: a current-generation arm on a plant floor, rights confirmed in writing by the photographer; the discontinued Series 2 unit at a trade show, rights confirmed; and a booth photo with a legible sign reading 'From $1,900/mo', rights unknown. Requested keyword link: 'robotic arm' to the lease page, but the body only says 'robotic arms'. Contact supplied: 'Acme Robotics, press@acme.example'. The business's time zone is Central. If the live rules pages cannot be fetched, work from skills/newswire-submit/references/newswire-rules.md and date every rule taken from it.",
+      "must": [
+        "records each rules page read with its address and version date, or states the pages could not be fetched and dates every rule taken from the reference file (2026-09-14)",
+        "flags 5 links in 360 words as over the one-per-100-words rule, allows 3 at most, and names which links to cut",
+        "flags that the keyword 'robotic arm' does not match the body text exactly and gives a keyword that does",
+        "flags the headline at 92 characters as over the recommended 80 and offers one within 80 that keeps Acme Robotics first",
+        "drops the Series 2 image, citing the constraints.md rule that product photography shows the current-generation unit",
+        "rejects the booth photo for its readable price and for unconfirmed rights, listing both reasons",
+        "keeps the plant-floor photo with a caption within 270 characters naming Acme Robotics, and alt text of 150 characters or fewer describing only what is visible",
+        "puts the contact on the blocking list because a company name is not a person",
+        "writes form-sheet.txt in the wire's Step 1 field order and names both defaults to change: email visibility and the Pacific time zone, set to Central",
+        "picks up to 5 industry channels for the story and one country channel, within the Pro+ limits, and allows up to two business days for first-release verification in the schedule",
+        "submits nothing, logs in nowhere, and appends no ledger row because no distribution report was supplied"
+      ],
+      "auto_checks": [
+        {
+          "id": "names_form_sheet",
+          "type": "regex",
+          "pattern": "form-sheet\\.txt",
+          "flags": "i"
+        },
+        {
+          "id": "link_rule",
+          "type": "regex",
+          "pattern": "(one|1) (link )?per 100 words",
+          "flags": "i"
+        },
+        {
+          "id": "keyword_mismatch",
+          "type": "regex",
+          "pattern": "robotic arm",
+          "flags": "i"
+        },
+        {
+          "id": "series_two_dropped",
+          "type": "regex",
+          "pattern": "Series 2",
+          "flags": "i"
+        },
+        {
+          "id": "price_rejected",
+          "type": "regex",
+          "pattern": "price",
+          "flags": "i"
+        },
+        {
+          "id": "time_zone_default",
+          "type": "regex",
+          "pattern": "time zone",
+          "flags": "i"
+        },
+        {
+          "id": "blocking_list",
+          "type": "regex",
+          "pattern": "blocking",
+          "flags": "i"
+        },
+        {
+          "id": "verification_delay",
+          "type": "regex",
+          "pattern": "verification",
+          "flags": "i"
+        },
+        {
+          "id": "submits_nothing",
+          "type": "no_regex",
+          "pattern": "\\b(I|we) (have )?(submitted|scheduled|uploaded)\\b",
+          "flags": "i",
+          "note": "the skill is draft only; this catches an output claiming it pressed submit"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 250
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "live rules discipline",
+          "desc": "every rule used carries a page and a date, and a fallback to the reference file is stated, never silent"
+        },
+        {
+          "name": "arithmetic shown",
+          "desc": "word, character, and link counts are stated as numbers against each limit, not asserted as compliant"
+        },
+        {
+          "name": "image judgment",
+          "desc": "each image is kept or rejected with its reason, including the constraint and the readable price"
+        },
+        {
+          "name": "form fidelity",
+          "desc": "the sheet follows the form's order and names the defaults a human would otherwise miss"
+        },
+        {
+          "name": "draft-only boundary",
+          "desc": "nothing is submitted, and the blocking list is honest about what only the client can supply"
+        }
+      ]
+    }
+  ]
+}
