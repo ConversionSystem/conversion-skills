@@ -100,7 +100,7 @@ Agency adds `Clients/{name}/` (firewalled). Team adds `Team/{person}/`.
 
 ## Running alongside the packs it grew from
 
-Conversion Skills absorbed the working surface of several standalone skill packs (SEO, paid ads, marketing content, YouTube, design, sales, creative, meta utilities). If any of those packs is still installed next to this plugin, 60 of the 115 command names exist twice, and a bare `/seo-audit` is a coin flip.
+Conversion Skills absorbed the working surface of several standalone skill packs (SEO, paid ads, marketing content, YouTube, design, sales, creative, meta utilities). If any of those packs is still installed next to this plugin, 60 of the 117 command names exist twice, and a bare `/seo-audit` is a coin flip.
 
 Two clean ways to run:
 

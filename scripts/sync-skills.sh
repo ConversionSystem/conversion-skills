@@ -39,7 +39,7 @@ for f in sorted(glob.glob('skills/*/SKILL.md')):
     m = yaml.safe_load(open(f).read().split('---', 2)[1])
     rows.append((m['name'], m['description']))
 DOCS = [
-    ("Getting started", "docs/getting-started.md", "install, first run, and the 10-minute setup"),
+    ("Getting started", "docs/getting-started.md", "install, first run, and the timed setup"),
     ("Command catalog", "docs/commands.md", "every skill, grouped, with what each needs and produces"),
     ("Daily use", "docs/daily-use.md", "the operating cadence, day to day"),
     ("Orchestration", "docs/orchestration.md", "how the audit skills fan out specialists and the judge"),
