@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Routing accuracy: can a retriever pick the right skill from its own trigger phrase?
 
-115 skills ship about 7,900 tokens of descriptions that a router reads to choose
-one. Nothing measured whether that choice is possible. This does.
+Every skill ships a description, about 8,000 tokens in all, and a router reads them to
+choose one. Nothing measured whether that choice is possible. This does.
 
-THE CORPUS IS NOT INVENTED FOR THE TEST. 62 skills declare quoted trigger
-phrases inside their own descriptions ("audit my ads", "rebalance campaigns").
-Those 277 phrases are the cases. Each one is scored against all 115
-descriptions with a tf-idf retriever, and the owning skill should rank first.
+THE CORPUS IS NOT INVENTED FOR THE TEST. Skills declare quoted trigger phrases
+inside their own descriptions ("audit my ads", "rebalance campaigns"). Those
+phrases are the cases. Each one is scored against every description with a
+tf-idf retriever, and the owning skill should rank first. The run prints the
+current counts; they are not restated here, because restated counts drift.
 
 THIS IS A PROXY AND THE NUMBER IS AN UPPER BOUND. It measures a bag-of-words
 retriever, not Claude. It is also generous by construction: every phrase is

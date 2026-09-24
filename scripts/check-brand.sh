@@ -45,5 +45,30 @@ if [ -n "$CANON" ]; then
   done < <(grep -rIl 'linkedin\.com/in/' "${SURFACE[@]}" audit 2>/dev/null || true)
 fi
 
+# (d) retired claims. Each was on a public surface once, was found to be unmeasured or
+# overruled, and was removed. A removal with no check comes back: the ten-minute setup
+# claim was taken off the site and README on 2026-09-01 and survived on seven lines in
+# five files for three weeks. A line that names a claim in order to forbid it ("Do not
+# restore ...") is documentation, not the claim, and is exempt.
+PRICING=(docs/pricing.md docs/sales-page.md docs/demo.md docs/README.md docs/getting-started.md site/index.html README.md llms.txt)
+retired() {  # retired <label> <regex> <files...>
+  local label="$1" rx="$2"; shift 2
+  local hits
+  hits=$(grep -rIniE "$rx" "$@" 2>/dev/null | grep -v -i "do not restore" || true)
+  if [ -n "$hits" ]; then
+    echo "BRAND FAIL: retired claim ($label):"; echo "$hits" | head -10 | sed 's/^/    /'; fail=$((fail+1))
+  fi
+}
+retired "unmeasured setup time; the timed run measured 1m39s of machine work plus answers" \
+  '10-minute|\b10 min\b|\b10 minutes|ten-minute|ten minutes' "${SURFACE[@]}"
+retired "a test proves the scanner, not the absence of leaks" \
+  '\b0 cross-client leaks|leaks? (proven|guaranteed)' "${SURFACE[@]}"
+retired "no refund guarantee, by owner decision 2026-09-02" \
+  'refund' "${PRICING[@]}"
+retired "no published figures, by owner decision 2026-09-02; pricing is quoted in writing" \
+  '\$[0-9]' "${PRICING[@]}"
+retired "Conversion OS is no longer a product on any surface" \
+  'Conversion OS' "${SURFACE[@]}"
+
 if [ "$fail" -gt 0 ]; then echo "Brand check FAILED."; exit 1; fi
 echo "Brand check passed: 0 em-dashes, 0 blocklist terms on the surface."

@@ -12,7 +12,7 @@ Needs: `/setup` needs only an empty folder. The rest need a vault. Produces: the
 
 | Command | What it does |
 |---------|--------------|
-| `/setup` | Turn an empty folder into a personalized governed Conversion Skills vault with a 10-minute first win, triggered by /setup, setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace. |
+| `/setup` | Turn an empty folder into a personalized governed Conversion Skills vault in under two minutes of machine work plus your answers, triggered by /setup, setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace. |
 | `/memory` | Persistent business memory operations · append KPI ledger rows, record decisions, capture lessons, define glossary terms, and retrieve what we know about a metric or what moved; invoke when /memory, logging results or asking what do we know about X. |
 | `/operator` | Daily autonomous operator that reads the OS, pulls enabled connectors within budget, synthesizes the day into the Daily note, routes durable facts to canonical homes, and escalates human decisions · triggers include /operator, run the operator, daily run, sync my day, catch me up, and schedule the operator. |
 | `/optimizer` | Audits and hygiene-fixes a growing vault to keep it fast, cheap, and trustworthy, run on a schedule like monthly, triggered by /optimizer, "optimize the vault", "audit structure", "clean up dead links", "check freshness", "enforce budgets", "verify the firewall", or "run a vault audit" |

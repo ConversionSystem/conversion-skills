@@ -29,13 +29,14 @@ catch that drift before a client sees it.
 
 ## Routing, measured
 
-Choosing the right skill happens before any of the above. 115 descriptions are about **7,900
-tokens** that a router reads to pick one, and until now nothing measured whether the pick is
-possible. `scripts/check-routing-accuracy.py` does.
+Choosing the right skill happens before any of the above. Every skill's description, about **8,000
+tokens** in all and growing with each skill, is what a router reads to pick one, and until
+2026-09-02 nothing measured whether the pick is possible. `scripts/check-routing-accuracy.py` does.
 
-The corpus was not invented for the test: 62 skills declare quoted trigger phrases inside their own
-descriptions, and those **277 phrases** are the cases. Each is retrieved against all 115
-descriptions with tf-idf; the owning skill should rank first. Current top-1 is **94.9%**.
+The corpus was not invented for the test: the skills declare quoted trigger phrases inside their own
+descriptions, and those phrases are the cases. Each is retrieved against every description with
+tf-idf; the owning skill should rank first. On 2026-09-24 that was **283 phrases from 64 skills, 95.8%
+top-1**. The script prints the current figures on every run; this paragraph is a dated reading.
 
 **Read the failures, not the score.** Every phrase is lifted from its owner's description, so the
 owner has home-field advantage no real user query gives it, and the retriever is a bag of words
@@ -51,7 +52,7 @@ on `"google ads"`, and the tie fell to whichever slug sorted first, reported as 
 artifact accounted for 17 of an apparent 32 failures. Term frequency fixed it, and genuine ties are
 now reported as ties.
 
-**15 misses remain and are not hidden.** Some are real (`fact-checker` losing `"fact-check this"`
+**12 misses remained on 2026-09-24 and are not hidden.** Some are real (`fact-checker` losing `"fact-check this"`
 to `deep-research`); some are phrases too vague to own, like `daily` claiming `"wrap up"`. Run the
 script to see the current list.
 

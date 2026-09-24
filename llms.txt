@@ -4,7 +4,7 @@
 
 ## Docs
 
-- [Getting started](docs/getting-started.md): install, first run, and the 10-minute setup
+- [Getting started](docs/getting-started.md): install, first run, and the timed setup
 - [Command catalog](docs/commands.md): every skill, grouped, with what each needs and produces
 - [Daily use](docs/daily-use.md): the operating cadence, day to day
 - [Orchestration](docs/orchestration.md): how the audit skills fan out specialists and the judge
@@ -107,7 +107,7 @@
 - [/seo-schema](skills/seo-schema/SKILL.md): Generates valid JSON-LD structured data for a page from its real content and writes the schema block plus a placement note and validation checklist when you say /seo-schema, add schema to this page, generate JSON-LD, structured data markup, rich results markup, or schema.org for this page
 - [/seo-sitemap](skills/seo-sitemap/SKILL.md): Generate or validate an XML sitemap and robots.txt from a site's URLs with structure, priority, lastmod, and exclusions, plus a validation checklist. Triggers on /seo-sitemap, "build a sitemap", "sitemap.xml", "robots.txt", "validate my sitemap", "sitemap audit".
 - [/seo-technical](skills/seo-technical/SKILL.md): Runs a technical SEO audit from fetched HTML, robots, and sitemap signals and writes prioritized fixes for indexability, canonicals, redirects, speed signals, and structured data when you say /seo-technical, technical SEO, crawl issues, indexability check, fix canonicals, or why is this page not indexed
-- [/setup](skills/setup/SKILL.md): Turn an empty folder into a personalized governed Conversion Skills vault with a 10-minute first win, triggered by /setup, setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace.
+- [/setup](skills/setup/SKILL.md): Turn an empty folder into a personalized governed Conversion Skills vault in under two minutes of machine work plus your answers, triggered by /setup, setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace.
 - [/signal](skills/signal/SKILL.md): Capture a knowledge signal (a gap, a contradiction, a stale fact, or a correction) as one queue row, and triage open signals into scheduled fixes, when you say /signal, log a signal, that answer was wrong, this doc is stale, flag a gap, or triage signals
 - [/site-audit](skills/site-audit/SKILL.md): Run a full site audit that fans out SEO, performance, conversion, and offer-fit specialists into one GO or NO-GO scorecard, triggered by /site-audit, "full site audit", "is this site ready", "audit the whole site", or "site readiness check"
 - [/skill-author](skills/skill-author/SKILL.md): Author a new Conversion Skills skill or sharpen an existing one in the house style then run the gates, reads CONTRIBUTING.md, BRAND.md, and GLOSSARY.md for the rules and writes skills/{name}/SKILL.md · triggers on /skill-author, "write a skill", "author a skill", "new skill", "add a skill", "fix this skill", "sharpen this skill", "skill author".

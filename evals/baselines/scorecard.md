@@ -12,7 +12,7 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 | | |
 |---|---|
 | Recorded runs | 77 |
-| Distinct skills scored | 14 of 115 (12%) |
+| Distinct skills scored | 14 of 117 skills (12%) |
 | Auto-check pass rate | 771/859 (89.8%) |
 | Judged runs | 29 |
 | Judge score, self-issued | 85% across 17 runs |

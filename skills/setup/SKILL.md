@@ -1,10 +1,10 @@
 ---
 name: setup
-description: Turn an empty folder into a personalized governed Conversion Skills vault with a 10-minute first win, triggered by /setup, setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace.
+description: Turn an empty folder into a personalized governed Conversion Skills vault in under two minutes of machine work plus your answers, triggered by /setup, setup conversion skills, initialize my vault, get started, onboard me, build my conversion skills, first-time setup, or scaffold my workspace.
 ---
 
 # Conversion Skills Setup
-Turns an empty (or partial) folder into a personalized, governed Conversion Skills vault that delivers a 10-minute first win, then deepens over time.
+Turns an empty (or partial) folder into a personalized, governed Conversion Skills vault, then deepens over time. The machine work was timed once, on 2026-09-01, at 1m39s producing 35 files; the rest is however long you take to answer its questions.
 
 ## When to use
 - The vault is empty or missing its root `CLAUDE.md` and `_system/` and the user wants to get started.
