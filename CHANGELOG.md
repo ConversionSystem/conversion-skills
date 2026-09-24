@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-25 (the Guardrails sweep: a smaller problem than claimed, and a law that missed five skills)
+
+- **Rules that live only in Guardrails: 6, not 75.** The 2026-09-24 report counted 75 labelled guardrails whose keywords never appear in their skill's Process, and I offered to sweep them. A sharper probe asked whether a numbered step checks claims against sources. It first found 27. Reading their contracts showed my word list was too narrow: `seo-schema`, `lead-qualify`, `win-loss`, `crm-mining` and others do the check in their steps, in words like "fill fields from real content only" and "cite the deal id behind every fact". With a fuller vocabulary, 6 remain: four were judged in the last two batches and invented no metric, and two are tooling. Judged runs also show a Guardrails-only rule often holds when the request openly asks for the forbidden thing (`excalidraw` refused invented conversion rates). It fails when one of the skill's own steps pulls the other way (`stitch`, the YouTube thumbnail and scripting). No law is warranted, and none was made.
+- **The zero-baseline law missed five skills.** The YouTube batch replaced "SEED a first row (baseline = current = the user-confirmed number…)" in three skills, and gated it on those exact words. Five more carried the same rule in other words:
+  - `landing-page`, `newsletter` and `ads-landing`: "SEED the metric with a first row";
+  - `repurpose`: "SEED it with a first row";
+  - `wp-publish`: "…the user-confirmed count".
+
+  `landing-page`'s own example row seeded `0 | 0` for a page not yet live. Four now seed `unknown` at `inferred`, in their persist step as well as their Outputs. `wp-publish`, whose metric is a count of drafts the vault can see, seeds from that count or `unknown`.
+- **The gate failed open twice, both mine.** Its marker matched one wording only. The pattern that replaced it was first written without the raw-string prefix, so `\b` became a backspace and the pattern could match nothing. A planted cut that passed caught the second, which is what planted cuts are for. The marker is now a pattern that matches any seeding wording, and a retired-phrase check fails any skill that still says "baseline = current = the user-confirmed …". Proven on all three wordings and on the old sentence restored.
+
 ## 2026-09-25 (v2.0.0-alpha.12, the Creative group measured: the reply rule reaches the headings)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-creative-batch.md`.
