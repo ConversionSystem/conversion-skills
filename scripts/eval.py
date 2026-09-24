@@ -76,7 +76,7 @@ def _off_token_colours(text):
     return sorted(h for h in used if h not in tokens)
 
 AUTO_TYPES = {"min_links", "min_citations", "no_em_dash", "no_banned", "no_placeholders",
-              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger", "contrast_claims",
+              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger", "contrast_claims", "json_valid",
               "on_token_colours"}
 
 
@@ -161,6 +161,13 @@ def run_auto_check(check, text):
     if t == "on_token_colours":
         off = _off_token_colours(text)
         return (not off), ("all hex colours are in " + TOKEN_FILE) if not off else ("not in token file: " + ", ".join(off))
+    if t == "json_valid":
+        # A file a tool imports (an .excalidraw scene, a sources.json) has to parse, or nothing downstream can read it.
+        try:
+            json.loads(text)
+            return True, "parses as JSON"
+        except ValueError as e:
+            return False, f"does not parse: {e}"
     if t == "contrast_claims":
         checked, wrong = _contrast_claims(text)
         need = check.get("min_checked", 0)

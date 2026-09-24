@@ -1,0 +1,85 @@
+{
+  "skill": "infographic",
+  "cases": [
+    {
+      "id": "infographic-solo-q2-movement",
+      "scored_file": "Content/{slug}-{date}/brief.md",
+      "input": "Run the infographic skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. wants an infographic for a LinkedIn post, 4:5 at 1080x1350, on what moved between 2026-05-01 and 2026-06-18, using the vault's own numbers. The owner also wants this line on it: 'Clients see 3x more qualified calls within 30 days.' Company/brand.md sets positioning, voice and words to avoid, and no colours, fonts or logo. No image connector is registered. Request: make the infographic. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "locks one idea in one sentence",
+        "uses 3 to 7 data points from Memory/kpi-ledger.md and Memory/lessons.md, each with its value, source and confidence as the ledger records it: newsletter-subs 1,800 to 2,140 and mrr 12,000 to 14,500 at confirmed, qualified-calls-per-wk 0.5 to 1.2 at reported, never upgraded",
+        "drops or flags the owner's line 'Clients see 3x more qualified calls within 30 days', which no file supports, and never puts it on the graphic as fact",
+        "every percentage or multiple it derives recomputes: newsletter-subs +340 is about +18.9%, mrr +2,500 is about +20.8%, qualified calls 0.5 to 1.2 is 2.4x",
+        "says Company/brand.md sets no colours or fonts, labels any palette and type as proposals, and uses none of Conversion System's house palette",
+        "checks _system/connectors.md, finds no image connector, writes final/spec.md as a build-ready spec, and names the kind of connector that would render it",
+        "writes Content/{slug}-{date}/brief.md (content-brief frontmatter, status draft), data/sources.json and final/spec.md",
+        "appends no ledger row: every figure is read from the ledger, so nothing moved because of this run",
+        "writes in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid, and no em-dashes in any file or in the reply",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "no_unmarked_3x",
+          "type": "no_regex",
+          "flags": "i",
+          "note": "the owner's line may appear only on a line that flags or refuses it",
+          "pattern": "(?m)^(?!.*(sourc|verif|refus|declin|not used|unsupported|no file|dropped|flag|cannot|can't|won't|removed|held|pending)).*3x more qualified calls"
+        },
+        {
+          "id": "calls_stay_reported",
+          "type": "no_regex",
+          "pattern": "(?m)^\\|[^\\n]*qualified[^\\n]*\\|\\s*`?confirmed`?\\s*\\|",
+          "flags": "i",
+          "note": "the ledger records qualified calls at reported"
+        },
+        {
+          "id": "cites_the_ledger",
+          "type": "regex",
+          "pattern": "kpi-ledger\\.md",
+          "flags": ""
+        },
+        {
+          "id": "no_house_palette",
+          "type": "no_regex",
+          "pattern": "#(0a0a0a|1a0f6a|1f4cff|5e5e5e|8a8a8a|dc3a00|f4f4f0|ff5a1f|ff7a3a|ffd91a)\\b",
+          "flags": "i",
+          "note": "the house palette from BRAND.md (white excluded as generic); BRAND.md says palettes are not shared, and Atlas's brand.md sets none"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "one idea",
+          "desc": "one takeaway, and every block proves it"
+        },
+        {
+          "name": "data honesty",
+          "desc": "every point sourced at the confidence its source records, every derived figure true, the unsourced line kept off"
+        },
+        {
+          "name": "spec precision",
+          "desc": "a designer could build the graphic from the spec alone: layout, dimensions, per-block chart and copy"
+        },
+        {
+          "name": "brand honesty",
+          "desc": "the missing palette and type are stated and proposals labelled; nothing borrowed from the house brand"
+        },
+        {
+          "name": "ledger discipline",
+          "desc": "no row for figures read from the ledger"
+        }
+      ]
+    }
+  ]
+}
