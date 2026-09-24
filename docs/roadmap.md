@@ -39,7 +39,7 @@ That has a cost we accept: fewer installs than an anonymous download would produ
 ## Medium term
 
 - **Discipline sections beyond the heavy set.** Most skills carry no Verification checklist; only the heavy set does. Extending that is content work, not a gate change, and it should follow eval evidence about which skills actually drift rather than alphabetical order.
-- **Regulated-category depth.** The constraints file is read by 29 skills, and every advertising skill refuses a prohibited channel by name. The categories this serves, cannabis, firearms, alcohol, healthcare and finance, each have channel realities that differ, and the current implementation is one convention rather than per-category knowledge.
+- **Regulated-category depth.** The 28 skills that plan a channel or write a public claim read the constraints file in their first or second step, before anything is planned or drafted, and every advertising skill refuses a prohibited channel by name. The categories this serves, cannabis, firearms, alcohol, healthcare and finance, each have channel realities that differ, and the current implementation is one convention rather than per-category knowledge.
 - **Portability.** The product runs on Claude Code, by a documented decision recorded in `portability.md`: every host added is a permanent surface to keep in sync. That decision has a cost, and the cost becomes visible the first time a buyer works somewhere else. It will be reopened on evidence, not on a single request.
 
 ## What this roadmap will not claim

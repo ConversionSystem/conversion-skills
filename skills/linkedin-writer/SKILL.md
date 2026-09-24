@@ -22,7 +22,7 @@ Turn one source (an idea, a lesson, a result, or an offer) into a hook-first Lin
 - A slug for the topic and today's date for the output folder.
 
 ## Process
-1. Read Library/styles/brand-voice.md and load the voice rules. In the Agency profile, read the active client's voice from Clients/{slug}/ and write in that voice, never the agency's.
+1. Read Library/styles/brand-voice.md and load the voice rules. In the Agency profile, read the active client's voice from Clients/{slug}/ and write in that voice, never the agency's. Then, before anything is drafted, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A claim, term, or channel it prohibits is refused by name with its reason, never softened into something close. A restricted one carries its condition into the draft. If the file does not exist, say so and ask before drafting any public claim.
 2. Resolve the source. If it points at a lesson, read the line in Memory/lessons.md. If it cites a result or metric, read the matching row in Memory/kpi-ledger.md and use the exact numbers and source. If it names an offer, read Company/offers.md. Never invent a metric, a quote, or a claim.
 3. Read Company/icp.md to fix the reader: who they are, what they want, what they already tried.
 4. Pick one idea. One post carries one idea and one call to action. Cut everything that is not that idea.

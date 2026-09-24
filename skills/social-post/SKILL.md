@@ -24,7 +24,7 @@ Turn a single source into hook-first social post variants in the business's voic
 - Optional connectors registered in `_system/connectors.md` (e.g. analytics for follow-through rate). Never required.
 
 ## Process
-1. Confirm scope: which source, which platforms, and N variants per platform. If the user only gave a vague idea, restate it as a one-line angle and proceed.
+1. Confirm scope: which source, which platforms, and N variants per platform. If the user only gave a vague idea, restate it as a one-line angle and proceed. Then, before anything is drafted, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A claim, term, or channel it prohibits is refused by name with its reason, never softened into something close. A restricted one carries its condition into the draft. If the file does not exist, say so and ask before drafting any public claim.
 2. Load voice FIRST. Solo/Team: read `Library/styles/brand-voice.md` then `Company/brand.md`. Agency: read `Clients/{slug}/context/brand.md` for the ACTIVE client only and write in the CLIENT's voice. Pull audience cues from the relevant `icp.md` if present.
 3. Resolve the source into raw material:
    - Idea: use the angle as-is; do not embellish with facts.
