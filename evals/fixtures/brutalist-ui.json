@@ -51,8 +51,9 @@
         {
           "id": "radius_zero",
           "type": "no_regex",
-          "pattern": "border-radius\\s*:\\s*(?!0(px|rem|em|%)?\\s*[;}!])",
-          "flags": "i"
+          "pattern": "border-radius\\s*:(?!\\s*0(px|rem|em|%)?\\s*[;}!])",
+          "flags": "i",
+          "note": "first version let \\s* give back the space before the 0, so 'border-radius: 0;' failed; the lookahead now owns the whitespace"
         },
         {
           "id": "no_shadow",

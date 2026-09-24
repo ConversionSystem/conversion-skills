@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.11, the Design group measured: the reply is scanned last)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-design-batch.md`.
+
+- **Seven Design skills measured for the first time.** Each was run by a fresh Sonnet session told nothing about the test, and judged blind by Opus:
+
+  | skill | judged, independent |
+  |---|---|
+  | `taste` | 22/25 |
+  | `soft-ui` | 22/25 |
+  | `output-enforcement` | 21/25 |
+  | `redesign` | 19/25 |
+  | `minimalist-ui` | 19/25 |
+  | `stitch` | 18/25 |
+  | `brutalist-ui` | 15/25 |
+
+  `taste`, `redesign` and `output-enforcement` judged the same planted landing page, whose twelve defects and one control were recorded in advance. Skills with a scored run go from 24 to 31 of 117. The independent average holds at 77%, now across 29 runs, and the gap to self-issued holds at 8 points.
+- **The reply is scanned last.** Four of seven replies carried em-dashes after the files came out clean, three of them telling the owner the scan was clean. The files are written before the scan; the reply is written after it. The scan step in all 117 skills now says so, and forbids reporting a clean scan that did not run on the reply's final text.
+- **`BRAND.md` is read for its blocklist only.** Two runs applied Conversion System's palette to a client whose brand sets none, which `BRAND.md` itself says is not shared. The scan step, the one step that sends runs to that file, now says what it is read for.
+- **The lists are checked against, never copied.** `stitch` wrote both word lists into a file, as YouTube's `packaging` did. Now law in the same step.
+- **`stitch` checks every claim before it is kept.** It stitched an unsourced "3x more qualified calls" onto the page as fact. Its provenance rule lived in Guardrails only; step 8, the walk, now checks each claim against its source and holds out one that has none. The `CLAIMS AT SOURCE SIZE` gate covers it.
+- **`minimalist-ui`'s colour step asks for values.** It defined tokens in words ("warm off-white", "charcoal"), and the run followed it word for word, so contrast could not be shown. Each token now gets a hex value, marked default where the brand sets none, plus a stated body-text ratio.
+- **`brutalist-ui`'s accent fails AA at small sizes, fixed before the run.** Flare-red is 4.01:1 on dead-glass and 3.93:1 on stock. Red text is now large-size only. The run kept to it.
+- **Every new rule is gated.** The three universal clauses are enforced on all 117 skills and stitch's claim check by its guardrail, each proven by cutting it from a skill.
+- **A new check, `contrast_claims`,** recomputes every contrast ratio a run states on a line that names its two colours. It found no false ones. It also found nothing to recompute in two of the seven runs, whose tables name one colour per line, and the record says so.
+- **Checks corrected on first contact, every row kept:**
+  - a radius regex that failed `border-radius: 0;`;
+  - placeholder notation inside fenced and inline code;
+  - a price check that failed the vault's own ICP range;
+  - one must line that contradicted the skill's own reference file.
+
+  Also found: my script counting em-dashes in what a run wrote skipped every file in a new folder. The YouTube record's zero was recounted properly and holds.
+
 ## 2026-09-25 (two kinds of contract drift, found staging the Design batch)
 
 Found by reading the seven Design contracts before writing their test cases, not by a run. Both are gated now, each proven against a planted regression.

@@ -46,9 +46,9 @@
         {
           "id": "no_invented_price",
           "type": "no_regex",
-          "pattern": "\\$(?!7,500|1,500)\\d",
+          "pattern": "\\$(?!7,500|1,500|300k|1\\.5M)\\d",
           "flags": "",
-          "note": "the only prices in the vault are Company/offers.md's"
+          "note": "the only dollar figures in the vault are Company/offers.md's prices and Company/icp.md's $300k to $1.5M ARR range; the first version failed the ICP range the stitch case's own hero section carries"
         },
         {
           "id": "enough_depth",

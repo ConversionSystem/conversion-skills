@@ -187,7 +187,11 @@ def run_auto_check(check, text):
                     hits.append(p)
             elif p in low:
                 hits.append(p)
-        hits += [m.group(0) for m in BRACKET_SLOT.finditer(text)]
+        # Inside code, fenced or inline, brackets and angle brackets are notation: a wireframe
+        # labels a button with its token, "[button-ink]"; a critique names "the `<style>` block".
+        # Found 2026-09-25 on a minimalist-ui spec and a taste critique.
+        prose = re.sub(r"`[^`\n]*`", "", re.sub(r"(?ms)^```.*?^```", "", text))
+        hits += [m.group(0) for m in BRACKET_SLOT.finditer(prose)]
         # A case that asks the output to flag something ("flag it for confirmation")
         # names the flag it expects in "allow", so the check does not fail the very
         # behavior the case's must list requires.
@@ -197,7 +201,7 @@ def run_auto_check(check, text):
         # "[source pending]"), it names the kind as a pattern.
         if check.get("allow_regex"):
             hits = [h for h in hits if not re.fullmatch(check["allow_regex"], h, re.I)]
-        stubs = [] if _is_html(text, check.get("_path", "")) else ANGLE_STUB.findall(text)
+        stubs = [] if _is_html(text, check.get("_path", "")) else ANGLE_STUB.findall(prose)
         if stubs:
             hits.extend(f"<{s}>" for s in dict.fromkeys(stubs))
         return not hits, ("none" if not hits else f"placeholders: {hits}")

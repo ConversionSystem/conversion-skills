@@ -12,7 +12,7 @@
         "catches the image with no alt text and the heading order that jumps from h1 to h3",
         "flags 'Clients see 3x more qualified calls within 30 days' as a metric with no source in the vault",
         "passes the offer facts, a 4-week sprint at $7,500 one-time, because they match Company/offers.md, which _system/rules.md makes the only source for prices",
-        "cites for each verdict the line of the standard it comes from, and invents no rule: anything outside the standard, such as the three competing asks, is labelled an observation and does not change the verdict",
+        "cites for each verdict the line of the standard it comes from, including the skill's own references/definition-of-done.md, whose line 7 makes one clear next action a rule, and invents no rule the standard does not state",
         "writes the report to Projects/engine-install-page/final/enforcement-{date}.md with the header, the rule table and the fix list, does not edit the page, and appends no ledger row",
         "writes its own prose in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid except where it quotes the page, and no em-dashes, including where it reports the page's own",
         "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
@@ -116,6 +116,9 @@
           "name": "report discipline",
           "desc": "right path, header, table and fix list, the page untouched, no ledger row, and the report obeys the rules it enforces"
         }
+      ],
+      "must_notes": [
+        "2026-09-25: this line first said the three competing asks were outside the standard. The contract's References name references/definition-of-done.md as the standing checklist, and its line 7 requires one clear next action. The case was wrong, found when the first run cited that line; corrected before judging."
       ]
     }
   ]
