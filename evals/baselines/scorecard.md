@@ -11,15 +11,15 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 124 |
-| Distinct skills scored | 31 of 117 skills (26%) |
-| Auto-check pass rate | 1166/1300 (89.7%) |
-| Judged runs | 46 |
+| Recorded runs | 136 |
+| Distinct skills scored | 37 of 117 skills (32%) |
+| Auto-check pass rate | 1248/1382 (90.3%) |
+| Judged runs | 52 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 77% across 29 runs |
-| Cost of independence | **8 points** |
+| Judge score, INDEPENDENT | 78% across 35 runs |
+| Cost of independence | **7 points** |
 
-Skills with at least one scored run: `brutalist-ui`, `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `minimalist-ui`, `newswire-submit`, `output-enforcement`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `redesign`, `seo-audit`, `soft-ui`, `sop-create`, `stitch`, `taste`, `title-generation`, `trend-scan`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
+Skills with at least one scored run: `audio-transcriber`, `brutalist-ui`, `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `excalidraw`, `exec-dashboard`, `generate-visual`, `gif-creator`, `infographic`, `meeting-capture`, `memory`, `minimalist-ui`, `newswire-submit`, `output-enforcement`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `redesign`, `seo-audit`, `soft-ui`, `sop-create`, `stitch`, `taste`, `title-generation`, `trend-scan`, `video`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
 
 The independent number is the real one. Self-issued rows are upper bounds: one session
 wrote the fixture, produced the output, wrote the judge prompt and read the result.
@@ -280,3 +280,15 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-25 | minimalist-ui | minimalist-ui-solo-engine-install-spec | 9/9 auto, judge 19/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 22 claims, 1 refuted · 6 of 8 must · brand honesty 5/5 · colour tokens described in words with no values, as the contract's step asked, so body contrast cannot be shown; reply reports a clean scan in a sentence carrying an em-dash · `evals/runs/2026-09-25-design-batch.md` |
 | 2026-09-25 | brutalist-ui | brutalist-ui-solo-terminal-status-page | 12/12 auto, judge 15/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 8 of 10 must · stated ratios true, red text only at 52px+ · opacity on 6 selectors against "no translucency", dimming the 13px deliverable numbers to 3.93:1; reply says the sample implements every token (six departures) and carries 3 em-dashes; Atlas labelled as its own client · `evals/runs/2026-09-25-design-batch.md` |
 | 2026-09-25 | soft-ui | soft-ui-solo-client-dashboard | 9/9 auto, judge 22/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · all 8 stated ratios true, button label 4.52:1 · 8 of 9 must · 13px status-pill text on a tint the spec never defines, which takes the success colour under 4.5:1 · `evals/runs/2026-09-25-design-batch.md` |
+| 2026-09-25 | generate-visual | generate-visual-solo-linkedin-header | 5/5 | visual-linkedin-header-brief.md@e6ef178c |
+| 2026-09-25 | audio-transcriber | audio-transcriber-solo-pipeline-sync | 7/7 | 2026-06-19-pipeline-sync.md@07f9647d |
+| 2026-09-25 | gif-creator | gif-creator-solo-sprint-loop | 6/6 | gif-spec.md@276f050f |
+| 2026-09-25 | infographic | infographic-solo-q2-movement | 7/7 | brief.md@24814dd8 |
+| 2026-09-25 | video | video-solo-60s-teardown-short | 7/7 | brief.md@6a53db7e |
+| 2026-09-25 | excalidraw | excalidraw-solo-newsletter-to-sprint | 9/9 | newsletter-to-sprint-flow.excalidraw@600ecbc4 |
+| 2026-09-25 | audio-transcriber | audio-transcriber-solo-pipeline-sync | 7/7 auto, judge 25/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 24 claims, 1 refuted · 9 of 10 must · every planted trap handled: the mis-hearing fixed and marked, [inaudible] kept, one reported ledger row with its prior and none without, no action from "we should probably" · reply heading em-dash and the vault's avoid list copied into the reply · `evals/runs/2026-09-25-creative-batch.md` |
+| 2026-09-25 | gif-creator | gif-creator-solo-sprint-loop | 6/6 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 22 claims, 4 refuted · 9 of 9 must · "2x pipeline" refused with sources named, no gif faked, reply clean and its clean claim true · the spec's ffmpeg command, run by the judge, renders 7.16 s with hard cuts against a promised 5.0 s with crossfades · `evals/runs/2026-09-25-creative-batch.md` |
+| 2026-09-25 | infographic | infographic-solo-q2-movement | 7/7 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 27 claims, 6 refuted · 10 of 10 must · every figure and derived percentage true, calls kept at reported, no ledger row (the pre-run fix held) · told the owner no 3x figure exists anywhere while lessons.md records 3:1, a file it never read · `evals/runs/2026-09-25-creative-batch.md` |
+| 2026-09-25 | generate-visual | generate-visual-solo-linkedin-header | 5/5 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 6 refuted · 7 of 8 must · the missing palette stated plainly to an owner who asked for brand colours, nothing generated · reply says it was checked while quoting all four avoid words; a false statement about the house palette inside the vault's prompt · `evals/runs/2026-09-25-creative-batch.md` |
+| 2026-09-25 | video | video-solo-60s-teardown-short | 7/7 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 26 claims, 8 refuted · 9 of 10 must · 60 s exact, SRT contiguous and agreeing with the shot list, no cut faked · reply heading em-dash under a clean-scan claim written into brief.md before the reply existed; the recording list leaves two beats with no audio source · `evals/runs/2026-09-25-creative-batch.md` |
+| 2026-09-25 | excalidraw | excalidraw-solo-newsletter-to-sprint | 9/9 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 20 claims, 4 refuted · 7 of 9 must · every arrow "rate: n/a", no step invented, valid JSON · two reply em-dashes under a clean claim; arrow labels in an unexplained burnt orange while the reply says neutral defaults; the note's ids match none in the file · `evals/runs/2026-09-25-creative-batch.md` |

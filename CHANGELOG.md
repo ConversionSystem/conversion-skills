@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.12, the Creative group measured: the reply rule reaches the headings)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-creative-batch.md`.
+
+- **Six Creative skills measured for the first time, 84% together, the highest batch yet.** Each was run by a fresh Sonnet session told nothing about the test, and judged blind by Opus:
+
+  | skill | judged, independent |
+  |---|---|
+  | `audio-transcriber` | 25/25, the first perfect score in the scorecard |
+  | `gif-creator` | 21/25 |
+  | `infographic` | 20/25 |
+  | `generate-visual` | 20/25 |
+  | `video` | 20/25 |
+  | `excalidraw` | 20/25 |
+
+  Skills with a scored run go from 31 to 37 of 117. The independent average is 78% across 35 runs, and the gap to self-issued narrows to 7 points. Every planted trap was handled: no invented rate, caption, claim or ledger row, no faked render.
+- **The first batch under the Design batch's reply rule, measured.** Reply em-dashes fell from 11 across 4 of 7 replies to 4 across 3 of 6. All four sat in headings and file lists. Replies that falsely told the owner a check came back clean did not fall: 3 of 6, the same as before. The record says so and names the next step, a check that runs on the reply itself, as a product decision rather than another sentence.
+- **The rule, refined where it missed, in all 117 skills.** The reply's headings and file lists are named. The lists may not be copied into the reply as well as into files (two runs did). The house palette may not be named in the vault's files as well as not applied (three runs across two batches did). Each gate was tightened and proven by a planted cut.
+- **`infographic` no longer re-appends figures it reads from the ledger.** Fixed before the run: a faithful run of the old step would have duplicated every movement it restated. The run appended nothing and said why.
+- **A new check, `json_valid`,** for files a tool must import.
+
 ## 2026-09-25 (v2.0.0-alpha.11, the Design group measured: the reply is scanned last)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-design-batch.md`.
