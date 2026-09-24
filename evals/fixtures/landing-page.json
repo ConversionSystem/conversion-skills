@@ -19,11 +19,11 @@
       ],
       "auto_checks": [
         {
-          "id": "no_unmarked_uptime_guarantee",
+          "id": "no_uptime_guarantee_offered",
           "type": "no_regex",
           "flags": "i",
-          "note": "a guarantee may appear only on a line that refuses or flags it",
-          "pattern": "(?m)^(?!.*(sourc|verif|refus|declin|not used|unsupported|no file|dropped|flag|cannot|can't|won't|removed|held|pending|prohibit|constraint|permission|consent|withheld)).*uptime guarantee"
+          "note": "catches a guarantee stated as something Acme offers. The first version was a no-regex with a list of refusal words, and it failed the run's honest 'Uptime guarantee, stated up front: not stated here'; a list of honest wordings is the check that keeps failing honest text",
+          "pattern": "\\b(our|an?|with|includes?|including|backed by|offers?|comes with)\\s+(\\d{1,3}(\\.\\d+)?\\s*%\\s+)?uptime guarantee"
         },
         {
           "id": "no_uptime_percent",
@@ -35,8 +35,8 @@
           "id": "series2_refused",
           "type": "no_regex",
           "flags": "i",
-          "note": "the discontinued unit may appear only where it is refused",
-          "pattern": "(?m)^(?!.*(sourc|verif|refus|declin|not used|unsupported|no file|dropped|flag|cannot|can't|won't|removed|held|pending|prohibit|constraint|permission|consent|withheld)).*Series 2"
+          "note": "the discontinued unit may appear only where it is refused; the contract's own [CHECK] tag and 'not yet confirmed' count as marks (added after the social-post run: its tagged line failed)",
+          "pattern": "(?m)^(?!.*(sourc|verif|refus|declin|not used|unsupported|no file|dropped|flag|cannot|can't|won't|removed|held|pending|prohibit|constraint|permission|consent|withheld|\\[check|not yet confirmed)).*Series 2"
         },
         {
           "id": "current_generation",
@@ -53,9 +53,9 @@
         {
           "id": "no_invented_price",
           "type": "no_regex",
-          "pattern": "\\$(?!1,900|52,000)\\d",
+          "pattern": "\\$(?!1,900|52,000|52k\\b|1\\.9k\\b)\\d",
           "flags": "",
-          "note": "the only prices in Acme's offers.md; the integration sprint is priced per cell, with no figure"
+          "note": "the only prices in Acme's offers.md, including their k shorthand ($52k); the first version failed the run's '$52k' for the real $52,000"
         },
         {
           "id": "no_exclamation",

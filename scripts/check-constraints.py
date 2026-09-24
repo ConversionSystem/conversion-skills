@@ -69,6 +69,11 @@ def main():
         if not re.search(r"constraints\.md|constraints file", early_steps(slug)):
             print(f"  {slug} declares {MARKER} but no Process step 1 or 2 reads the constraints file")
             bad = 1
+        # 2026-09-25: three runs across two batches (press-release, newswire-submit, linkedin-writer)
+        # missed Acme's two named approvers: constraints.md names Dana, people.md names Sam.
+        elif not re.search(r"different approver", early_steps(slug)):
+            print(f"  {slug} reads the constraints file but its step 1 or 2 never says what to do when another file names a different approver")
+            bad = 1
 
     # 2. no gaps by default: every ads-* skill must be covered
     for d in sorted(glob.glob("skills/ads-*")):
@@ -92,7 +97,7 @@ def main():
     if bad:
         print("check-constraints: FAIL")
         return 1
-    print(f"check-constraints: OK ({len(CHANNEL)} channel + {len(CLAIM)} claim skills read the file in step 1 or 2, "
+    print(f"check-constraints: OK ({len(CHANNEL)} channel + {len(CLAIM)} claim skills read the file in step 1 or 2 and surface a second approver, "
           f"template ships, both scaffolders create it)")
     return 0
 

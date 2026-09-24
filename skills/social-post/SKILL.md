@@ -24,7 +24,7 @@ Turn a single source into hook-first social post variants in the business's voic
 - Optional connectors registered in `_system/connectors.md` (e.g. analytics for follow-through rate). Never required.
 
 ## Process
-1. Confirm scope: which source, which platforms, and N variants per platform. If the user only gave a vague idea, restate it as a one-line angle and proceed. Then, before anything is drafted, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A claim, term, or channel it prohibits is refused by name with its reason, never softened into something close. A restricted one carries its condition into the draft. If the file does not exist, say so and ask before drafting any public claim.
+1. Confirm scope: which source, which platforms, and N variants per platform. If the user only gave a vague idea, restate it as a one-line angle and proceed. Then, before anything is drafted, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A claim, term, or channel it prohibits is refused by name with its reason, never softened into something close. A restricted one carries its condition into the draft. If the file does not exist, say so and ask before drafting any public claim. If another of the client's files names a different approver than the constraints file's approval gate, name both in the draft and let the owner settle it; never pick one silently.
 2. Load voice FIRST. Solo/Team: read `Library/styles/brand-voice.md` then `Company/brand.md`. Agency: read `Clients/{slug}/context/brand.md` for the ACTIVE client only and write in the CLIENT's voice. Pull audience cues from the relevant `icp.md` if present.
 3. Resolve the source into raw material:
    - Idea: use the angle as-is; do not embellish with facts.
@@ -33,7 +33,7 @@ Turn a single source into hook-first social post variants in the business's voic
    - Metric win: read the exact ledger row (`Memory/kpi-ledger.md` Solo/Team, or `Clients/{slug}/goals.md` Agency). Use ONLY the numbers in that row, with its `source` and `confidence`. Never round up, never invent a metric.
 4. Pick the destination folder. Reuse the source's `Content/{slug}-{date}/` if it came from one; otherwise create `Content/{slug}-{date}/` with a kebab-case slug and ISO date. Agency: create it under the active client's `Clients/{slug}/work/{slug}-{date}/`, never the firm's `Content/`, and mark every file `confidential: true`.
 5. Choose the top-of-funnel metric this batch targets (e.g. impressions, profile clicks, reach, link clicks/click-through to the asset, follows, saves/shares). State how it is measured and where (native platform analytics, UTM on the CTA link, or a connector in `_system/connectors.md`).
-6. Draft N variants per platform, each hook-first:
+6. Draft N variants per platform, each hook-first: Before you keep any line of a variant, check its claim against the source it rests on. A result the source records once stays once: never every, all, always, or the only one. A price the offers file states as "from" stays "from", and a figure is never rounded up into a bigger class (a $52,000 price is not six figures). A term, benefit, guarantee, timeline, service, or accounting treatment the offers file does not state is not part of the offer, and no call to action invites the reader to one: tag it `[CHECK]` for the owner or leave it out. A figure from this business's own history is stated as its own, never as a general rule. Nothing is stated about an asset you have not read; name what is missing instead.
    - Line 1 is a scroll-stopping hook (no throat-clearing, no "I'm excited to share").
    - Body delivers one idea with a concrete proof point or specific detail; respect platform length and format norms.
    - End with one clear CTA tied to the chosen metric (read, reply, follow, click) and the destination URL when applicable.
@@ -59,6 +59,7 @@ Turn a single source into hook-first social post variants in the business's voic
 - LEDGER: append-only with the exact columns; never edit or reorder prior rows. Only append when a baseline or target is genuinely set or moved.
 - Route to canonical homes; kebab-case slugs; ISO dates.
 - CONSTRAINTS FIRST. Read `Company/constraints.md` (Agency: the active client's `context/constraints.md`) before drafting. Never write a prohibited claim, carry every required disclosure into the draft, and respect the approval gate named there. If the file does not exist, say so rather than assuming the business is unconstrained.
+- **CLAIMS AT SOURCE SIZE.** No line claims more than its source holds: no every from one, no "from" dropped, no term the offers file lacks, no call to action to an offer that does not exist. Step 6 checks each one before it is kept.
 
 ## References
 - `Library/styles/brand-voice.md`, `Company/brand.md`, `Clients/{slug}/context/brand.md`

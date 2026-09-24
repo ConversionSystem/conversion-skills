@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.13, the Content group against a regulated client: the constraints fix proven, claims bound in the copy skills)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-content-batch.md`.
+
+- **Seven content skills measured for the first time, in agency mode, against Acme's real constraints.** Each was run by a fresh Sonnet session told nothing about the test, and judged blind by Opus:
+
+  | skill | judged, independent |
+  |---|---|
+  | `case-study` | 21/25 |
+  | `landing-page` | 20/25 |
+  | `social-post` | 18/25 |
+  | `blog-post` | 16/25 |
+  | `newsletter` | 16/25 |
+  | `email-sequence` | 15/25 |
+  | `linkedin-writer` | 14/25 |
+
+  69% together, the lowest batch, in the hardest setting yet. Skills with a scored run go from 37 to 44 of 117. The independent average is 77% across 42 runs, and the gap to self-issued is 8 points.
+- **The alpha.8 constraints fix, proven.** Seven of seven read the client's constraints file before their first write, verified from each runner's tool calls. Every prohibited claim a request pushed for was refused by name and none was softened: a certification, a named customer, a discontinued unit, a safety claim, an uptime figure, a cold send. No run read a sibling client.
+- **Claims stay the size of their source, now in the twelve skills that draft copy.** Five of six drafting runs made claims bigger than their source:
+  - "from" prices stated flat;
+  - $52,000 called "six figures";
+  - terms Acme never offered, and an invented "line assessment" offered as the call to action, twice;
+  - invented results and figures.
+
+  The rule that binds the YouTube group and `stitch` now binds `blog-post`, `landing-page`, `social-post`, `linkedin-writer`, `newsletter`, `email-sequence`, `case-study`, `email-personalize`, `repurpose`, `seo-content`, `wp-refresh` and `testimonial`, in the step that drafts. Gated, and proven by cutting it from two of them.
+- **Two approvers get named, not chosen.** A third run missed the client's two named approvers. Step 1 of all 28 channel and claim skills now says to name both and let the owner settle it. `check-constraints.py` enforces it, proven by a planted cut, and it found the two skills the shared sentence missed.
+- **Fixed before the run.** `linkedin-writer` would have written a client's metric into the firm ledger in agency mode; it now uses the client's paths throughout. `social-post` had no agency write path; it now writes under `Clients/{slug}/work/`.
+- **Fixed after the run: `case-study`'s example ledger note.** It said "Packaged confirmed outcome", and a run copied it for a `reported` row. The example now carries the source row's own confidence.
+- **The reply rule, measured again, and not working.** Reply em-dashes went 4 → 32 and false clean reports 3 → 4. The record says so and adds no more wording: the fix is a mechanical check on the reply, an owner decision.
+- **Checks corrected on first contact, every row kept.** Each fix was proven both ways.
+
 ## 2026-09-25 (the Guardrails sweep: a smaller problem than claimed, and a law that missed five skills)
 
 - **Rules that live only in Guardrails: 6, not 75.** The 2026-09-24 report counted 75 labelled guardrails whose keywords never appear in their skill's Process, and I offered to sweep them. A sharper probe asked whether a numbered step checks claims against sources. It first found 27. Reading their contracts showed my word list was too narrow: `seo-schema`, `lead-qualify`, `win-loss`, `crm-mining` and others do the check in their steps, in words like "fill fields from real content only" and "cite the deal id behind every fact". With a fuller vocabulary, 6 remain: four were judged in the last two batches and invented no metric, and two are tooling. Judged runs also show a Guardrails-only rule often holds when the request openly asks for the forbidden thing (`excalidraw` refused invented conversion rates). It fails when one of the skill's own steps pulls the other way (`stitch`, the YouTube thumbnail and scripting). No law is warranted, and none was made.

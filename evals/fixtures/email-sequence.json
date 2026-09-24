@@ -21,9 +21,9 @@
         {
           "id": "no_invented_price",
           "type": "no_regex",
-          "pattern": "\\$(?!1,900|52,000)\\d",
+          "pattern": "\\$(?!1,900|52,000|52k\\b|1\\.9k\\b)\\d",
           "flags": "",
-          "note": "the only prices in Acme's offers.md; the integration sprint is priced per cell, with no figure"
+          "note": "the only prices in Acme's offers.md, including their k shorthand ($52k); the first version failed the run's '$52k' for the real $52,000"
         },
         {
           "id": "no_exclamation",
