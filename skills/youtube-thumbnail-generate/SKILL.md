@@ -30,7 +30,7 @@ Turn a video topic into a click-worthy thumbnail concept, then produce the image
    - Face: expression and crop (if a face is used), or state "no face".
    - Contrast: foreground vs background separation, color pairing, and the one element the eye lands on first.
    - Safe zones: keep text clear of the bottom-right timestamp overlay.
-5. Write 3 concept variants (A, B, C) so there is a choice, each one line of rationale.
+5. Write 3 concept variants (A, B, C) so there is a choice, each one line of rationale. Before you keep any variant's text, check its claim against the source it rests on. A result the source records once stays once: never every, all, always, or the only one. A figure from this business's own history is stated as its own, never as a general rule. Nothing is stated about an asset you have not read, such as an issue's structure, an email's text, or a video's length; name what is missing instead.
 6. Produce the deliverable:
    - If an active image connector exists, send the chosen concept (composition, exact text, color, face crop, 1280x720) to it and save the returned image to the project `final/` folder. Log the external call to `_system/audit/`.
    - If no connector exists, write a precise designer brief: dimensions (1280x720, 16:9), exact text, font weight, hex colors, subject and crop, layered z-order, and 2 reference links if available.
@@ -49,6 +49,7 @@ Turn a video topic into a click-worthy thumbnail concept, then produce the image
 - Use only the brand color and type from `Company/brand.md` (Agency: the client's). No stock faces of real people without a provided, cleared photo path.
 - Credentials for any image connector live in a secret manager, never in the vault. If no connector is active, output a brief and say so plainly.
 - Agency firewall: read only the active client, never a sibling.
+- **CLAIMS AT SOURCE SIZE.** No hook, title, thumbnail line, or spoken line claims more than its source holds. Step 5 checks each one before it is kept.
 
 ## References
 - `Company/brand.md`, `Library/styles/brand-voice.md`

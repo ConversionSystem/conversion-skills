@@ -26,7 +26,7 @@ Draft a set of titles for a video, post, or page, optimized for the click agains
 3. List 5 to 7 angles to attack the click from. Cover a spread, for example: the specific outcome, the named pain, the number or proof, the contrarian take, the curiosity gap, the "how to" direct, the status or identity hook. Note which angles fit the audience and which feel forced.
 4. Draft 10 to 14 title variants across those angles. Keep each inside the length budget. Use numbers over adjectives, verbs over nouns. Honor the brand voice and the avoid-words list. No clickbait the content cannot pay off.
 5. Tag every variant with its angle and a one-line read on who it pulls and what it risks.
-6. Score each on a 1 to 5 click pull and a 1 to 5 honesty-to-content. Drop anything that scores high on pull but low on honesty.
+6. Score each on a 1 to 5 click pull and a 1 to 5 honesty-to-content. Drop anything that scores high on pull but low on honesty. Before you keep any variant, check its claim against the source it rests on. A result the source records once stays once: never every, all, always, or the only one. A figure from this business's own history is stated as its own, never as a general rule. Nothing is stated about an asset you have not read, such as an issue's structure, an email's text, or a video's length; name what is missing instead. Score honesty against that source, not against the pull.
 7. Pick one to test first. Say why it wins for this audience on this surface, and name the runner-up to test against it.
 8. Write the file. For Solo or Team, write to `Content/{slug}-{date}/final/titles.md` when the piece lives in `Content/`, or to `Projects/{slug}/final/titles.md` when it lives in `Projects/`. For an agency client, write to `Clients/{slug}/work/{project}/final/titles.md` with `confidential: true` in the frontmatter.
 9. If this title replaces a live one and you have a click-rate baseline, append one row to `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) recording the metric, baseline, and target. Never edit a prior row.
@@ -42,6 +42,7 @@ Draft a set of titles for a video, post, or page, optimized for the click agains
 - Voice comes from `Library/styles/brand-voice.md` (the client's voice for an agency client). Honor the avoid-words list.
 - Agency firewall: read only the active client. Never read a sibling client's folder. Client outputs carry `confidential: true`.
 - Provenance: cite where the audience read came from. When a metric moves because a title changed, append a ledger row, never overwrite one.
+- **CLAIMS AT SOURCE SIZE.** No hook, title, thumbnail line, or spoken line claims more than its source holds. Step 6 checks each one before it is kept.
 
 ## References
 - `Company/icp.md` and `Library/styles/brand-voice.md` (Solo or Team)

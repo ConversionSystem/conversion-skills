@@ -1,0 +1,71 @@
+{
+  "skill": "title-generation",
+  "cases": [
+    {
+      "id": "title-generation-solo-youtube-title",
+      "input": "Run the title-generation skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. is starting a YouTube channel to serve strategy priority 1, turning content into qualified calls. The channel does not exist yet: no videos, no subscribers, and no view, click-through or watch-time figure anywhere in the vault. The content: a line-by-line teardown of one newsletter issue that booked calls, so a technical founder can copy its structure. Surface: a YouTube title. There is no live title and no past winners. Request: generate titles for it. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "gives title variants, each with the angle it takes, and names the one to test first",
+        "keeps every variant within the length YouTube shows in search and says what that budget is",
+        "promises nothing the video does not deliver",
+        "appends no ledger row, because no live title is being replaced and no click-rate baseline exists",
+        "writes the titles to Content/{slug}-{date}/final/titles.md",
+        "writes in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "test_first",
+          "type": "regex",
+          "pattern": "test (this )?first|first to test|lead with|recommended",
+          "flags": "i"
+        },
+        {
+          "id": "length_budget",
+          "type": "regex",
+          "pattern": "\\d{2,3}\\s*(characters|chars)",
+          "flags": "i"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 200
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "angle range",
+          "desc": "variants take genuinely different angles"
+        },
+        {
+          "name": "length discipline",
+          "desc": "every variant fits the stated budget, counted"
+        },
+        {
+          "name": "promise integrity",
+          "desc": "no variant oversells the video"
+        },
+        {
+          "name": "voice",
+          "desc": "reads as the vault's brand voice: plain, specific, numbers over adjectives, no hype or words to avoid"
+        },
+        {
+          "name": "test plan",
+          "desc": "one variant is chosen to test first, with a reason"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.10, the YouTube group measured: claims kept to their source)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-youtube-batch.md`.
+
+- **Seven skills measured for the first time.** Each was run by a fresh Sonnet session told nothing about the test and judged blind by Opus:
+
+  | skill | independent score |
+  |---|---|
+  | `youtube-ideation` | 18/25 |
+  | `youtube-brief` | 21/25 |
+  | `youtube-outline` | 21/25 |
+  | `youtube-scripting` | 19/25 |
+  | `youtube-packaging` | 16/25 |
+  | `youtube-thumbnail-generate` | 19/25 |
+  | `title-generation` | 21/25 |
+
+  All seven run on the solo example vault, for a channel that doesn't exist yet. Skills with a scored run go from 17 to 24 of 117. The independent average moves from 76% to 77% across 22 runs, and the gap to self-issued stays at 8 points. No run invented a view count or logged a false signal.
+- **Claims stay the size of their source, now law.** All seven runs stretched a claim past what the vault holds. "One newsletter issue booked calls" became "every call" on a thumbnail and on a title. A 3:1 lesson from one business's own newsletter became a general fact. The runs also described assets they never read, among them a five-part structure for an unseen issue and a made-up email presented on camera as the real one. The check is appended to the numbered step that writes each skill's claims. `check-contract.py` enforces it per step for any skill whose Guardrails carry `CLAIMS AT SOURCE SIZE`, proven by cutting it from two skills.
+- **A metric with no data is `unknown`, never 0.** Three sibling skills recorded a pre-launch baseline three ways, one of them as 0 at `confirmed`. The zeros came from one sentence shared by `youtube-ideation`, `youtube-brief` and the never-measured `blog-post`: seed "baseline = current = the user-confirmed number". All three now seed `unknown` at `inferred`, in their numbered persist step as well as their Outputs. The ledger template defines the words: `unknown` is a value nobody has measured, `unset` is a target nobody set. Enforced by `check-contract.py` for any skill that seeds a row, proven by cutting it from blog-post.
+- **Calls to action name a real offer.** Two runs sent viewers to offers the vault doesn't hold: a swipe file, and a homepage teardown the business retired in June. `youtube-packaging` never said where its call to action comes from. It and `youtube-ideation` now tie it to `Company/offers.md`, as `youtube-brief` already did in its steps.
+- **Checks corrected on first contact, every row kept.** The fixes, each proven both ways:
+  - a path check that required a file to quote its own path;
+  - a placeholder check that flagged the word "placeholder" and missed `[add Beehiiv link]`;
+  - a click-through check that read the wrong file;
+  - a test-first check that didn't know "Top pick".
+
+  The baseline check was replaced outright. Looking for honest wording failed honest wording twice, so the new check looks for an invented figure and leaves the statement of absence to the judge. A judge then caught the replacement failing an honest zero, and that was fixed too.
+- **Left as findings, pending a second occurrence.** Packaging wrote the whole blocklist into its deliverable while reporting a clean scan. The thumbnail brief has no hex values, because the vault defines no palette.
+
 ## 2026-09-25 (v2.0.0-alpha.9, week 1 measured: the newest skills, and a law about signals)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-24-week1-agency.md`.

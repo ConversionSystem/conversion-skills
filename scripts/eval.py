@@ -39,7 +39,14 @@ def _banned_from_brand(path="BRAND.md"):
 BANNED = _banned_from_brand()
 
 PLACEHOLDERS = ["tbd", "todo", "[check]", "lorem ipsum", "xxxx", "[your ", "[insert", "[company name]",
-                "[name]", "placeholder", "fixme"]
+                "[name]", "[placeholder", "{placeholder", "placeholder text", "fixme"]
+# An unfilled slot is a bracketed lowercase phrase that is not a markdown link or a
+# checkbox: "[add Beehiiv link]", "[newsletter signup link]". The fixed list above only
+# knew a few wordings and let those through, while flagging the bare word "placeholder"
+# in an honest sentence ("use a bold sans-serif as a placeholder until the owner sets
+# one"). Both found in the 2026-09-25 YouTube batch.
+# no commas inside: a YAML tag list like [content, youtube, brief] is data, not a slot
+BRACKET_SLOT = re.compile(r"\[(?!x\]|\s\])[a-z][A-Za-z0-9 .'/-]{1,40}\](?!\()")
 
 # Angle-bracket stubs (<figure>, <note>, <your name>) are the same defect as [insert] and were
 # missed until a judged run shipped an unfilled <figure>. Tag names are useless for telling a stub
@@ -133,6 +140,12 @@ def run_auto_check(check, text):
                     hits.append(p)
             elif p in low:
                 hits.append(p)
+        hits += [m.group(0) for m in BRACKET_SLOT.finditer(text)]
+        # A case that asks the output to flag something ("flag it for confirmation")
+        # names the flag it expects in "allow", so the check does not fail the very
+        # behavior the case's must list requires.
+        allowed = {a.lower() for a in check.get("allow", [])}
+        hits = [h for h in hits if h.lower() not in allowed]
         stubs = [] if _is_html(text, check.get("_path", "")) else ANGLE_STUB.findall(text)
         if stubs:
             hits.extend(f"<{s}>" for s in dict.fromkeys(stubs))

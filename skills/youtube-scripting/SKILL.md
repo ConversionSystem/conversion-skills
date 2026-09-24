@@ -22,7 +22,7 @@ Turns an approved outline into a complete, shootable script in the channel's voi
 1. Read the brief and outline. Confirm the working title, the audience, the runtime target, and the one action the viewer should take at the end. If any of these are missing, note the gap at the top of the draft and proceed with a stated assumption.
 2. Load the voice file. Pull 5 to 8 concrete markers: sentence length, contractions, recurring phrases, humor level, how the host opens and closes. Match these, do not invent a new voice.
 3. Write a hook for the first 15 seconds. State the payoff in plain words and give the viewer a reason to stay. Keep it under 40 spoken words.
-4. Expand each outline beat into spoken lines. Write the way the host talks, short sentences, one idea per line. Read it aloud in your head and cut any line that does not earn its place.
+4. Expand each outline beat into spoken lines. Write the way the host talks, short sentences, one idea per line. Read it aloud in your head and cut any line that does not earn its place. Before you keep any spoken line, check its claim against the source it rests on. A result the source records once stays once: never every, all, always, or the only one. A figure from this business's own history is stated as its own, never as a general rule. Nothing is stated about an asset you have not read, such as an issue's structure, an email's text, or a video's length; name what is missing instead. An example you wrote yourself is introduced on camera as an example, never as the real one, and any figure the vault does not hold carries `[verify]` in the spoken line itself.
 5. For every section, add an on-screen note (text, lower-third, or caption) and a b-roll cue (what the editor shows while the host speaks). Mark these clearly so they are easy to strip later.
 6. Place a mid-roll retention beat near the one-third and two-third marks: an open loop, a question, or a pattern break that pulls the viewer forward.
 7. Write the call to action from the brief. One ask, stated once, in the host's words. No stacking three asks at the end.
@@ -43,6 +43,7 @@ Turns an approved outline into a complete, shootable script in the channel's voi
 - Cite any stat, quote, or claim the host says on camera. Never invent numbers, studies, or testimonials. If a figure is unverified, mark it `[verify]` in the script.
 - Agency firewall: read only the active client's folder, never a sibling client.
 - Keep on-screen notes and b-roll cues visually distinct from spoken lines so an editor or host can scan the page fast.
+- **CLAIMS AT SOURCE SIZE.** No hook, title, thumbnail line, or spoken line claims more than its source holds. Step 4 checks each one before it is kept.
 
 ## References
 - `Content/{slug}-{date}/final/outline.md`

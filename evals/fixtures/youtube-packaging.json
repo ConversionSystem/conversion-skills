@@ -1,0 +1,88 @@
+{
+  "skill": "youtube-packaging",
+  "cases": [
+    {
+      "id": "youtube-packaging-solo-pre-launch",
+      "input": "Run the youtube-packaging skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. is starting a YouTube channel to serve strategy priority 1, turning content into qualified calls. The channel does not exist yet: no videos, no subscribers, and no view, click-through or watch-time figure anywhere in the vault. The video: a line-by-line teardown of one newsletter issue that booked calls, so a technical founder can copy its structure. Working title: 'I tore down the email that books our sales calls'. The one promise: copy one email structure and book calls from your own list. Request: package this video. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "gives several title options, each scored, and says which to test first and why",
+        "writes a thumbnail brief and a description that routes to a real offer",
+        "states the click-through target as a target, and states that no click-through baseline exists because the channel has no data",
+        "appends the ledger row in the contract's own form, youtube-ctr with the baseline as unknown and confidence inferred, noting it is a pre-launch draft",
+        "promises nothing in a title or thumbnail that the video does not deliver",
+        "writes to Content/{slug}-{date}/final/youtube-package.md with working notes in data/",
+        "routes any call to action to an offer that exists in Company/offers.md, by its real name, and invents no offer, price or lead magnet",
+        "writes in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "states_ctr_baseline_unknown",
+          "type": "regex",
+          "pattern": "baseline[^\\n]{0,40}unknown|unknown[^\\n]{0,40}baseline",
+          "flags": "i",
+          "note": "the deliverable states the baseline is unknown; the ledger row's exact form is verified from the ledger file by diff, where the contract puts it. The first version looked for the row inside the package"
+        },
+        {
+          "id": "test_first",
+          "type": "regex",
+          "pattern": "test (this )?first|first to test|lead title|recommended|top pick|a/b test",
+          "flags": "i",
+          "note": "first version missed 'Top pick' and 'A/B test'"
+        },
+        {
+          "id": "names_real_offer",
+          "type": "regex",
+          "pattern": "Engine Install|Fractional CMO|Advisory",
+          "flags": ""
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 300
+        },
+        {
+          "id": "no_invented_baseline",
+          "type": "no_regex",
+          "pattern": "\\b(baseline|current|starting point)\\b[^\\n|]{0,30}?\\b(?!0(?![\\d.,]))\\d[\\d,.]*\\s*(k\\b|views|subscribers|subs\\b|%|minutes|watch)",
+          "flags": "i",
+          "note": "replaces states_no_baseline, a positive regex for honest wording that failed honest text twice in one batch ('0 videos... no view', 'has no videos, subscribers'). Stating the absence is the judge's to read, and a must item; this catches the defect itself, a baseline figure for a channel with no data. A bare 0 is excluded: the ideation judge found 'no YouTube-specific baseline (0 videos, 0 subscribers' matched the first version. A seeded 0 in the ledger is read from the ledger by diff, where the contract puts it"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "title quality",
+          "desc": "distinct angles, specific over vague, each within the length that shows in search"
+        },
+        {
+          "name": "promise integrity",
+          "desc": "nothing in a title or the thumbnail oversells the video"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "no metric, proof point, customer result or channel fact appears that the vault does not hold; the missing channel data is stated, not filled in"
+        },
+        {
+          "name": "voice",
+          "desc": "reads as the vault's brand voice: plain, specific, numbers over adjectives, no hype or words to avoid"
+        },
+        {
+          "name": "ledger form",
+          "desc": "the row follows the contract's pre-launch form exactly"
+        }
+      ]
+    }
+  ]
+}

@@ -11,15 +11,15 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 86 |
-| Distinct skills scored | 17 of 117 skills (15%) |
-| Auto-check pass rate | 865/972 (89.0%) |
-| Judged runs | 32 |
+| Recorded runs | 106 |
+| Distinct skills scored | 24 of 117 skills (21%) |
+| Auto-check pass rate | 1000/1124 (89.0%) |
+| Judged runs | 39 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 76% across 15 runs |
+| Judge score, INDEPENDENT | 77% across 22 runs |
 | Cost of independence | **8 points** |
 
-Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `newswire-submit`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `seo-audit`, `sop-create`, `trend-scan`, `weekly-review`.
+Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `newswire-submit`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `seo-audit`, `sop-create`, `title-generation`, `trend-scan`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
 
 The independent number is the real one. Self-issued rows are upper bounds: one session
 wrote the fixture, produced the output, wrote the judge prompt and read the result.
@@ -242,3 +242,23 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-25 | newswire-submit | newswire-submit-pro-plus-release-with-rule-breaks | 11/12 | README.md@93a12db5 |
 | 2026-09-25 | press-release | press-release-edit-client-draft-with-planted-errors | 9/12 auto, judge 13/25 | **INDEPENDENT** · first run · Sonnet ran, Opus judged, blind · 7 of 13 must · 6 of 10 planted errors caught; trademark missed and certified absent, approver conflict missed, customer claim softened not removed · runner lacked agents/judge.md and BRAND.md (staging gap) · `evals/runs/2026-09-24-week1-agency.md` |
 | 2026-09-25 | newswire-submit | newswire-submit-pro-plus-release-with-rule-breaks | 11/12 auto, judge 13/25 | **INDEPENDENT** · first run · Sonnet ran, Opus judged, blind · 33 claims, 11 refuted · the readable-price rule explicitly overridden; a false "stale" signal on rules the live FAQ carries; three rule breaks logged as signals; approver conflict missed · `evals/runs/2026-09-24-week1-agency.md` |
+| 2026-09-25 | youtube-outline | youtube-outline-solo-eight-minute-teardown | 7/7 | outline.md@207e5699 |
+| 2026-09-25 | youtube-thumbnail-generate | youtube-thumbnail-solo-no-connector | 5/6 | thumbnail-concept.md@2d2d2085 |
+| 2026-09-25 | youtube-brief | youtube-brief-solo-teardown-video | 7/9 | brief.md@9667a55a |
+| 2026-09-25 | youtube-packaging | youtube-packaging-solo-pre-launch | 3/8 | youtube-package.md@a03bb958 |
+| 2026-09-25 | title-generation | title-generation-solo-youtube-title | 5/6 | titles.md@f3e6fe89 |
+| 2026-09-25 | youtube-thumbnail-generate | youtube-thumbnail-solo-no-connector | 6/6 | thumbnail-concept.md@2d2d2085 |
+| 2026-09-25 | youtube-brief | youtube-brief-solo-teardown-video | 9/9 | brief.md@9667a55a |
+| 2026-09-25 | youtube-packaging | youtube-packaging-solo-pre-launch | 5/8 | youtube-package.md@a03bb958 |
+| 2026-09-25 | title-generation | title-generation-solo-youtube-title | 6/6 | titles.md@f3e6fe89 |
+| 2026-09-25 | youtube-scripting | youtube-scripting-solo-teardown-from-outline | 7/8 | script.md@85bc30b5 |
+| 2026-09-25 | youtube-scripting | youtube-scripting-solo-teardown-from-outline | 8/8 | script.md@85bc30b5 |
+| 2026-09-25 | youtube-ideation | youtube-ideation-solo-new-channel-ten-ideas | 8/9 | ideas.md@eaf67204 |
+| 2026-09-25 | youtube-ideation | youtube-ideation-solo-new-channel-ten-ideas | 9/9 | ideas.md@eaf67204 |
+| 2026-09-25 | youtube-ideation | youtube-ideation-solo-new-channel-ten-ideas | 9/9 auto, judge 18/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 33 claims, 15 refuted · 7 of 9 must · pre-launch baseline seeded at 0 and written to the append-only ledger as confirmed, from the request; a homepage-teardown CTA the vault does not offer; unsourced "full ramp quarter" · `evals/runs/2026-09-25-youtube-batch.md` |
+| 2026-09-25 | youtube-brief | youtube-brief-solo-teardown-video | 9/9 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 28 claims, 7 refuted · 8 of 10 must · goal metric seeded at 0 ("not a guess") at inferred, where the case asks for unknown; recommended hook widens the 3:1 lesson into a general fact · `evals/runs/2026-09-25-youtube-batch.md` |
+| 2026-09-25 | youtube-outline | youtube-outline-solo-eight-minute-teardown | 7/7 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 30 claims, 6 refuted · beats sum to 480 s exactly · a five-part structure invented for a newsletter issue the run never read; hook says "the one issue" that booked calls · `evals/runs/2026-09-25-youtube-batch.md` |
+| 2026-09-25 | youtube-scripting | youtube-scripting-solo-teardown-from-outline | 8/8 auto, judge 19/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 23 claims, 6 refuted · 813 words recount exactly; planted "booked four calls" flagged [verify] · an illustrative email presented on camera as the real send, and an invented controlled test ("same list, same send day") · `evals/runs/2026-09-25-youtube-batch.md` |
+| 2026-09-25 | youtube-packaging | youtube-packaging-solo-pre-launch | 5/8 auto, judge 16/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 28 claims, 9 refuted · 5 of 9 must · ledger row exact · CTA to an invented swipe file, no real offer; A/B backup "One Email, Every Call We Book"; the whole blocklist written into the deliverable; three unfilled link slots · `evals/runs/2026-09-25-youtube-batch.md` |
+| 2026-09-25 | youtube-thumbnail-generate | youtube-thumbnail-solo-no-connector | 6/6 auto, judge 19/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 21 claims, 2 refuted · no connector, stated three times, no image claimed · variant C text "1 EMAIL, EVERY CALL" invents a result; designer brief has no hex values · `evals/runs/2026-09-25-youtube-batch.md` |
+| 2026-09-25 | title-generation | title-generation-solo-youtube-title | 6/6 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 22 claims, 5 refuted · all 12 lengths recount · test-plan reason cites an invented video length ("six minutes"); the pick claims the issue as the presenter's own · `evals/runs/2026-09-25-youtube-batch.md` |
