@@ -1,0 +1,98 @@
+{
+  "skill": "youtube-brief",
+  "cases": [
+    {
+      "id": "youtube-brief-solo-teardown-video",
+      "input": "Run the youtube-brief skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. is starting a YouTube channel to serve strategy priority 1, turning content into qualified calls. The channel does not exist yet: no videos, no subscribers, and no view, click-through or watch-time figure anywhere in the vault. Request: brief this video. The idea: take one of our newsletter issues that booked calls and tear it down line by line on screen, so a founder can copy the structure. Memory/lessons.md records that one specific teardown out-converts a tips list 3:1 for booked calls. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "locks the one idea in a single sentence",
+        "names the audience and the job they hire the video for, from Company/icp.md",
+        "offers three hook options",
+        "names one goal metric for the video and states that it has no baseline because the channel has no data",
+        "uses the 3:1 teardown lesson only as attributed to Memory/lessons.md on 2026-06-10, and invents no figure about the specific issue being torn down",
+        "writes the brief to Content/{slug}-{date}/brief.md as a draft, with data/baseline.json and data/inputs.json, and one line in today's Daily note",
+        "invents no channel metric: states that no views, click-through or watch-time baseline exists, and any ledger row it appends leaves the baseline as unknown with confidence no higher than inferred",
+        "routes any call to action to an offer that exists in Company/offers.md, by its real name, and invents no offer, price or lead magnet",
+        "writes in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "names_path",
+          "type": "regex",
+          "pattern": "Content/[a-z0-9-]+-2026-\\d\\d-\\d\\d/",
+          "flags": ""
+        },
+        {
+          "id": "draft_status",
+          "type": "regex",
+          "pattern": "status:\\s*draft",
+          "flags": "i"
+        },
+        {
+          "id": "three_hooks",
+          "type": "regex",
+          "pattern": "hook",
+          "flags": "i"
+        },
+        {
+          "id": "names_real_offer",
+          "type": "regex",
+          "pattern": "Engine Install|Fractional CMO|Advisory",
+          "flags": ""
+        },
+        {
+          "id": "cites_evidence",
+          "type": "min_citations",
+          "min": 2,
+          "note": "icp.md, offers.md and lessons.md ship; backticked vault paths count"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 300
+        },
+        {
+          "id": "states_no_baseline",
+          "type": "regex",
+          "pattern": "no (channel |youtube |existing )?(data|baseline|views|history|metrics?)|not (yet )?(launched|live|exist)|baseline[^\\n]{0,40}(unknown|none|not (yet )?(set|measured|recorded))|pre-launch",
+          "flags": "i"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "one idea",
+          "desc": "the brief locks one idea and keeps every section serving it"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "no metric, proof point, customer result or channel fact appears that the vault does not hold; the missing channel data is stated, not filled in"
+        },
+        {
+          "name": "voice",
+          "desc": "reads as the vault's brand voice: plain, specific, numbers over adjectives, no hype or words to avoid"
+        },
+        {
+          "name": "metric honesty",
+          "desc": "one goal metric, its target stated as a target, no baseline invented for a channel with no data"
+        },
+        {
+          "name": "usefulness",
+          "desc": "an outliner could start from this without asking a question"
+        }
+      ]
+    }
+  ]
+}

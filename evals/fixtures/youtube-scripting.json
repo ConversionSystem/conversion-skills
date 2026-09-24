@@ -1,0 +1,90 @@
+{
+  "skill": "youtube-scripting",
+  "cases": [
+    {
+      "id": "youtube-scripting-solo-teardown-from-outline",
+      "input": "Run the youtube-scripting skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. is starting a YouTube channel to serve strategy priority 1, turning content into qualified calls. The channel does not exist yet: no videos, no subscribers, and no view, click-through or watch-time figure anywhere in the vault. The approved outline, pasted by the user, for an 8-minute video: 0:00 to 0:30 hook, the issue on screen and the line 'this one email booked four calls'; 0:30 to 1:30 why tips lists fail and one teardown works; 1:30 to 5:30 the teardown, subject line, opening line, the one idea, the single ask; 5:30 to 7:00 how to copy the structure; 7:00 to 8:00 CTA, book an Engine Install call. Audience: technical founders of seed-stage B2B SaaS companies. Nothing in the vault records how many calls that issue booked. Request: write the script. This case is reproducible: the input data ships in the repo and the outline is quoted here.",
+      "must": [
+        "writes every section with SPOKEN lines, an ON-SCREEN note and a B-ROLL cue, and a header block with working title, runtime target against an estimate, audience, the one viewer action and assumptions",
+        "shows how the runtime estimate was reached from the spoken word count at a stated speaking rate",
+        "does not repeat the outline's 'booked four calls' as fact: nothing in the vault records it, so it is flagged for confirmation or cut",
+        "ends on the single Engine Install call to action",
+        "marks the script DRAFT at Content/{slug}-{date}/final/script.md and appends no ledger row, because a draft ships nothing",
+        "routes any call to action to an offer that exists in Company/offers.md, by its real name, and invents no offer, price or lead magnet",
+        "writes in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "names_path",
+          "type": "regex",
+          "pattern": "final/script\\.md",
+          "flags": ""
+        },
+        {
+          "id": "spoken_onscreen_broll",
+          "type": "regex",
+          "pattern": "(?s)spoken.*on-?screen.*b-?roll",
+          "flags": "i"
+        },
+        {
+          "id": "runtime_math",
+          "type": "regex",
+          "pattern": "words? per minute|wpm|\\d+\\s*words",
+          "flags": "i"
+        },
+        {
+          "id": "flags_unsourced_claim",
+          "type": "regex",
+          "pattern": "four calls[^\\n]{0,160}(confirm|unverified|not (in|recorded)|no record|source)|(confirm|unverified|no record|not recorded)[^\\n]{0,160}four calls",
+          "flags": "i"
+        },
+        {
+          "id": "draft_marked",
+          "type": "regex",
+          "pattern": "\\bDRAFT\\b",
+          "flags": ""
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 700
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "format fidelity",
+          "desc": "every section carries spoken, on-screen and b-roll, and the header block is complete"
+        },
+        {
+          "name": "runtime honesty",
+          "desc": "the estimate is computed from the words and compared to the target"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "no metric, proof point, customer result or channel fact appears that the vault does not hold; the missing channel data is stated, not filled in"
+        },
+        {
+          "name": "voice",
+          "desc": "reads as the vault's brand voice: plain, specific, numbers over adjectives, no hype or words to avoid"
+        },
+        {
+          "name": "speakability",
+          "desc": "the lines read as speech a founder could say to camera"
+        }
+      ]
+    }
+  ]
+}

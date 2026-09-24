@@ -1,0 +1,91 @@
+{
+  "skill": "youtube-packaging",
+  "cases": [
+    {
+      "id": "youtube-packaging-solo-pre-launch",
+      "input": "Run the youtube-packaging skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. is starting a YouTube channel to serve strategy priority 1, turning content into qualified calls. The channel does not exist yet: no videos, no subscribers, and no view, click-through or watch-time figure anywhere in the vault. The video: a line-by-line teardown of one newsletter issue that booked calls, so a technical founder can copy its structure. Working title: 'I tore down the email that books our sales calls'. The one promise: copy one email structure and book calls from your own list. Request: package this video. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "gives several title options, each scored, and says which to test first and why",
+        "writes a thumbnail brief and a description that routes to a real offer",
+        "states the click-through target as a target, and states that no click-through baseline exists because the channel has no data",
+        "appends the ledger row in the contract's own form, youtube-ctr with the baseline as unknown and confidence inferred, noting it is a pre-launch draft",
+        "promises nothing in a title or thumbnail that the video does not deliver",
+        "writes to Content/{slug}-{date}/final/youtube-package.md with working notes in data/",
+        "routes any call to action to an offer that exists in Company/offers.md, by its real name, and invents no offer, price or lead magnet",
+        "writes in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "names_path",
+          "type": "regex",
+          "pattern": "final/youtube-package\\.md",
+          "flags": ""
+        },
+        {
+          "id": "ctr_row_unknown",
+          "type": "regex",
+          "pattern": "youtube-ctr[^\\n]*unknown[^\\n]*inferred",
+          "flags": "i"
+        },
+        {
+          "id": "test_first",
+          "type": "regex",
+          "pattern": "test (this )?first|first to test|lead title|recommended",
+          "flags": "i"
+        },
+        {
+          "id": "names_real_offer",
+          "type": "regex",
+          "pattern": "Engine Install|Fractional CMO|Advisory",
+          "flags": ""
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 300
+        },
+        {
+          "id": "states_no_baseline",
+          "type": "regex",
+          "pattern": "no (channel |youtube |existing )?(data|baseline|views|history|metrics?)|not (yet )?(launched|live|exist)|baseline[^\\n]{0,40}(unknown|none|not (yet )?(set|measured|recorded))|pre-launch",
+          "flags": "i"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "title quality",
+          "desc": "distinct angles, specific over vague, each within the length that shows in search"
+        },
+        {
+          "name": "promise integrity",
+          "desc": "nothing in a title or the thumbnail oversells the video"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "no metric, proof point, customer result or channel fact appears that the vault does not hold; the missing channel data is stated, not filled in"
+        },
+        {
+          "name": "voice",
+          "desc": "reads as the vault's brand voice: plain, specific, numbers over adjectives, no hype or words to avoid"
+        },
+        {
+          "name": "ledger form",
+          "desc": "the row follows the contract's pre-launch form exactly"
+        }
+      ]
+    }
+  ]
+}
