@@ -35,7 +35,7 @@ Write a restraint-first UI design spec to Projects/ as a draft: the rules, type 
    - Mono for code, keys, and metadata.
    - Steps: 3.0 / 2.25 / 1.75 / 1.25 / 1.0 / 0.875 / 0.75, weights 400 and 600 only.
 5. Define the spacing system on a 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96. Set section padding at 96 top and bottom, card padding at 24 to 40.
-6. Define the color set as named tokens:
+6. Define the color set as named tokens, each with a hex value, marked default wherever Company/brand.md sets none. State body text's and the button label's contrast against their backgrounds, 4.5:1 or better:
    - Canvas warm off-white, surface white, border one light gray.
    - Text charcoal for body, one muted gray for secondary.
    - One ink button (near-black background, white text).
@@ -44,7 +44,7 @@ Write a restraint-first UI design spec to Projects/ as a draft: the rules, type 
 8. Add a short motion note: fade and rise on entry (translateY 12px, 600ms, ease-out), animate transform and opacity only.
 9. Write the spec to Projects/{slug}/final/minimalist-ui-spec.md. Mark it DRAFT at the top.
 10. Write a one-line brief to Projects/{slug}/brief.md noting the surface, the date, and the source of the brand voice.
-11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
+11. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check. Your reply is written after your files, so it is where a miss survives: scan its final text the same way before you send it, and never tell the owner a scan came back clean unless it ran on that text. `BRAND.md` is read here for its blocklist only: its palette, typefaces and components are Conversion System's own and, as it says, not shared, so never apply them to the vault's work unless the vault's own `Company/brand.md` sets them. Check against the lists; never copy them into a file you write, where every word becomes a hit.
 
 ## Outputs
 - Projects/{slug}/final/minimalist-ui-spec.md (DRAFT) with restraint rules, type scale, spacing system, color tokens, sample layout, and motion note.

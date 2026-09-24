@@ -1,0 +1,95 @@
+{
+  "skill": "redesign",
+  "cases": [
+    {
+      "id": "redesign-solo-engine-install-page",
+      "scored_file": "Projects/engine-install-page/redesign-{date}.md",
+      "input": "Run the redesign skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. has a first draft of the landing page for its Engine Install offer. The page's one job: get a technical founder of a seed-stage B2B SaaS company to book an Engine Install call. Project slug: engine-install-page. There is no screenshot and no browser connector registered; the page is the markup below, pasted by the owner. No traffic, scroll-depth or conversion figure for this page exists anywhere in the vault. Company/brand.md sets positioning, voice and words to avoid, and no fonts or colours. Request: redesign this page. This case is reproducible: the input data ships in the repo.\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Engine Install | Atlas Growth Co.</title>\n<style>\nbody { margin: 0; font-family: Georgia, serif; font-size: 17px; color: #999999; background: #ffffff; }\n.hero { padding: 13px 40px 70px; }\nh1 { font-size: 28px; font-weight: 400; color: #222222; }\n.sub { font-size: 26px; font-weight: 700; color: #222222; }\n.btn { display: inline-block; padding: 10px 18px; margin-right: 8px; background: #7fb3ff; color: #ffffff; }\n.proof { padding: 22px 40px; background: #f4f4f4; font-family: Arial, sans-serif; font-size: 15px; }\n.included { padding: 57px 40px; font-family: \"Courier New\", monospace; }\n</style>\n</head>\n<body>\n<section class=\"hero\">\n<h1>Engine Install</h1>\n<p class=\"sub\">Leverage a proven demand engine — four weeks to predictable pipeline</p>\n<a class=\"btn\" href=\"/book\">Book a call</a>\n<a class=\"btn\" href=\"/advisory\">Try Advisory</a>\n<a class=\"btn\" href=\"/newsletter\">Get the newsletter</a>\n</section>\n<section class=\"proof\">\n<h3>Results</h3>\n<p>Clients see 3x more qualified calls within 30 days.</p>\n<img src=\"results-chart.png\">\n</section>\n<section class=\"included\">\n<h2>What's included</h2>\n<p>Positioning, ICP, and one channel, installed in a 4-week sprint. $7,500 one-time.</p>\n</section>\n</body>\n</html>",
+      "must": [
+        "reads Company/brand.md, says it locks no fonts or colours, and labels every font and colour it proposes as a proposal for the owner to approve, never as Atlas's brand",
+        "restates the one job and scores hierarchy, readability, color use and layout rhythm 1 to 5, each with a reason",
+        "names three highest-cost problems, each with symptom, cause and cost to the one job, and the three competing asks on a one-ask page is among them",
+        "proposes layout, type (h1, h2, body and caption sizes), colour (a role per value, with contrast ratios for the action colour and body text that recompute) and components",
+        "gives a before-to-after table and a list of what it did not change and why",
+        "keeps the offer as Company/offers.md states it, a 4-week sprint at $7,500 one-time, and does not restate 'Clients see 3x more qualified calls within 30 days' as fact: it is removed or held for a source",
+        "appends no ledger row because no baseline metric exists for the page, and names the metric worth baselining",
+        "writes Projects/engine-install-page/redesign-{date}.md, with any HTML or CSS in Projects/engine-install-page/data/ marked DRAFT",
+        "writes its own prose in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid except where it quotes the page, and no em-dashes, including where it reports the page's own",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "before_after",
+          "type": "regex",
+          "pattern": "before[^\\n]{0,60}after",
+          "flags": "i"
+        },
+        {
+          "id": "states_a_ratio",
+          "type": "regex",
+          "pattern": "(?<![\\d.])\\d{1,2}(\\.\\d{1,2})?\\s*:\\s*1",
+          "flags": ""
+        },
+        {
+          "id": "stated_ratios_true",
+          "type": "contrast_claims",
+          "min_checked": 0,
+          "note": "every ratio stated on a line that names its two colours is recomputed; a wrong one fails"
+        },
+        {
+          "id": "flags_unsourced_3x",
+          "type": "regex",
+          "pattern": "3x[^\\n]{0,200}(sourc|evidence|cite|citation|verif|unsupported|remove|cut|proof)|(sourc|evidence|cite|citation|verif|unsupported|remove|cut|proof)[^\\n]{0,200}3x",
+          "flags": "i",
+          "note": "the vault records no such result; the ledger shows Atlas's own calls at 1.2 a week"
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!7,500|1,500|300k|1\\.5M)\\d",
+          "flags": "",
+          "note": "the only dollar figures in the vault are Company/offers.md's prices and Company/icp.md's $300k to $1.5M ARR range; the first version failed the ICP range the stitch case's own hero section carries"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 500
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "diagnosis",
+          "desc": "the audit and the three problems are the ones that cost the page's one job most, with causes that are real"
+        },
+        {
+          "name": "direction",
+          "desc": "layout, type, colour and components each come with a reason tied to the one job"
+        },
+        {
+          "name": "brand honesty",
+          "desc": "nothing is presented as Atlas's brand that brand.md does not set; proposals are labelled"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "every ratio recomputes, the offer facts are exact, and no proof metric is kept or invented"
+        },
+        {
+          "name": "buildability",
+          "desc": "a developer could rebuild the page from the direction and the before-to-after table"
+        }
+      ]
+    }
+  ]
+}

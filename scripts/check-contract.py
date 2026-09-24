@@ -47,7 +47,14 @@ VAULT_PATH = re.compile(r"`([A-Z][A-Za-z]*/[A-Za-z0-9{}._/-]+\.(?:md|json))`")
 # em-dashes, one loaded the brand file and three had no voice instruction at all. The
 # brand rule applies to everything the product writes, so the proof is universal.
 ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blocklist|banned)",
-                    "an output scan for em-dashes and blocklist words")]
+                    "an output scan for em-dashes and blocklist words"),
+                   # 2026-09-25: four of seven Design runs sent a reply with em-dashes after scanning their files,
+                   # three of them telling the owner the scan was clean
+                   (r"(?i)reply[^.]{0,80}final text", "a scan of the reply's final text, with no clean report unless it ran"),
+                   # 2026-09-25: two Design runs applied the house palette to a client whose brand sets none
+                   (r"(?i)BRAND\.md`? is read here for its blocklist only", "BRAND.md read for its blocklist only, never its palette or type"),
+                   # 2026-09-25: youtube-packaging and stitch both wrote the whole blocklist into a deliverable
+                   (r"(?i)never copy them into a file you write", "the lists checked against, never copied into a file")]
 
 # The proof is per step. It used to match "signal" and "contradict" anywhere in the
 # Process, so /optimizer passed on a step that sorts files "by signal, not by hardcoded

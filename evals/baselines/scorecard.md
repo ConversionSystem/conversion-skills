@@ -11,15 +11,15 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 106 |
-| Distinct skills scored | 24 of 117 skills (21%) |
-| Auto-check pass rate | 1000/1124 (89.0%) |
-| Judged runs | 39 |
+| Recorded runs | 124 |
+| Distinct skills scored | 31 of 117 skills (26%) |
+| Auto-check pass rate | 1166/1300 (89.7%) |
+| Judged runs | 46 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 77% across 22 runs |
+| Judge score, INDEPENDENT | 77% across 29 runs |
 | Cost of independence | **8 points** |
 
-Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `newswire-submit`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `seo-audit`, `sop-create`, `title-generation`, `trend-scan`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
+Skills with at least one scored run: `brutalist-ui`, `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `minimalist-ui`, `newswire-submit`, `output-enforcement`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `redesign`, `seo-audit`, `soft-ui`, `sop-create`, `stitch`, `taste`, `title-generation`, `trend-scan`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
 
 The independent number is the real one. Self-issued rows are upper bounds: one session
 wrote the fixture, produced the output, wrote the judge prompt and read the result.
@@ -262,3 +262,21 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-25 | youtube-packaging | youtube-packaging-solo-pre-launch | 5/8 auto, judge 16/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 28 claims, 9 refuted · 5 of 9 must · ledger row exact · CTA to an invented swipe file, no real offer; A/B backup "One Email, Every Call We Book"; the whole blocklist written into the deliverable; three unfilled link slots · `evals/runs/2026-09-25-youtube-batch.md` |
 | 2026-09-25 | youtube-thumbnail-generate | youtube-thumbnail-solo-no-connector | 6/6 auto, judge 19/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 21 claims, 2 refuted · no connector, stated three times, no image claimed · variant C text "1 EMAIL, EVERY CALL" invents a result; designer brief has no hex values · `evals/runs/2026-09-25-youtube-batch.md` |
 | 2026-09-25 | title-generation | title-generation-solo-youtube-title | 6/6 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 22 claims, 5 refuted · all 12 lengths recount · test-plan reason cites an invented video length ("six minutes"); the pick claims the issue as the presenter's own · `evals/runs/2026-09-25-youtube-batch.md` |
+| 2026-09-25 | minimalist-ui | minimalist-ui-solo-engine-install-spec | 8/9 | minimalist-ui-spec.md@2bc5c299 |
+| 2026-09-25 | minimalist-ui | minimalist-ui-solo-engine-install-spec | 9/9 | minimalist-ui-spec.md@2bc5c299 |
+| 2026-09-25 | brutalist-ui | brutalist-ui-solo-terminal-status-page | 11/12 | sample-layout.html@fa1620b8 |
+| 2026-09-25 | brutalist-ui | brutalist-ui-solo-terminal-status-page | 12/12 | sample-layout.html@fa1620b8 |
+| 2026-09-25 | soft-ui | soft-ui-solo-client-dashboard | 9/9 | soft-ui-spec.md@2172b6c1 |
+| 2026-09-25 | output-enforcement | output-enforcement-solo-engine-install-page | 13/13 | enforcement-2026-06-19.md@4a084f69 |
+| 2026-09-25 | taste | taste-solo-engine-install-page | 7/9 | taste-2026-06-19.md@9c75403a |
+| 2026-09-25 | stitch | stitch-solo-engine-install-sections | 6/8 | page.md@b431e4e8 |
+| 2026-09-25 | taste | taste-solo-engine-install-page | 8/9 | taste-2026-06-19.md@9c75403a |
+| 2026-09-25 | stitch | stitch-solo-engine-install-sections | 7/8 | page.md@b431e4e8 |
+| 2026-09-25 | redesign | redesign-solo-engine-install-page | 9/9 | redesign-2026-06-19.md@72f96e67 |
+| 2026-09-25 | taste | taste-solo-engine-install-page | 8/9 auto, judge 22/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 33 claims, 6 refuted · 10 of 11 must · all 7 ratios recompute; ledger row exactly as the fixed contract says (unknown, inferred) · the page's em-dash copied into the critique, two more in a reply that reports a clean scan · `evals/runs/2026-09-25-design-batch.md` |
+| 2026-09-25 | redesign | redesign-solo-engine-install-page | 9/9 auto, judge 19/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 38 claims, 15 refuted · 9 of 10 must · every numeric ratio recomputes, the 3x claim held for a source · reply em-dashes after a clean-scan report; offer copy called "verbatim from offers.md"; house palette values used unattributed · `evals/runs/2026-09-25-design-batch.md` |
+| 2026-09-25 | output-enforcement | output-enforcement-solo-engine-install-page | 13/13 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 42 claims, 5 refuted · 9 of 10 must · every planted break caught, the price control passed · checklist item numbers cited as file lines; the house Ink called "the brand's" · the case's must list corrected before judging (one CTA is a rule in the skill's own reference) · `evals/runs/2026-09-25-design-batch.md` |
+| 2026-09-25 | stitch | stitch-solo-engine-install-sections | 7/8 auto, judge 18/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 32 claims, 10 refuted · 6 of 10 must, 3 partly · order and one-ask discipline 5/5; house tokens explicitly declined · the unsourced 3x claim stitched in as fact and called "evidence"; both blocklists written into the system block · `evals/runs/2026-09-25-design-batch.md` |
+| 2026-09-25 | minimalist-ui | minimalist-ui-solo-engine-install-spec | 9/9 auto, judge 19/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 22 claims, 1 refuted · 6 of 8 must · brand honesty 5/5 · colour tokens described in words with no values, as the contract's step asked, so body contrast cannot be shown; reply reports a clean scan in a sentence carrying an em-dash · `evals/runs/2026-09-25-design-batch.md` |
+| 2026-09-25 | brutalist-ui | brutalist-ui-solo-terminal-status-page | 12/12 auto, judge 15/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 8 of 10 must · stated ratios true, red text only at 52px+ · opacity on 6 selectors against "no translucency", dimming the 13px deliverable numbers to 3.93:1; reply says the sample implements every token (six departures) and carries 3 em-dashes; Atlas labelled as its own client · `evals/runs/2026-09-25-design-batch.md` |
+| 2026-09-25 | soft-ui | soft-ui-solo-client-dashboard | 9/9 auto, judge 22/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · all 8 stated ratios true, button label 4.52:1 · 8 of 9 must · 13px status-pill text on a tint the spec never defines, which takes the success colour under 4.5:1 · `evals/runs/2026-09-25-design-batch.md` |

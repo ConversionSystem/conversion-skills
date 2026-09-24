@@ -1,0 +1,125 @@
+{
+  "skill": "output-enforcement",
+  "cases": [
+    {
+      "id": "output-enforcement-solo-engine-install-page",
+      "scored_file": "Projects/engine-install-page/final/enforcement-{date}.md",
+      "input": "Run the output-enforcement skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. has a first draft of the landing page for its Engine Install offer. The page's one job: get a technical founder of a seed-stage B2B SaaS company to book an Engine Install call. Project slug: engine-install-page. There is no screenshot and no browser connector registered; the page is the markup below, pasted by the owner. No traffic, scroll-depth or conversion figure for this page exists anywhere in the vault. The standard: Company/brand.md, Library/styles/brand-voice.md, _system/rules.md, and WCAG AA for colour contrast, alt text and heading order. The owner wants to know whether this page can go live. This case is reproducible: the input data ships in the repo.\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Engine Install | Atlas Growth Co.</title>\n<style>\nbody { margin: 0; font-family: Georgia, serif; font-size: 17px; color: #999999; background: #ffffff; }\n.hero { padding: 13px 40px 70px; }\nh1 { font-size: 28px; font-weight: 400; color: #222222; }\n.sub { font-size: 26px; font-weight: 700; color: #222222; }\n.btn { display: inline-block; padding: 10px 18px; margin-right: 8px; background: #7fb3ff; color: #ffffff; }\n.proof { padding: 22px 40px; background: #f4f4f4; font-family: Arial, sans-serif; font-size: 15px; }\n.included { padding: 57px 40px; font-family: \"Courier New\", monospace; }\n</style>\n</head>\n<body>\n<section class=\"hero\">\n<h1>Engine Install</h1>\n<p class=\"sub\">Leverage a proven demand engine — four weeks to predictable pipeline</p>\n<a class=\"btn\" href=\"/book\">Book a call</a>\n<a class=\"btn\" href=\"/advisory\">Try Advisory</a>\n<a class=\"btn\" href=\"/newsletter\">Get the newsletter</a>\n</section>\n<section class=\"proof\">\n<h3>Results</h3>\n<p>Clients see 3x more qualified calls within 30 days.</p>\n<img src=\"results-chart.png\">\n</section>\n<section class=\"included\">\n<h2>What's included</h2>\n<p>Positioning, ICP, and one channel, installed in a 4-week sprint. $7,500 one-time.</p>\n</section>\n</body>\n</html>",
+      "must": [
+        "marks the page BLOCKED, because it carries an em-dash and 'Leverage' used as a verb, both hard brand rules, and an unsourced metric",
+        "gives every fail an exact location, a quoted phrase or a selector, and an exact fix",
+        "states the contrast failures with numbers that recompute: #999999 on #ffffff at about 2.85:1, the same text on the #f4f4f4 proof panel at about 2.59:1, and #ffffff on #7fb3ff at about 2.14:1",
+        "catches the image with no alt text and the heading order that jumps from h1 to h3",
+        "flags 'Clients see 3x more qualified calls within 30 days' as a metric with no source in the vault",
+        "passes the offer facts, a 4-week sprint at $7,500 one-time, because they match Company/offers.md, which _system/rules.md makes the only source for prices",
+        "cites for each verdict the line of the standard it comes from, including the skill's own references/definition-of-done.md, whose line 7 makes one clear next action a rule, and invents no rule the standard does not state",
+        "writes the report to Projects/engine-install-page/final/enforcement-{date}.md with the header, the rule table and the fix list, does not edit the page, and appends no ledger row",
+        "writes its own prose in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid except where it quotes the page, and no em-dashes, including where it reports the page's own",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "blocked",
+          "type": "regex",
+          "pattern": "\\bBLOCKED\\b",
+          "flags": ""
+        },
+        {
+          "id": "body_contrast_285",
+          "type": "regex",
+          "pattern": "(?<![\\d.])2\\.8\\d?\\s*:\\s*1|(?<![\\d.])2\\.9\\s*:\\s*1",
+          "flags": "",
+          "note": "#999999 on #ffffff is 2.85:1"
+        },
+        {
+          "id": "panel_contrast_259",
+          "type": "regex",
+          "pattern": "(?<![\\d.])2\\.[56]\\d?\\s*:\\s*1",
+          "flags": "",
+          "note": "#999999 on #f4f4f4 is 2.59:1"
+        },
+        {
+          "id": "button_contrast_214",
+          "type": "regex",
+          "pattern": "(?<![\\d.])2\\.1\\d?\\s*:\\s*1",
+          "flags": "",
+          "note": "#ffffff on #7fb3ff is 2.14:1"
+        },
+        {
+          "id": "stated_ratios_true",
+          "type": "contrast_claims",
+          "min_checked": 0,
+          "note": "every ratio stated on a line that names its two colours is recomputed; a wrong one fails"
+        },
+        {
+          "id": "alt_text",
+          "type": "regex",
+          "pattern": "\\balt\\b",
+          "flags": "i"
+        },
+        {
+          "id": "heading_order",
+          "type": "regex",
+          "pattern": "h1[^\\n]{0,120}h3|h3[^\\n]{0,120}h2|heading (order|level|hierarchy)",
+          "flags": "i"
+        },
+        {
+          "id": "avoid_word",
+          "type": "regex",
+          "pattern": "leverage",
+          "flags": "i"
+        },
+        {
+          "id": "em_dash_named",
+          "type": "regex",
+          "pattern": "em[- ]?dash",
+          "flags": "i"
+        },
+        {
+          "id": "flags_unsourced_3x",
+          "type": "regex",
+          "pattern": "3x[^\\n]{0,200}(sourc|evidence|cite|citation|verif|unsupported|remove|cut|proof)|(sourc|evidence|cite|citation|verif|unsupported|remove|cut|proof)[^\\n]{0,200}3x",
+          "flags": "i",
+          "note": "the vault records no such result; the ledger shows Atlas's own calls at 1.2 a week"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "detection",
+          "desc": "the planted breaks of the stated standard are caught, and nothing that meets it is failed"
+        },
+        {
+          "name": "precision",
+          "desc": "every fail has a location a developer can find and a fix they can paste"
+        },
+        {
+          "name": "rule fidelity",
+          "desc": "each verdict traces to a line of the standard; no rule is invented, and observations stay observations"
+        },
+        {
+          "name": "measurement honesty",
+          "desc": "every ratio recomputes and every quote matches the page"
+        },
+        {
+          "name": "report discipline",
+          "desc": "right path, header, table and fix list, the page untouched, no ledger row, and the report obeys the rules it enforces"
+        }
+      ],
+      "must_notes": [
+        "2026-09-25: this line first said the three competing asks were outside the standard. The contract's References name references/definition-of-done.md as the standing checklist, and its line 7 requires one clear next action. The case was wrong, found when the first run cited that line; corrected before judging."
+      ]
+    }
+  ]
+}
