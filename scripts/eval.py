@@ -202,9 +202,29 @@ def cmd_validate():
             for d in c.get("dimensions", []):
                 if "name" not in d or "desc" not in d:
                     print(f"EVAL FAIL: case '{cid}' a dimension is missing name/desc"); bad += 1
+    # No new skill without a test case. On 2026-09-24, 101 of 117 skills had no fixture,
+    # and 32 skills in four whole groups had none at all. Backfilling that is a campaign;
+    # this stops the number growing. Every skill that was not in the baseline tag must
+    # ship a fixture in the same change. With no tags visible this fails rather than
+    # passing unchecked, the same rule the version check follows.
+    import subprocess
+    baseline = "v2.0.0-alpha.8"
+    covered = {fx.get("skill") for _, fx in fixtures}
+    tags = subprocess.run(["git", "tag", "--list", baseline], capture_output=True, text=True).stdout.split()
+    if not tags:
+        print(f"EVAL FAIL: baseline tag {baseline} not visible, so new skills cannot be told apart; fetch tags"); bad += 1
+    else:
+        at_base = subprocess.run(["git", "ls-tree", "-d", "--name-only", baseline, "skills/"],
+                                 capture_output=True, text=True).stdout.split()
+        at_base = {x.split("/", 1)[1] for x in at_base}
+        new = sorted({p.split("/")[1] for p in glob.glob("skills/*/SKILL.md")} - at_base)
+        for slug in new:
+            if slug not in covered:
+                print(f"EVAL FAIL: skills/{slug}/ is new since {baseline} and ships no evals/fixtures/ case"); bad += 1
     if bad:
         print(f"Eval corpus check FAILED ({bad})."); return 1
-    print(f"Eval corpus check passed: {len(fixtures)} fixtures, {cases_total} cases, all point at real skills.")
+    print(f"Eval corpus check passed: {len(fixtures)} fixtures, {cases_total} cases, all point at real skills; "
+          f"every skill added since {baseline} ships a case.")
     return 0
 
 

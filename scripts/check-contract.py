@@ -49,7 +49,11 @@ VAULT_PATH = re.compile(r"`([A-Z][A-Za-z]*/[A-Za-z0-9{}._/-]+\.(?:md|json))`")
 ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blocklist|banned)",
                     "an output scan for em-dashes and blocklist words")]
 
-ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"(?s)signal.*contradict|contradict.*signal", "the signals append, including for contradicting sources")]
+# The proof is per step. It used to match "signal" and "contradict" anywhere in the
+# Process, so /optimizer passed on a step that sorts files "by signal, not by hardcoded
+# name" while having no signals step at all. One numbered step must name the signals
+# file and cover contradiction, and say to check the premise before appending.
+ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.*contradict)(?=.*premise)", "a single step that appends to the signals file, covers contradiction, and checks the premise first")]
 
 gaps = []
 guardrail_gaps = []
@@ -81,8 +85,14 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
     if not mp:
         continue
     process = mp.group(1).lower()
+    steps = re.findall(r"^\d+\.(.*)$", mp.group(1), re.M)
+    def proven(proof):
+        if proof.startswith("__STEP__"):
+            rx = re.compile(proof[len("__STEP__"):], re.I)
+            return any(rx.search(st) for st in steps)
+        return re.search(proof, process)
     for marker, proof, label in ENFORCED_GUARDRAILS:
-        if marker in text and not re.search(proof, process):
+        if marker in text and not proven(proof):
             guardrail_gaps.append((slug, marker, label))
     for proof, label in ENFORCED_ALWAYS:
         if not re.search(proof, process):

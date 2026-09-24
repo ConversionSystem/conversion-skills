@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.9, week 1 measured: the newest skills, and a law about signals)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-24-week1-agency.md`.
+
+- **Three skills measured for the first time.** `press-release` 13/25, `newswire-submit` 13/25, `portfolio-watch` 20/30, each run by a fresh Sonnet session told nothing and judged blind by Opus. The independent average fell from 81% across 12 runs to 76% across 15, and the gap to self-issued widened from 4 points to 8. That is the number doing its job on harder skills.
+- **`portfolio-client` was dispatched for the first time**, verified from the runner's own tool calls rather than its account. Agents ever run: 6 of 9. `portfolio-watch` got its first test case, built on a real conflict in the agency example vault: the firm ledger says 18,000 a month from three retainers, and the two client profiles sum to 10,000.
+- **The false-signal class is now skill law.** Found once on 2026-09-02, it recurred twice this batch, including a false fact written into the append-only queue. Every skill that logs signals now says in its signals step what a signal is for, that a rule break it resolves itself is a finding and not a signal, and that the premise gets checked before appending.
+- **The signals check failed open, and I wrote it.** It matched "signal" and "contradict" anywhere in a skill's steps, so `/optimizer` passed on a step that sorts files "by signal" while having no signals step at all. The proof is now per step, and optimizer has a real step. A fifth rule found living only in Guardrails.
+- **`portfolio-watch` keeps client figures out of firm files, and won't record a contested number as confirmed.** The run wrote Acme's CAC and risk flag into firm files every session loads, including sessions scoped to one client, and wrote a disputed MRR into the append-only ledger as `confirmed`. Its Guardrails already forbade the first; the step that writes those rows never said so. The fourth instance of that pattern; fixed in the steps. The board now also states the permission check and which agent produced each row.
+- **Two new guards.** No skill added after `v2.0.0-alpha.8` merges without a test case. Every test case for a skill that logs signals checks that it logs only what its contract asks for.
+- **Four checks fixed on first contact, none rescuing a run.** A renewal check that only accepted "renewal date" as adjacent words; a trademark check the run's false denial passed; and scoring the wrong file of a press deliverable, which left a 4/12 row in the log. Every row is kept, with the reason recorded.
+- **Run misses left as findings, pending a second occurrence.** Newswire overrode its own readable-price rule; press-release missed a trademark and certified it absent. Both rules were already in their numbered steps.
+
 ## 2026-09-24 (the live docs deploy when the docs change)
 
 Found by checking that alpha.8 reached the live site. The Pages deploy publishes `docs/`, `SKILLS.md` and `evals/`, but it only ran when `site/`, `llms.txt` or the workflow itself changed. The constraints fix changed `docs/roadmap.md` and the skills, so nothing deployed: the live roadmap still said the constraints file "is read by 29 skills" after the repo said 28. A judged run appending scorecard rows would never have reached the site either.
