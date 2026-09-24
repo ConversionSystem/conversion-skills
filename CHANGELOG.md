@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-09-25 (two kinds of contract drift, found staging the Design batch)
+
+Found by reading the seven Design contracts before writing their test cases, not by a run. Both are gated now, each proven against a planted regression.
+
+- **Seven skills read or wrote company folders that no vault has.** `/stitch` read the offer its page sells from `Company/offers/`, and so did `/seo-content`, `/ads-creative`, `/ads-meta` and `/ads-plan`. `/setup` scaffolds `Company/offers.md`, a single file, and 49 other skills read that file. `/ads-meta` and `/ads-creative` also read `Company/icp/`; `/ads-plan` and `/file-organizer` used `Company/brand/`; `/optimizer` looked for leaked secrets in `Company/stack/`. All now name the single files. `check-paths.sh` fails on a folder form of any of the seven company files. `Company/competitors/` is left as it is: the competitor template is one file per competitor, so a folder is defensible there.
+- **Five ledger row templates used confidence values the ledger doesn't define.**
+
+  | skill | value it used | now |
+  |---|---|---|
+  | `/taste` | "high or medium" | `inferred` |
+  | `/mcp-builder` | `high` | `confirmed` |
+  | `/n8n` (two rows) | `low` | `confirmed` |
+  | `/website-launch-kit` | `medium` | `inferred` |
+
+  The ledger has four values: `confirmed`, `reported`, `inferred` and `stale`. The engine passes the cell through unchecked, so an off-list value reached every reader of the ledger as something nobody could weigh. `/taste`'s missing prior score is now `unknown`, matching the rule from the YouTube batch. `/n8n`'s example row also contradicted its own step: it said "drafted, not yet enabled" in a row the step appends only once the workflow is enabled. `check-contract.py` now fails any ledger row template whose confidence cell is not one of the four words or a placeholder for them.
+
 ## 2026-09-25 (v2.0.0-alpha.10, the YouTube group measured: claims kept to their source)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-youtube-batch.md`.

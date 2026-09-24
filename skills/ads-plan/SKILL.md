@@ -14,10 +14,10 @@ Turn Company files into a ready-to-build paid-ads campaign plan: one objective, 
 - Not for editing live campaigns, changing bids or budgets, or anything that publishes. This writes a file you review first.
 
 ## Inputs
-- `Company/offers.md` (or `Company/offers/`): the offer, price, margin, and the action you want buyers to take.
+- `Company/offers.md`: the offer, price, margin, and the action you want buyers to take.
 - `Company/icp.md`: who you target, their pains, where they spend attention, objections.
 - `Company/strategy.md`: goals, positioning, and any stated growth targets.
-- `Company/brand/` and `Library/styles/brand-voice.md`: voice and claims rules the creative must respect (Agency: the client's voice).
+- `Company/brand.md` and `Library/styles/brand-voice.md`: voice and claims rules the creative must respect (Agency: the client's voice).
 - Optional `Memory/kpi-ledger.md`: current cost per lead, conversion rate, or revenue to set realistic targets.
 - Optional ad-platform exports or `_system/connectors.md` entries for benchmark costs. If none exist, state assumptions in the plan.
 - From the operator: total monthly budget, geography, and any channel you must use or avoid. If a budget is missing, propose a test budget and mark it as an assumption.

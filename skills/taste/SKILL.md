@@ -39,7 +39,7 @@ Score a UI or page against five design principles, then hand back the exact chan
 ## Outputs
 - Projects/{slug}/final/taste-{date}.md, a draft holding: goal, the five scores with reasons, overall score, blockers, the ranked fix list, and the variant verdict if any.
 - Reference screenshots in Projects/{slug}/data/.
-- One appended row in Memory/kpi-ledger.md: | {date} | taste-score | {prior or blank} | {overall} | 9.0 | taste skill | {high or medium} | {slug}, {one-line note} |.
+- One appended row in Memory/kpi-ledger.md: | {date} | taste-score | {prior score, or unknown} | {overall} | 9.0 | taste skill | inferred | {slug}, {one-line note} |.
 
 ## Guardrails
 - Draft only. Nothing here is published or pushed live. The fixes are recommendations, not edits to the source.

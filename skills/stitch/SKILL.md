@@ -19,7 +19,7 @@ Take a pile of approved sections and components and assemble them into one coher
 - The sections to assemble, as files in `Projects/{slug}/data/sections/` or pasted in line.
 - `Company/brand.md` for type scale, color tokens, and spacing rules.
 - `Library/styles/brand-voice.md` for headline and microcopy voice.
-- `Company/offers/` for the offer this page sells, so the order serves one ask.
+- `Company/offers.md` for the offer this page sells, so the order serves one ask.
 - Optional: an existing page in `Projects/{slug}/final/` to match or extend.
 
 ## Process
@@ -54,4 +54,4 @@ Take a pile of approved sections and components and assemble them into one coher
 
 - `Company/brand.md`
 - `Library/styles/brand-voice.md`
-- `Company/offers/`
+- `Company/offers.md`

@@ -17,7 +17,7 @@ Write a new piece or rework an existing one so it answers a target query and the
 ## Inputs
 - Target query, plus 2-5 secondary queries if you have them.
 - Read intent: informational, commercial, navigational, or transactional. If unstated, infer it from the query and say which you picked.
-- The offer or page this content should push toward (from Company/offers/, used for the internal link and the call to action).
+- The offer or page this content should push toward (from Company/offers.md, used for the internal link and the call to action).
 - Voice from Library/styles/brand-voice.md (agency: the active client's voice file).
 - Optional: an existing URL or markdown file to optimize rather than write fresh.
 - Optional: a SERP export, a competitor page, or a keyword export. Treat these as a provided file or a described setup, see _system/connectors.md. Never invent search volume or ranking positions.
@@ -60,6 +60,6 @@ Write a new piece or rework an existing one so it answers a target query and the
 
 ## References
 - Library/styles/brand-voice.md
-- Company/offers/ (for the conversion action and internal link target)
+- Company/offers.md (for the conversion action and internal link target)
 - Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md) (append-only)
 - _system/connectors.md (optional SERP, crawler, or keyword export setup)
