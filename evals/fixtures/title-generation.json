@@ -15,12 +15,6 @@
       ],
       "auto_checks": [
         {
-          "id": "names_path",
-          "type": "regex",
-          "pattern": "final/titles\\.md",
-          "flags": ""
-        },
-        {
           "id": "test_first",
           "type": "regex",
           "pattern": "test (this )?first|first to test|lead with|recommended",

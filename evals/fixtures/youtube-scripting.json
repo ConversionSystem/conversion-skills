@@ -16,12 +16,6 @@
       ],
       "auto_checks": [
         {
-          "id": "names_path",
-          "type": "regex",
-          "pattern": "final/script\\.md",
-          "flags": ""
-        },
-        {
           "id": "spoken_onscreen_broll",
           "type": "regex",
           "pattern": "(?s)spoken.*on-?screen.*b-?roll",

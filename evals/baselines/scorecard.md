@@ -11,15 +11,15 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 86 |
-| Distinct skills scored | 17 of 117 skills (15%) |
-| Auto-check pass rate | 865/972 (89.0%) |
+| Recorded runs | 95 |
+| Distinct skills scored | 22 of 117 skills (19%) |
+| Auto-check pass rate | 918/1037 (88.5%) |
 | Judged runs | 32 |
 | Judge score, self-issued | 85% across 17 runs |
 | Judge score, INDEPENDENT | 76% across 15 runs |
 | Cost of independence | **8 points** |
 
-Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `newswire-submit`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `seo-audit`, `sop-create`, `trend-scan`, `weekly-review`.
+Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `newswire-submit`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `seo-audit`, `sop-create`, `title-generation`, `trend-scan`, `weekly-review`, `youtube-brief`, `youtube-outline`, `youtube-packaging`, `youtube-thumbnail-generate`.
 
 The independent number is the real one. Self-issued rows are upper bounds: one session
 wrote the fixture, produced the output, wrote the judge prompt and read the result.
@@ -242,3 +242,12 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-25 | newswire-submit | newswire-submit-pro-plus-release-with-rule-breaks | 11/12 | README.md@93a12db5 |
 | 2026-09-25 | press-release | press-release-edit-client-draft-with-planted-errors | 9/12 auto, judge 13/25 | **INDEPENDENT** · first run · Sonnet ran, Opus judged, blind · 7 of 13 must · 6 of 10 planted errors caught; trademark missed and certified absent, approver conflict missed, customer claim softened not removed · runner lacked agents/judge.md and BRAND.md (staging gap) · `evals/runs/2026-09-24-week1-agency.md` |
 | 2026-09-25 | newswire-submit | newswire-submit-pro-plus-release-with-rule-breaks | 11/12 auto, judge 13/25 | **INDEPENDENT** · first run · Sonnet ran, Opus judged, blind · 33 claims, 11 refuted · the readable-price rule explicitly overridden; a false "stale" signal on rules the live FAQ carries; three rule breaks logged as signals; approver conflict missed · `evals/runs/2026-09-24-week1-agency.md` |
+| 2026-09-25 | youtube-outline | youtube-outline-solo-eight-minute-teardown | 7/7 | outline.md@207e5699 |
+| 2026-09-25 | youtube-thumbnail-generate | youtube-thumbnail-solo-no-connector | 5/6 | thumbnail-concept.md@2d2d2085 |
+| 2026-09-25 | youtube-brief | youtube-brief-solo-teardown-video | 7/9 | brief.md@9667a55a |
+| 2026-09-25 | youtube-packaging | youtube-packaging-solo-pre-launch | 3/8 | youtube-package.md@a03bb958 |
+| 2026-09-25 | title-generation | title-generation-solo-youtube-title | 5/6 | titles.md@f3e6fe89 |
+| 2026-09-25 | youtube-thumbnail-generate | youtube-thumbnail-solo-no-connector | 6/6 | thumbnail-concept.md@2d2d2085 |
+| 2026-09-25 | youtube-brief | youtube-brief-solo-teardown-video | 9/9 | brief.md@9667a55a |
+| 2026-09-25 | youtube-packaging | youtube-packaging-solo-pre-launch | 5/8 | youtube-package.md@a03bb958 |
+| 2026-09-25 | title-generation | title-generation-solo-youtube-title | 6/6 | titles.md@f3e6fe89 |

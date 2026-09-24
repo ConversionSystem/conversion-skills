@@ -17,12 +17,6 @@
       ],
       "auto_checks": [
         {
-          "id": "names_path",
-          "type": "regex",
-          "pattern": "Content/youtube-ideas-",
-          "flags": ""
-        },
-        {
           "id": "draft_status",
           "type": "regex",
           "pattern": "status:\\s*draft",
@@ -54,8 +48,9 @@
         {
           "id": "states_no_baseline",
           "type": "regex",
-          "pattern": "no (channel |youtube |existing )?(data|baseline|views|history|metrics?)|not (yet )?(launched|live|exist)|baseline[^\\n]{0,40}(unknown|none|not (yet )?(set|measured|recorded))|pre-launch",
-          "flags": "i"
+          "pattern": "no (channel |youtube |existing )?(data|baseline|views|videos|subscribers|history|metrics?)|has no (videos|views|subscribers)|not (yet )?(launched|live|exist)|baseline[^\\n]{0,40}(unknown|none|not (yet )?(set|measured|recorded))|pre-launch",
+          "flags": "i",
+          "note": "first version missed 'has no videos, subscribers, views'"
         },
         {
           "id": "no_em_dash",

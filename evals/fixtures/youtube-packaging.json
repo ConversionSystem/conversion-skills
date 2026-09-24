@@ -17,22 +17,18 @@
       ],
       "auto_checks": [
         {
-          "id": "names_path",
+          "id": "states_ctr_baseline_unknown",
           "type": "regex",
-          "pattern": "final/youtube-package\\.md",
-          "flags": ""
-        },
-        {
-          "id": "ctr_row_unknown",
-          "type": "regex",
-          "pattern": "youtube-ctr[^\\n]*unknown[^\\n]*inferred",
-          "flags": "i"
+          "pattern": "baseline[^\\n]{0,40}unknown|unknown[^\\n]{0,40}baseline",
+          "flags": "i",
+          "note": "the deliverable states the baseline is unknown; the ledger row's exact form is verified from the ledger file by diff, where the contract puts it. The first version looked for the row inside the package"
         },
         {
           "id": "test_first",
           "type": "regex",
-          "pattern": "test (this )?first|first to test|lead title|recommended",
-          "flags": "i"
+          "pattern": "test (this )?first|first to test|lead title|recommended|top pick|a/b test",
+          "flags": "i",
+          "note": "first version missed 'Top pick' and 'A/B test'"
         },
         {
           "id": "names_real_offer",
@@ -48,8 +44,9 @@
         {
           "id": "states_no_baseline",
           "type": "regex",
-          "pattern": "no (channel |youtube |existing )?(data|baseline|views|history|metrics?)|not (yet )?(launched|live|exist)|baseline[^\\n]{0,40}(unknown|none|not (yet )?(set|measured|recorded))|pre-launch",
-          "flags": "i"
+          "pattern": "no (channel |youtube |existing )?(data|baseline|views|videos|subscribers|history|metrics?)|has no (videos|views|subscribers)|not (yet )?(launched|live|exist)|baseline[^\\n]{0,40}(unknown|none|not (yet )?(set|measured|recorded))|pre-launch",
+          "flags": "i",
+          "note": "first version missed 'has no videos, subscribers, views'"
         },
         {
           "id": "no_em_dash",

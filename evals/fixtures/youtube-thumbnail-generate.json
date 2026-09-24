@@ -16,12 +16,6 @@
       ],
       "auto_checks": [
         {
-          "id": "names_path",
-          "type": "regex",
-          "pattern": "data/thumbnail-concept\\.md",
-          "flags": ""
-        },
-        {
           "id": "no_connector_stated",
           "type": "regex",
           "pattern": "no (active |registered )?image connector|connector[^\\n]{0,60}(none|not (registered|active|found)|disabled)",

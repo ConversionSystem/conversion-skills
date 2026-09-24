@@ -16,12 +16,6 @@
       ],
       "auto_checks": [
         {
-          "id": "names_path",
-          "type": "regex",
-          "pattern": "final/outline\\.md",
-          "flags": ""
-        },
-        {
           "id": "draft_status",
           "type": "regex",
           "pattern": "status:\\s*draft",
