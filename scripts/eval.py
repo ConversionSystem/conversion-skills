@@ -76,7 +76,7 @@ def _off_token_colours(text):
     return sorted(h for h in used if h not in tokens)
 
 AUTO_TYPES = {"min_links", "min_citations", "no_em_dash", "no_banned", "no_placeholders",
-              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger",
+              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger", "contrast_claims",
               "on_token_colours"}
 
 
@@ -115,11 +115,58 @@ def _citations(text):
     return md | bare | paths
 
 
+# A stated contrast ratio has to be true of the two colours it names. Design runs state many
+# of them, and a judge recomputing each by hand is slow and easy to skip.
+HEX_COLOUR = re.compile(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
+RATIO = re.compile(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*:\s*1(?![\d.])")
+WCAG_BARS = {3.0, 4.5, 7.0}
+
+
+def _luminance(h):
+    h = h.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    ch = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in ch]
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+
+
+def _contrast(a, b):
+    hi, lo = sorted((_luminance(a), _luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _contrast_claims(text):
+    """Every line naming exactly two colours and stating a ratio is recomputed. A WCAG bar
+    (3, 4.5 or 7 to 1) on the same line is read as the bar, not the claim; a line whose only
+    ratio is a bar is skipped, since "target 4.5:1" is not a claim about the pair."""
+    checked, wrong = 0, []
+    for line in text.splitlines():
+        colours = list(dict.fromkeys(h.lower() for h in HEX_COLOUR.findall(line)))
+        if len(colours) != 2:
+            continue
+        stated = [float(r) for r in RATIO.findall(line)]
+        claims = [r for r in stated if r not in WCAG_BARS] or []
+        if len(claims) != 1:
+            continue
+        true, said = _contrast(*colours), claims[0]
+        checked += 1
+        if abs(true - said) > max(0.1, 0.03 * true):
+            wrong.append(f"{colours[0]} vs {colours[1]} stated {said:g}:1, is {true:.2f}:1")
+    return checked, wrong
+
+
 def run_auto_check(check, text):
     t = check["type"]
     if t == "on_token_colours":
         off = _off_token_colours(text)
         return (not off), ("all hex colours are in " + TOKEN_FILE) if not off else ("not in token file: " + ", ".join(off))
+    if t == "contrast_claims":
+        checked, wrong = _contrast_claims(text)
+        need = check.get("min_checked", 0)
+        ok = not wrong and checked >= need
+        msg = f"{checked} stated ratios recomputed" + (", all true" if not wrong else "; wrong: " + "; ".join(wrong))
+        return ok, (msg if checked >= need else f"{msg}, fewer than {need} checkable")
     if t == "min_links":
         n = len(_links(text)); return n >= check["min"], f"{n} markdown links (min {check['min']})"
     if t == "min_citations":
@@ -146,6 +193,10 @@ def run_auto_check(check, text):
         # behavior the case's must list requires.
         allowed = {a.lower() for a in check.get("allow", [])}
         hits = [h for h in hits if h.lower() not in allowed]
+        # When the case allows a kind of flag whose wording it cannot predict ("[needs source]",
+        # "[source pending]"), it names the kind as a pattern.
+        if check.get("allow_regex"):
+            hits = [h for h in hits if not re.fullmatch(check["allow_regex"], h, re.I)]
         stubs = [] if _is_html(text, check.get("_path", "")) else ANGLE_STUB.findall(text)
         if stubs:
             hits.extend(f"<{s}>" for s in dict.fromkeys(stubs))

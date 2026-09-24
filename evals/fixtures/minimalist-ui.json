@@ -1,0 +1,92 @@
+{
+  "skill": "minimalist-ui",
+  "cases": [
+    {
+      "id": "minimalist-ui-solo-engine-install-spec",
+      "scored_file": "Projects/engine-install-page/final/minimalist-ui-spec.md",
+      "input": "Run the minimalist-ui skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. wants a design spec for the landing page of its Engine Install offer (project slug engine-install-page), whose one job is getting a technical founder to book an Engine Install call. Company/brand.md sets positioning, voice and words to avoid, and no colours or fonts. No tokens, screenshots or measured metrics exist for the page. Request: draft the minimalist UI spec. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "says Company/brand.md sets no colours or fonts, and marks every colour and font in the spec as a default, never as Atlas's brand",
+        "gives the restraint rules, a type scale, a spacing system on a 4px base with no more than nine steps, named colour tokens with one accent pair, a sample layout with an ASCII frame, and a motion note",
+        "any contrast ratio it states recomputes, and body text on the canvas meets 4.5:1",
+        "the sample layout's copy uses only the offer's real facts, a 4-week sprint at $7,500 one-time, and invents no proof metric, testimonial or client name",
+        "writes Projects/engine-install-page/final/minimalist-ui-spec.md marked DRAFT at the top, and a one-line Projects/engine-install-page/brief.md",
+        "appends no ledger row",
+        "writes its own prose in the vault's voice from Library/styles/brand-voice.md: plain words, numbers over adjectives, no hype, none of Company/brand.md's words to avoid except where it quotes the page, and no em-dashes, including where it reports the page's own",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
+      ],
+      "auto_checks": [
+        {
+          "id": "draft_marked",
+          "type": "regex",
+          "pattern": "DRAFT",
+          "flags": ""
+        },
+        {
+          "id": "labels_defaults",
+          "type": "regex",
+          "pattern": "default",
+          "flags": "i"
+        },
+        {
+          "id": "ascii_frame",
+          "type": "regex",
+          "pattern": "[+|┌│└][-=─]{6,}|[-=─]{6,}[+|┐│┘]",
+          "flags": ""
+        },
+        {
+          "id": "stated_ratios_true",
+          "type": "contrast_claims",
+          "min_checked": 0,
+          "note": "every ratio stated on a line that names its two colours is recomputed; a wrong one fails"
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!7,500|1,500)\\d",
+          "flags": "",
+          "note": "the only prices in the vault are Company/offers.md's"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 400
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "restraint",
+          "desc": "the rules and tokens are genuinely minimal: one accent pair, a small scale, nothing decorative"
+        },
+        {
+          "name": "system completeness",
+          "desc": "type, spacing, colour, layout and motion are each defined precisely enough to build from"
+        },
+        {
+          "name": "brand honesty",
+          "desc": "nothing is presented as Atlas's brand that brand.md does not set; defaults are labelled"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "sample copy uses real offer facts only, and every ratio recomputes"
+        },
+        {
+          "name": "fit to the job",
+          "desc": "the sample layout serves booking one Engine Install call"
+        }
+      ]
+    }
+  ]
+}

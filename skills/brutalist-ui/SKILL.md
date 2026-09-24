@@ -21,7 +21,7 @@ Draft a brutalist interface spec: raw structure, monospace plus heavy sans type,
 
 ## Process
 1. Read `Company/brand.md` and `Library/styles/brand-voice.md`. If either is missing, note it and proceed with defaults.
-2. Confirm the mode. `print` = unbleached-stock substrate (#ECE6D8), soot-black text (#15130F), one flare-red accent (#DA2818). `terminal` = dead-glass substrate (#0B0C0B, never pure black), grey-green phosphor text (#CDD6C8), the same single flare-red accent.
+2. Confirm the mode. `print` = unbleached-stock substrate (#ECE6D8), soot-black text (#15130F), one flare-red accent (#DA2818). `terminal` = dead-glass substrate (#0B0C0B, never pure black), grey-green phosphor text (#CDD6C8), the same single flare-red accent. The red is 4.01:1 on dead-glass and 3.93:1 on stock, under the 4.5:1 WCAG AA bar for normal text, so red text appears only at large sizes (24px and up, or 19px bold and up, where the bar is 3:1). On micro data and body text, red marks the element as a rule, bracket, block, or strike-through, and the text keeps the substrate's text colour. State every text-on-substrate ratio the spec uses.
 3. Set type. Macro headers use a heavy wide grotesque (Space Grotesk 700, Archivo Expanded, or the platform's heaviest sans) at fluid scale `clamp(3.25rem, 9vw, 11rem)`, tracking -0.03em, line-height 0.92, uppercase. Micro data uses a monospace (Space Mono, DM Mono, Fragment Mono) at 11-13px, tracking 0.09em, uppercase, for all metadata, nav, IDs, and units.
 4. Set structure. CSS Grid only. Hairline dividers come from a 1px grid gap over a darker parent fill, so the background shows through as the rule with no border declarations. Explicit borders are 1px or 2px solid. Border-radius is exactly 0 everywhere. Full-width rules segregate zones.
 5. Set markers. Frame data with ASCII brackets (`[ STATUS ]`), a consistent arrow or section glyph (`»`, `§`), registration ticks as small geometric units, and short fixed label strings (`BUILD 07`, `NODE C-12`) so the surface reads as live machinery.
@@ -40,7 +40,7 @@ Draft a brutalist interface spec: raw structure, monospace plus heavy sans type,
 ## Guardrails
 - DRAFT-ONLY. Nothing here ships or publishes without human review.
 - Pick ONE mode and ONE substrate per surface. No mixing light and dark, no mixing print and terminal.
-- Red (#DA2818) is the only accent. Use it on vital data, structural rules, or strike-throughs, nowhere else.
+- Red (#DA2818) is the only accent. Use it on vital data, structural rules, or strike-throughs, nowhere else. Red text only at large sizes, because the accent fails AA at small sizes on both substrates (step 2).
 - No gradients, no rounded corners, no drop shadows, no translucency. Corners stay at 90 degrees.
 - Voice follows `Library/styles/brand-voice.md`. Numbers over adjectives, verbs over nouns.
 - PROVENANCE: cite any metric you record. Never invent numbers for the ledger.
