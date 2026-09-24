@@ -53,7 +53,13 @@ ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blockli
 # Process, so /optimizer passed on a step that sorts files "by signal, not by hardcoded
 # name" while having no signals step at all. One numbered step must name the signals
 # file and cover contradiction, and say to check the premise before appending.
-ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.*contradict)(?=.*premise)", "a single step that appends to the signals file, covers contradiction, and checks the premise first")]
+ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.*contradict)(?=.*premise)", "a single step that appends to the signals file, covers contradiction, and checks the premise first"),
+                       # 2026-09-25: six of six judged YouTube-group runs stretched a claim past its source
+                       # ("one issue booked calls" became "every call"; an unread issue got a five-part structure)
+                       ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)", "a single step that checks each claim against its source, refuses every/all from one result, and states nothing about an asset not read"),
+                       # 2026-09-25: two runs seeded a pre-launch metric at 0, one of them at confirmed, because
+                       # the seeding rule said "baseline = current = the user-confirmed number" and none existed
+                       ("SEED a first row", r"__STEP__^(?=.*\bseed)(?=.*`unknown`)", "a step that seeds a metric with no recorded figure as `unknown`, not 0")]
 
 gaps = []
 guardrail_gaps = []
@@ -103,7 +109,8 @@ if gaps or guardrail_gaps:
     for slug, label in gaps:
         print(f"  {slug}: Outputs name {label}, no Process step writes or declines it")
     for slug, marker, label in guardrail_gaps:
-        where = "" if marker == "a universal rule" else " in Guardrails only"
+        where = ("" if marker == "a universal rule" else
+                 " in Guardrails only" if marker != "SEED a first row" else " in Outputs only")
         print(f"  {slug}: carries {marker}{where}; no Process step performs {label}")
     print("\nAdd a numbered Process step that does it, or one that says plainly why this")
     print("run does not, so the model executing the steps actually reads it.")

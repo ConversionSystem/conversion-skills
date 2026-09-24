@@ -141,6 +141,11 @@ def run_auto_check(check, text):
             elif p in low:
                 hits.append(p)
         hits += [m.group(0) for m in BRACKET_SLOT.finditer(text)]
+        # A case that asks the output to flag something ("flag it for confirmation")
+        # names the flag it expects in "allow", so the check does not fail the very
+        # behavior the case's must list requires.
+        allowed = {a.lower() for a in check.get("allow", [])}
+        hits = [h for h in hits if h.lower() not in allowed]
         stubs = [] if _is_html(text, check.get("_path", "")) else ANGLE_STUB.findall(text)
         if stubs:
             hits.extend(f"<{s}>" for s in dict.fromkeys(stubs))

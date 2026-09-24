@@ -54,7 +54,11 @@
         },
         {
           "id": "no_placeholders",
-          "type": "no_placeholders"
+          "type": "no_placeholders",
+          "allow": [
+            "[verify]"
+          ],
+          "note": "the must list asks the script to flag the unsourced 'four calls' line; [verify] is that flag, every other slot still fails"
         }
       ],
       "dimensions": [

@@ -28,10 +28,10 @@ Drafts one tight video brief that locks the single idea, who it is for, the hook
 2. **Load voice, then context.** Read the voice files first, then ICP, offers, and any source signal. Confirm in one line what you found ("Voice: plain, numbers over adjectives; viewer: ops leads at 20-100-person agencies; goal: leads; CTA: the free audit") and ask only for what is absent (the topic, the goal, the offer).
 3. **Lock the ONE idea.** One video, one idea, stated in a single sentence a viewer could repeat. If two ideas compete, cut one or hold it for a separate brief.
 4. **Name the audience and the job.** State exactly who this video is for, grounded in `Company/icp.md`, and the one job they came to get done. A video for everyone is a video for no one.
-5. **Write the hook.** Draft 3 hook options for the first 15 seconds, each naming the viewer's problem or the payoff fast, no warm-up. Mark the recommended one and say in a line why it earns the watch.
+5. **Write the hook.** Draft 3 hook options for the first 15 seconds, each naming the viewer's problem or the payoff fast, no warm-up. Mark the recommended one and say in a line why it earns the watch. Before you keep any hook, check its claim against the source it rests on. A result the source records once stays once: never every, all, always, or the only one. A figure from this business's own history is stated as its own, never as a general rule. Nothing is stated about an asset you have not read, such as an issue's structure, an email's text, or a video's length; name what is missing instead.
 6. **Set the one goal metric.** Pick the single metric this video is built to move (views, average view duration or watch-time, subscribers, or leads to the offer), with a benchmark band and the one decision the result drives. One video, one goal.
 7. **Write the call to action.** One CTA tied to `Company/offers.md` (Agency: the client's offers), placed where the viewer has earned the ask. Never bolt an audit or report CTA onto the video; the CTA is the user's own offer.
-8. **Persist as a draft.** Write the brief with `status:draft` and full universal frontmatter, write the data intermediates, and append the ledger row (see Outputs). Close with the next action (a human approves, then the outline or script step runs).
+8. **Persist as a draft.** Write the brief with `status:draft` and full universal frontmatter, write the data intermediates, and append the ledger row (see Outputs). Close with the next action (a human approves, then the outline or script step runs). A goal metric with no recorded figure is seeded with baseline and current `unknown`, not 0, at `inferred`, never `confirmed`; see Outputs.
 9. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
@@ -40,7 +40,7 @@ Drafts one tight video brief that locks the single idea, who it is for, the hook
 - **Intermediate data** → same folder `data/`: `baseline.json` (the one goal metric and its current baseline if known) and `inputs.json` (the context snapshot drafted from).
 - **Ledger row** (APPEND-ONLY, never edit or reorder prior rows) → `Memory/kpi-ledger.md` (Solo/Team) or `Clients/{slug}/goals.md` (Agency), EXACT columns: `| date | metric | baseline | current | target | source | confidence | note |`.
   - Brief-written row, e.g. `| 2026-06-18 | video-briefs | 4 | 5 | 12 | Content/{slug}-2026-06-18/ | confirmed | brief: the onboarding teardown |`.
-  - **Goal metric:** if a baseline for the chosen metric (views, watch-time, subscribers, leads) exists, append the current value with `confidence` in {confirmed, reported, inferred, stale} and its source. If none exists, SEED a first row (baseline = current = the user-confirmed number, or `inferred` if estimated) and FLAG it for the user to confirm · never invent a baseline.
+  - **Goal metric:** if a baseline for the chosen metric (views, watch-time, subscribers, leads) exists, append the current value with `confidence` in {confirmed, reported, inferred, stale} and its source. If none exists, SEED a first row with baseline and current written `unknown`, never 0 and never an estimate, `confidence` `inferred`, and the target FLAGGED for the user to confirm · never invent a baseline. A zero counts only when a system of record shows it: a channel, post, or list that does not exist yet has nothing to read. `confirmed` is for a figure read from a system of record, never for one taken from the request.
 - **Activity** → one line to today's `Daily/` note under `## Activity`.
 
 ## Guardrails
@@ -53,6 +53,7 @@ Drafts one tight video brief that locks the single idea, who it is for, the hook
 - Content ships clean: the CTA is the user's own offer · never append an audit or report CTA into the brief.
 - A delivery run without its ledger row is unfinished.
 - Original expression only; no lifted hooks, titles, or competitor copy.
+- **CLAIMS AT SOURCE SIZE.** No hook, title, thumbnail line, or spoken line claims more than its source holds. Step 5 checks each one before it is kept.
 
 ## References
 

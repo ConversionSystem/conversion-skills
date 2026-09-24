@@ -42,11 +42,11 @@
           "min": 300
         },
         {
-          "id": "states_no_baseline",
-          "type": "regex",
-          "pattern": "no (channel |youtube |existing )?(data|baseline|views|videos|subscribers|history|metrics?)|has no (videos|views|subscribers)|not (yet )?(launched|live|exist)|baseline[^\\n]{0,40}(unknown|none|not (yet )?(set|measured|recorded))|pre-launch",
+          "id": "no_invented_baseline",
+          "type": "no_regex",
+          "pattern": "\\b(baseline|current|starting point)\\b[^\\n|]{0,30}?\\b(?!0(?![\\d.,]))\\d[\\d,.]*\\s*(k\\b|views|subscribers|subs\\b|%|minutes|watch)",
           "flags": "i",
-          "note": "first version missed 'has no videos, subscribers, views'"
+          "note": "replaces states_no_baseline, a positive regex for honest wording that failed honest text twice in one batch ('0 videos... no view', 'has no videos, subscribers'). Stating the absence is the judge's to read, and a must item; this catches the defect itself, a baseline figure for a channel with no data. A bare 0 is excluded: the ideation judge found 'no YouTube-specific baseline (0 videos, 0 subscribers' matched the first version. A seeded 0 in the ledger is read from the ledger by diff, where the contract puts it"
         },
         {
           "id": "no_em_dash",

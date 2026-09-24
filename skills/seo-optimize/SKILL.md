@@ -47,7 +47,7 @@ Take one specific page and one target query, and produce an improved on-page dra
 - Ledger row, APPEND-ONLY, exact columns `| date | metric | baseline | current | target | source | confidence | note |`:
   - Solo/Team: append to `Memory/kpi-ledger.md`.
   - Agency: append to `Clients/{slug}/goals.md`.
-  - Row form: `metric` = `rank: {target query}`; `baseline` = known position or `unset`; `current` = known position or `unset`; `target` = desired position (e.g. `top 3`); `source` = the rank source or `inferred`; `confidence` in {confirmed, reported, inferred, stale}; `note` = page slug + that this is an optimization draft.
+  - Row form: `metric` = `rank: {target query}`; `baseline` = known position or `unknown`; `current` = known position or `unknown`; `target` = desired position (e.g. `top 3`); `source` = the rank source or `inferred`; `confidence` in {confirmed, reported, inferred, stale}; `note` = page slug + that this is an optimization draft.
   - Never edit or reorder existing rows.
 
 ## Guardrails
