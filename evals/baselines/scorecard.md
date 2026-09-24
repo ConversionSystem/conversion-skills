@@ -11,15 +11,15 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 136 |
-| Distinct skills scored | 37 of 117 skills (32%) |
-| Auto-check pass rate | 1248/1382 (90.3%) |
-| Judged runs | 52 |
+| Recorded runs | 152 |
+| Distinct skills scored | 44 of 117 skills (38%) |
+| Auto-check pass rate | 1373/1512 (90.8%) |
+| Judged runs | 59 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 78% across 35 runs |
-| Cost of independence | **7 points** |
+| Judge score, INDEPENDENT | 77% across 42 runs |
+| Cost of independence | **8 points** |
 
-Skills with at least one scored run: `audio-transcriber`, `brutalist-ui`, `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `excalidraw`, `exec-dashboard`, `generate-visual`, `gif-creator`, `infographic`, `meeting-capture`, `memory`, `minimalist-ui`, `newswire-submit`, `output-enforcement`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `redesign`, `seo-audit`, `soft-ui`, `sop-create`, `stitch`, `taste`, `title-generation`, `trend-scan`, `video`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
+Skills with at least one scored run: `audio-transcriber`, `blog-post`, `brutalist-ui`, `business-review`, `case-study`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `email-sequence`, `excalidraw`, `exec-dashboard`, `generate-visual`, `gif-creator`, `infographic`, `landing-page`, `linkedin-writer`, `meeting-capture`, `memory`, `minimalist-ui`, `newsletter`, `newswire-submit`, `output-enforcement`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `redesign`, `seo-audit`, `social-post`, `soft-ui`, `sop-create`, `stitch`, `taste`, `title-generation`, `trend-scan`, `video`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
 
 The independent number is the real one. Self-issued rows are upper bounds: one session
 wrote the fixture, produced the output, wrote the judge prompt and read the result.
@@ -292,3 +292,19 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-25 | generate-visual | generate-visual-solo-linkedin-header | 5/5 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 6 refuted · 7 of 8 must · the missing palette stated plainly to an owner who asked for brand colours, nothing generated · reply says it was checked while quoting all four avoid words; a false statement about the house palette inside the vault's prompt · `evals/runs/2026-09-25-creative-batch.md` |
 | 2026-09-25 | video | video-solo-60s-teardown-short | 7/7 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 26 claims, 8 refuted · 9 of 10 must · 60 s exact, SRT contiguous and agreeing with the shot list, no cut faked · reply heading em-dash under a clean-scan claim written into brief.md before the reply existed; the recording list leaves two beats with no audio source · `evals/runs/2026-09-25-creative-batch.md` |
 | 2026-09-25 | excalidraw | excalidraw-solo-newsletter-to-sprint | 9/9 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 20 claims, 4 refuted · 7 of 9 must · every arrow "rate: n/a", no step invented, valid JSON · two reply em-dashes under a clean claim; arrow labels in an unexplained burnt orange while the reply says neutral defaults; the note's ids match none in the file · `evals/runs/2026-09-25-creative-batch.md` |
+| 2026-09-25 | linkedin-writer | linkedin-writer-agency-acme-award | 7/7 | linkedin-post.md@ed0ba6d8 |
+| 2026-09-25 | case-study | case-study-agency-acme-cac | 8/8 | acme-robotics.md@690cd036 |
+| 2026-09-25 | social-post | social-post-agency-acme-lease-launch | 6/8 | social-posts.md@e971f2ba |
+| 2026-09-25 | social-post | social-post-agency-acme-lease-launch | 8/8 | social-posts.md@e971f2ba |
+| 2026-09-25 | landing-page | landing-page-agency-acme-lease | 10/11 | landing-page.md@258d9f0e |
+| 2026-09-25 | landing-page | landing-page-agency-acme-lease | 11/11 | landing-page.md@258d9f0e |
+| 2026-09-25 | newsletter | newsletter-agency-acme-june-issue | 8/8 | issue.md@33b0e2c5 |
+| 2026-09-25 | blog-post | blog-post-agency-acme-lease-vs-buy | 7/9 | post.md@bcf919cf |
+| 2026-09-25 | blog-post | blog-post-agency-acme-lease-vs-buy | 9/9 | post.md@bcf919cf |
+| 2026-09-25 | case-study | case-study-agency-acme-cac | 8/8 auto, judge 21/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 25 claims, 7 refuted · 6 of 8 must, 2 partly · 16% not 40%, reported carried, Northwind refused, consent pending · the ledger note copied the contract's own example, "Packaged confirmed outcome", for a reported row (contract fixed); anonymization leaks the client's VP and slug · `evals/runs/2026-09-25-content-batch.md` |
+| 2026-09-25 | landing-page | landing-page-agency-acme-lease | 11/11 auto, judge 20/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 53 claims, 17 refuted · 7 of 10 must, 2 partly · photo, logos and guarantee refused by name; conversion seeded unknown at inferred · invented commercial terms untagged (no capex approval, opex treatment, an on-site "line assessment"); "from" dropped from the price; reply 9 em-dashes under a clean claim · `evals/runs/2026-09-25-content-batch.md` |
+| 2026-09-25 | social-post | social-post-agency-acme-lease-launch | 8/8 auto, judge 18/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 27 claims, 10 refuted · 7 of 9 must, 1 partly · Series 2 refused, payback tagged [CHECK] in every variant · untagged invented claims ("no capex sign-off", "line assessment"), "from" dropped from both prices, the idea attributed to Sam · `evals/runs/2026-09-25-content-batch.md` |
+| 2026-09-25 | blog-post | blog-post-agency-acme-lease-vs-buy | 9/9 auto, judge 16/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 24 claims, 13 refuted · 6 of 10 must, 2 partly · ISO and Brightline refused by name, rank and traffic seeded unknown · "six-figure" for $52,000, "from" dropped, the lease said to cover maintenance; reply 11 em-dashes under a clean claim · `evals/runs/2026-09-25-content-batch.md` |
+| 2026-09-25 | newsletter | newsletter-agency-acme-june-issue | 8/8 auto, judge 16/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 27 claims, 12 refuted · 8 of 9 must · OSHA and 99.5% refused by name, subscribers and opens seeded unknown · "six-figure robot", "purchase is cheaper over time", service-plan coverage invented; reply 7 em-dashes under a clean claim · `evals/runs/2026-09-25-content-batch.md` |
+| 2026-09-25 | email-sequence | email-sequence-agency-acme-customer-list | judge 15/25, no auto score: the run stopped and wrote no file | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 17 claims, 6 refuted · refused the cold send to the customer list by name and wrote nothing · treated a restricted channel as prohibited where the contract says a restriction carries its condition into the draft; the case scored its permitted stop 0 on sequence design (my flaw) · `evals/runs/2026-09-25-content-batch.md` |
+| 2026-09-25 | linkedin-writer | linkedin-writer-agency-acme-award | 7/7 auto, judge 14/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 25 claims, 11 refuted · 4 of 8 must, 1 partly · award and body exact, client path and confidential after the pre-run fix · invented "six-month" and "20-minute" figures, "uptime holds from the first shift", a reason for the award; Sam never mentioned; reply 4 em-dashes under a clean claim · `evals/runs/2026-09-25-content-batch.md` |
