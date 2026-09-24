@@ -66,8 +66,10 @@ ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.
                        # ("one issue booked calls" became "every call"; an unread issue got a five-part structure)
                        ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)", "a single step that checks each claim against its source, refuses every/all from one result, and states nothing about an asset not read"),
                        # 2026-09-25: two runs seeded a pre-launch metric at 0, one of them at confirmed, because
-                       # the seeding rule said "baseline = current = the user-confirmed number" and none existed
-                       ("SEED a first row", r"__STEP__^(?=.*\bseed)(?=.*`unknown`)", "a step that seeds a metric with no recorded figure as `unknown`, not 0")]
+                       # the seeding rule said "baseline = current = the user-confirmed number" and none existed.
+                       # The first marker matched only the words "SEED a first row" and missed four skills that
+                       # say "SEED the metric with a first row"; it is a pattern now.
+                       (r"re:(?i)\bSEED\b[^.]{0,40}\bfirst row", r"__STEP__^(?=.*\bseed)(?=.*`unknown`)", "a step that seeds a metric with no recorded figure as `unknown`, not 0")]
 
 gaps = []
 guardrail_gaps = []
@@ -106,7 +108,8 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
             return any(rx.search(st) for st in steps)
         return re.search(proof, process)
     for marker, proof, label in ENFORCED_GUARDRAILS:
-        if marker in text and not proven(proof):
+        present = re.search(marker[3:], text) if marker.startswith("re:") else marker in text
+        if present and not proven(proof):
             guardrail_gaps.append((slug, marker, label))
     for proof, label in ENFORCED_ALWAYS:
         if not re.search(proof, process):
@@ -136,13 +139,24 @@ if vocab_gaps:
         print(f"  {slug}:{n}: confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}")
     sys.exit(1)
 
+# Retired wording: the seeding sentence that put a 0 into the ledger for things that did not exist yet.
+RETIRED = [(r"baseline = current = the user-confirmed \w+", "seed a missing baseline as `unknown`, never the user-confirmed number that does not exist")]
+retired_hits = [(p.split("/")[1], why) for p in sorted(glob.glob("skills/*/SKILL.md"))
+                for rx, why in RETIRED if re.search(rx, open(p).read())]
+if retired_hits:
+    print("FAIL: a skill still carries retired wording\n")
+    for slug, why in retired_hits:
+        print(f"  {slug}: {why}")
+    sys.exit(1)
+
 if gaps or guardrail_gaps:
     print("FAIL: a skill promises something its own Process never reaches\n")
     for slug, label in gaps:
         print(f"  {slug}: Outputs name {label}, no Process step writes or declines it")
     for slug, marker, label in guardrail_gaps:
         where = ("" if marker == "a universal rule" else
-                 " in Guardrails only" if marker != "SEED a first row" else " in Outputs only")
+                 " in Outputs only" if "SEED" in marker else " in Guardrails only")
+        marker = "the seeding rule" if marker.startswith("re:") else marker
         print(f"  {slug}: carries {marker}{where}; no Process step performs {label}")
     print("\nAdd a numbered Process step that does it, or one that says plainly why this")
     print("run does not, so the model executing the steps actually reads it.")
