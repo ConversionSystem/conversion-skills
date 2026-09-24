@@ -2,7 +2,9 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'llms.txt', '.github/workflows/pages.yml']
+    # Every source the deploy step copies must be listed here, or a change to it never
+    # reaches the live site. check-counts.sh fails the build when the two lists disagree.
+    paths: ['site/**', 'llms.txt', 'SKILLS.md', 'docs/**', 'evals/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
