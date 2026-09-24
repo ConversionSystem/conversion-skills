@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-24 (the live docs deploy when the docs change)
+
+Found by checking that alpha.8 reached the live site. The Pages deploy publishes `docs/`, `SKILLS.md` and `evals/`, but it only ran when `site/`, `llms.txt` or the workflow itself changed. The constraints fix changed `docs/roadmap.md` and the skills, so nothing deployed: the live roadmap still said the constraints file "is read by 29 skills" after the repo said 28. A judged run appending scorecard rows would never have reached the site either.
+
+- **The trigger paths now cover everything the deploy publishes.**
+- **Gated.** The count check already reads the published list from the workflow; it now also fails when a published file matches no trigger path, naming each one. Proven by restoring the old trigger list: it names every uncovered doc.
+
 ## 2026-09-24 (v2.0.0-alpha.8, constraints first, in the steps that run)
 
 Released as v2.0.0-alpha.8 together with the drift fixes in the entry below.

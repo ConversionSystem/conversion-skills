@@ -33,6 +33,17 @@ def published():
         if m:
             out += glob.glob(m.group(1))
     return out
+# The deploy only runs when a file under its trigger paths changes. Until 2026-09-24 the
+# triggers covered site/ and llms.txt while the deploy also published docs/, SKILLS.md and
+# evals/, so a docs-only change merged and the live docs stayed stale: the roadmap said
+# "read by 29 skills" on the site after the repo said 28. Every published file must match
+# a trigger path, or the build fails.
+def trigger_gaps():
+    import fnmatch
+    y = open(".github/workflows/pages.yml").read()
+    m = re.search(r"^\s*paths:\s*\[(.*?)\]", y, re.M)
+    pats = re.findall(r"'([^']+)'", m.group(1)) if m else []
+    return [f for f in published() if not any(fnmatch.fnmatch(f, p) for p in pats)]
 EXEMPT_PREFIX = ("evals/runs/",)     # dated records: they state what was true that day
 SURFACES = sorted(set(published()) | {
     "README.md", "BRAND.md", "GLOSSARY.md", "CONTRIBUTING.md",
@@ -107,6 +118,9 @@ for f in SURFACES:
             for m in rx.finditer(l):
                 if int(m.group(1)) != want():
                     fail.append(f"{f}:{i} {label} {m.group(1)} != {want()}: {raw.strip()[:80]}")
+
+for f in trigger_gaps():
+    fail.append(f"{f} is published by the Pages deploy but no trigger path covers it, so edits to it never go live")
 
 # The version names a set of skills. PR #59 added two skills and left the version at
 # 2.0.0-alpha.7, so one version string named the 115 skills in the tag and the 117 on
