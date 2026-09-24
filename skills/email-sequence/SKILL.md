@@ -21,7 +21,7 @@ Draft a 3-6 email outbound or nurture sequence in the business's voice, each ema
 - Optional: any prior baseline reply rate or booked-call rate (from Memory/kpi-ledger.md or Clients/{slug}/goals.md).
 
 ## Process
-1. Confirm scope: ask the user for sequence type (outbound or nurture), email count (3-6, default 4), and the target segment if more than one ICP exists. Do not block · infer sensible defaults and state them.
+1. Confirm scope: ask the user for sequence type (outbound or nurture), email count (3-6, default 4), and the target segment if more than one ICP exists. Do not block · infer sensible defaults and state them. Then, before anything is drafted, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A claim, term, or channel it prohibits is refused by name with its reason, never softened into something close. A restricted one carries its condition into the draft. If the file does not exist, say so and ask before drafting any public claim.
 2. Load voice first: read Library/styles/brand-voice.md + Company/brand.md (Agency: Clients/{slug}/context/brand.md). Capture tone rules and banned phrases. Every email is written in this voice.
 3. Load substance: read Company/offers.md and Company/icp.md. Extract the offer promise, proof points, the single primary CTA, the segment's top 2-3 pains, buying triggers, and likely objections.
 4. Design the arc across the chosen count. Each email advances one job: e.g. (1) relevance + hook, (2) problem/pain agitation, (3) proof/social proof, (4) objection handling, (5) direct ask, (6) breakup. Trim to the chosen count; never pad. One CTA per email, all pointing to the same conversion action (e.g. book a call).

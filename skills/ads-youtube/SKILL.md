@@ -22,7 +22,7 @@ Plan a YouTube video ad campaign before a single dollar is spent. Pick formats, 
 - Optional connectors registered in _system/connectors.md (an ad platform export, an analytics export). Default to a provided export or a described manual setup. No credentials in the vault.
 
 ## Process
-1. Read the inputs above. If offer, ICP, goal, or budget is missing, ask once, then proceed with stated assumptions and label them.
+1. Read the inputs above. If offer, ICP, goal, or budget is missing, ask once, then proceed with stated assumptions and label them. Then, before any channel is planned, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel it prohibits is refused by name with its reason, never planned around or quietly swapped for a neighbour. A restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending any channel.
 2. Set the goal and the metric. Map the primary goal to one measured outcome (view rate, cost per view, leads, cost per acquisition) and record the baseline from Memory/kpi-ledger.md. Note the target.
 3. Choose campaign types. Pick from the three and say why each fits the goal:
    - In-stream (skippable): plays before or during other videos, viewer can skip after five seconds, you pay on a watched view or an action. Best for reach plus direct response.

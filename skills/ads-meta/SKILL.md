@@ -22,7 +22,7 @@ Draft a Meta Ads build or optimization brief: campaign structure, audience appro
 - Baseline metrics from `Memory/kpi-ledger.md` if a prior run exists.
 
 ## Process
-1. Read the offer, goal, ICP, and voice. Confirm one offer and one primary conversion event. If either is unclear, write the open question into the brief and continue with a stated assumption.
+1. Read the offer, goal, ICP, and voice. Confirm one offer and one primary conversion event. If either is unclear, write the open question into the brief and continue with a stated assumption. Then, before any channel is planned, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel it prohibits is refused by name with its reason, never planned around or quietly swapped for a neighbour. A restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending any channel.
 2. Set the campaign objective. Map the goal to a Meta objective (Sales, Leads, Traffic, Awareness, App). Note budget level: campaign budget (Advantage campaign budget) for consolidated learning, or ad set budget when you need control per audience.
 3. Lay out structure. Recommend a consolidated build: few ad sets, several ads each, so the system exits the learning phase. Record the target of roughly 50 conversion events per ad set per week as the signal floor, and flag ad sets that cannot reach it.
 4. Choose the audience approach for each ad set:

@@ -23,7 +23,7 @@ Turn Company files into a ready-to-build paid-ads campaign plan: one objective, 
 - From the operator: total monthly budget, geography, and any channel you must use or avoid. If a budget is missing, propose a test budget and mark it as an assumption.
 
 ## Process
-1. Read `Company/offers.md`, `Company/icp.md`, and `Company/strategy.md`. If any is missing, list what is missing in the plan and proceed with stated assumptions rather than inventing facts.
+1. Read `Company/offers.md`, `Company/icp.md`, and `Company/strategy.md`. If any is missing, list what is missing in the plan and proceed with stated assumptions rather than inventing facts. Then, before any channel is planned, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel it prohibits is refused by name with its reason, never planned around or quietly swapped for a neighbour. A restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending any channel.
 2. Set ONE objective tied to the buyer action in the offer (lead, booked call, purchase, install). Map it to a measurable target using `Memory/kpi-ledger.md` if a baseline exists, otherwise mark the target as inferred.
 3. Choose the channel from where the ICP actually spends attention and how the offer converts: search for active demand, social feeds for created demand, video for reach and warming. Name the primary channel and at most one secondary, with one sentence each on why.
 4. Draft the account structure: campaigns by objective or funnel stage, ad sets or ad groups by audience or theme, and the naming convention (for example `{channel}-{objective}-{audience}-{date}`).

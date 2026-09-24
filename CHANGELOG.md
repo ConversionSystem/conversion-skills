@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-24 (v2.0.0-alpha.8, constraints first, in the steps that run)
+
+Released as v2.0.0-alpha.8 together with the drift fixes in the entry below.
+
+Found while fixing the report's findings, and not in the report. The constraints gate said 28 skills were guarded: 12 that plan an ad channel and 16 that write public claims, each required to read the business's constraints file before planning or drafting. It checked for one thing, a CONSTRAINTS FIRST line in Guardrails. **26 of the 28 never mentioned the file anywhere in their Process.** `/ads-google`'s context step loaded offers, ICP and cost targets, and not constraints. Only `/press-release` and `/newswire-submit`, the newest two, did it in their steps.
+
+- **This is the defect judged runs have now shown twice.** A rule declared in Guardrails is background the model reads; the numbered steps are what it executes. Moving the signals rule into Process took a judged run from zero rows appended to nine. Moving the brand scan into Process took four runs from 32 em-dashes to one. Constraints is the highest-stakes of the three: for a licensed operator in cannabis, firearms, alcohol, healthcare or finance, a channel planned around the file is licence exposure, not a style miss.
+- **Fixed in step 1 of all 26**, so the read happens before anything is planned or drafted and no step number moves. Six of the skills cite their own steps by number, eleven references in all, and inserting a new step would have silently pointed every one at the wrong step. Channel skills refuse a prohibited channel by name and carry a restricted one's condition into the plan; claim skills refuse a prohibited claim or term by name rather than softening it into something close. A missing file is stated and asked about, never read as permission.
+- **Gated.** `check-constraints.py` now fails a guarded skill whose Process step 1 or 2 does not read the file. Proven two ways: a skill with the read removed fails, and a skill with the read moved to step 3 fails.
+- **Not yet proven in a run.** None of the 26 has a judged run: the twelve ads skills have no test case at all, and that batch waits on the ad-export decision. The next judged batch is the test, as it was for the other two.
+
 ## 2026-09-24 (numbers that cannot drift)
 
 The 2026-09-24 repo report found that nothing inside the repo was broken and that everything which copied a number out of it had drifted. The catalog grew from 115 to 117 skills on 2026-09-14, and ten days later the company site, three public files in this repo, and the version string still described 115. Each fix below comes with a check that fails the build if it drifts again, proven against a planted regression before it was wired in.

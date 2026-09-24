@@ -22,7 +22,7 @@ Draft native TikTok creative angles, hooks, targeting, and Spark Ad setup, then 
 - Daily budget and target cost per result.
 
 ## Process
-1. Confirm scope: new creative, account review, or both. If Agency, confirm the active client and read only that client's folder under `Clients/{slug}/`.
+1. Confirm scope: new creative, account review, or both. If Agency, confirm the active client and read only that client's folder under `Clients/{slug}/`. Then, before any channel is planned, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel it prohibits is refused by name with its reason, never planned around or quietly swapped for a neighbour. A restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending any channel.
 2. Load context. Read `Company/offers.md`, `Company/icp.md`, and `Library/styles/brand-voice.md` (Agency: the client's voice file). Pull any prior decisions from `Memory/decisions/`.
 3. If an export exists, score the account on five weighted areas: creative (30), tracking (25), bid and budget (20), structure (15), results (10). Mark each check pass, watch, or fail.
    - Creative: 6 or more videos per ad group, all 9:16 at 1080x1920, native and not corporate, hook in the first 1 to 3 seconds, sound-on with trending audio, custom CTA, text and logo inside the safe zone.

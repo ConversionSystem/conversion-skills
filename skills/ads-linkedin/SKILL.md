@@ -21,7 +21,7 @@ Draft and tune LinkedIn Ads campaigns for B2B and account-based marketing. Targe
 - _system/connectors.md to see if a LinkedIn export or analytics connector is registered. Default to a provided export when no connector exists.
 
 ## Process
-1. Read the offer, ICP, and account tiers. Confirm the campaign objective by funnel stage (awareness, lead capture, or pipeline). State it in one line.
+1. Read the offer, ICP, and account tiers. Confirm the campaign objective by funnel stage (awareness, lead capture, or pipeline). State it in one line. Then, before any channel is planned, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel it prohibits is refused by name with its reason, never planned around or quietly swapped for a neighbour. A restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending any channel.
 2. Build the audience. Use specific job titles, not just functions, plus seniority and company size that match the ICP. Add matched audiences (site retargeting, contact lists) where data exists. Keep audience expansion off for precision and on only for reach. Note minimum audience size of 500 for delivery.
 3. For ABM, segment the target-account list into tiers (1, 2, 3) and draft messaging per tier. Note that company-list targeting supports large uploads, so flag any list that is too small to deliver.
 4. Pick formats. Default to two or more for a test (single-image, document, video, and a personal-post format for B2B reach). Recommend a budget share for personal-post ads when the offer suits credibility-led reach.
