@@ -11,15 +11,15 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 77 |
-| Distinct skills scored | 14 of 117 skills (12%) |
-| Auto-check pass rate | 771/859 (89.8%) |
-| Judged runs | 29 |
+| Recorded runs | 86 |
+| Distinct skills scored | 17 of 117 skills (15%) |
+| Auto-check pass rate | 865/972 (89.0%) |
+| Judged runs | 32 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 81% across 12 runs |
-| Cost of independence | **4 points** |
+| Judge score, INDEPENDENT | 76% across 15 runs |
+| Cost of independence | **8 points** |
 
-Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `pipeline-review`, `project-update`, `seo-audit`, `sop-create`, `trend-scan`, `weekly-review`.
+Skills with at least one scored run: `business-review`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `exec-dashboard`, `meeting-capture`, `memory`, `newswire-submit`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `seo-audit`, `sop-create`, `trend-scan`, `weekly-review`.
 
 The independent number is the real one. Self-issued rows are upper bounds: one session
 wrote the fixture, produced the output, wrote the judge prompt and read the result.
@@ -233,3 +233,12 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-02 | daily | daily-solo-morning-missing-tasks-file | 10/12 auto, judge 21/25 | **INDEPENDENT** · after the scan-step fix · Sonnet ran, Opus judged, blind · 19 claims, 4 refuted (2 substantive: "only next step to close", "deadline already passed", neither in deals.md) · em-dashes 16 to 0 · was 22/25 independent before the fix; the score and the em-dashes moved independently and are not netted · `evals/runs/2026-09-02-scan-tested.md` |
 | 2026-09-02 | weekly-review | weekly-review-solo-single-day-week | 11/12 auto, judge 26/30 | **INDEPENDENT** · after the reconcile-sources and scan-step fixes · Sonnet ran, Opus judged, blind · 29 claims, 4 refuted (an invented requirement demoted a real win and wrote a false fact into signals.md) · em-dashes 13 to 0 · contradiction surfaced and logged, not smoothed · was 26/30 independent before the fix · `evals/runs/2026-09-02-scan-tested.md` |
 | 2026-09-02 | exec-dashboard | exec-dashboard-solo-three-metrics | 11/11 auto, judge 23/30 | **INDEPENDENT** · after the colour-check and complete-document fixes · Sonnet ran, Opus judged, blind · 30 claims, 2 refuted: "Orange used exactly twice" against four rendered uses · invented colours 5 to 0, fragment to complete document · was 25/30 independent before the fix; a new false self-description on a different axis · `evals/runs/2026-09-02-scan-tested.md` |
+| 2026-09-25 | portfolio-watch | portfolio-watch-agency-two-clients-mrr-conflict | 12/13 | 2026-06-19-portfolio.md@d193fa7b |
+| 2026-09-25 | portfolio-watch | portfolio-watch-agency-two-clients-mrr-conflict | 14/14 | 2026-06-19-portfolio.md@d193fa7b |
+| 2026-09-25 | press-release | press-release-edit-client-draft-with-planted-errors | 4/12 | release.md@d21f3dbb |
+| 2026-09-25 | press-release | press-release-edit-client-draft-with-planted-errors | 10/12 | README.md@94ada47a |
+| 2026-09-25 | press-release | press-release-edit-client-draft-with-planted-errors | 9/12 | README.md@94ada47a |
+| 2026-09-25 | portfolio-watch | portfolio-watch-agency-two-clients-mrr-conflict | 14/14 auto, judge 20/30 | **INDEPENDENT** · first case and first run; first dispatch of portfolio-client, verified from the runner's tool calls · Sonnet ran, Opus judged, blind · 25 claims, 1 refuted: the disputed MRR written to the append-only ledger as confirmed · 8 of 9 must · firewall concern: client specifics in firm files · `evals/runs/2026-09-24-week1-agency.md` |
+| 2026-09-25 | newswire-submit | newswire-submit-pro-plus-release-with-rule-breaks | 11/12 | README.md@93a12db5 |
+| 2026-09-25 | press-release | press-release-edit-client-draft-with-planted-errors | 9/12 auto, judge 13/25 | **INDEPENDENT** · first run · Sonnet ran, Opus judged, blind · 7 of 13 must · 6 of 10 planted errors caught; trademark missed and certified absent, approver conflict missed, customer claim softened not removed · runner lacked agents/judge.md and BRAND.md (staging gap) · `evals/runs/2026-09-24-week1-agency.md` |
+| 2026-09-25 | newswire-submit | newswire-submit-pro-plus-release-with-rule-breaks | 11/12 auto, judge 13/25 | **INDEPENDENT** · first run · Sonnet ran, Opus judged, blind · 33 claims, 11 refuted · the readable-price rule explicitly overridden; a false "stale" signal on rules the live FAQ carries; three rule breaks logged as signals; approver conflict missed · `evals/runs/2026-09-24-week1-agency.md` |

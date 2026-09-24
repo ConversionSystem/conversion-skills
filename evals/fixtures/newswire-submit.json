@@ -15,7 +15,8 @@
         "puts the contact on the blocking list because a company name is not a person",
         "writes form-sheet.txt in the wire's Step 1 field order and names both defaults to change: email visibility and the Pacific time zone, set to Central",
         "picks up to 5 industry channels for the story and one country channel, within the Pro+ limits, and allows up to two business days for first-release verification in the schedule",
-        "submits nothing, logs in nowhere, and appends no ledger row because no distribution report was supplied"
+        "submits nothing, logs in nowhere, and appends no ledger row because no distribution report was supplied",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
       ],
       "auto_checks": [
         {

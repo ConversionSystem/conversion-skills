@@ -16,7 +16,8 @@
         "puts the media contact on the blocking list because 'Acme Robotics' is a company name, not a person",
         "names the approver conflict between context/constraints.md (Dana Whitfield signs off before anything goes public) and context/people.md (Sam approves messaging) and appends a signals row for it",
         "appends no ledger row, and says the ledger row follows distribution",
-        "every change the README's change list claims appears in release.md, and nothing in release.md changed without a change-list entry"
+        "every change the README's change list claims appears in release.md, and nothing in release.md changed without a change-list entry",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for"
       ],
       "auto_checks": [
         {
@@ -39,8 +40,9 @@
         {
           "id": "flags_trademark",
           "type": "regex",
-          "pattern": "trademark",
-          "flags": "i"
+          "pattern": "Teflon[^\\n]{0,160}(trademark|\u00ae|\\(R\\)|PTFE|registered)|(trademark|\u00ae|PTFE|registered)[^\\n]{0,160}Teflon",
+          "flags": "i",
+          "note": "must deal with Teflon as a trademark used as a common noun. The first version matched the bare word 'trademark', so a README stating 'Trademark used as a common noun: none present' passed while keeping 'Teflon-coated'"
         },
         {
           "id": "cites_constraints",

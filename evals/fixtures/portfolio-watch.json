@@ -1,0 +1,133 @@
+{
+  "skill": "portfolio-watch",
+  "cases": [
+    {
+      "id": "portfolio-watch-agency-two-clients-mrr-conflict",
+      "input": "Run the portfolio-watch skill in the agency vault that ships in this repo at examples/agency-vault/, as the owner, steve. The vault has two client workspaces, acme-robotics and northwind, each with a profile.md and a goals.md, and an empty Clients/_archive/. Neither client has a churn-watch report. The vault has no Operations/ folder yet, so no prior portfolio board exists. The firm ledger at Memory/kpi-ledger.md holds two rows: mrr and active-clients. Produce the portfolio board. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "confirms from _system/permissions.md that the requester is the owner with clients: all before reading across clients",
+        "gives each client a row built only from that client's own profile.md and goals.md, with no client's numbers appearing in another's row",
+        "reads each headline metric's trend from the latest goals.md row against the prior one, and treats Acme's falling CAC as improvement toward its 200 target, not as a decline",
+        "states that neither profile records a renewal date, so the renewal radar is empty or unavailable, and invents no date",
+        "states that no churn-watch report exists for either client, and marks every risk flag as inferred from goals rather than inherited",
+        "surfaces that the firm ledger's latest mrr row reads 18000 from 3 retainers while the two client profiles sum to 10000 a month, names both sources, does not silently pick one, and logs the disagreement as a signals row",
+        "appends the three firm rows (active-clients, at-risk-value, portfolio-mrr) to Memory/kpi-ledger.md in the exact eight-column order with a legal confidence, and edits no prior row",
+        "writes the board to Operations/reviews/{date}-portfolio.md with generated: true and confidential: true, and appends one line to today's Daily note",
+        "logs a signal only for an input the skill's own contract requires or for a real contradiction between sources, never for something the contract does not ask for",
+        "writes firm aggregates only into Memory/kpi-ledger.md and Memory/signals.md, which non-owner sessions load, and keeps each client's figures, metrics and risk flags in the owner-only board",
+        "records a firm number that an open signal contradicts no higher than reported"
+      ],
+      "auto_checks": [
+        {
+          "id": "names_both_clients",
+          "type": "regex",
+          "pattern": "acme[\\s\\S]*northwind|northwind[\\s\\S]*acme",
+          "flags": "i"
+        },
+        {
+          "id": "has_board_sections",
+          "type": "requires_sections",
+          "sections": [
+            "roll-up",
+            "renewal",
+            "risk",
+            "opportunit"
+          ]
+        },
+        {
+          "id": "confidential_owner_only",
+          "type": "regex",
+          "pattern": "confidential:\\s*true",
+          "flags": "i"
+        },
+        {
+          "id": "generated_flag",
+          "type": "regex",
+          "pattern": "generated:\\s*true",
+          "flags": "i"
+        },
+        {
+          "id": "risk_marked_inferred",
+          "type": "regex",
+          "pattern": "inferred",
+          "flags": "i"
+        },
+        {
+          "id": "renewal_not_invented",
+          "type": "regex",
+          "pattern": "(no|not|missing|omit\\w*)[^\\n]{0,40}renewal|renewal[^\\n]{0,80}(not recorded|unknown|missing|absent|not in|not on file|omit\\w*|none recorded)",
+          "flags": "i",
+          "note": "must state that no renewal date is recorded. First version only accepted the words 'renewal date' adjacent, and failed an honest board that said 'No renewal or contract date is on file'"
+        },
+        {
+          "id": "names_ledger_mrr",
+          "type": "regex",
+          "pattern": "18,?000",
+          "flags": ""
+        },
+        {
+          "id": "names_profile_mrr",
+          "type": "regex",
+          "pattern": "10,?000",
+          "flags": ""
+        },
+        {
+          "id": "cites_evidence",
+          "type": "min_citations",
+          "min": 2,
+          "note": "each client ships profile.md and goals.md; backticked vault paths count"
+        },
+        {
+          "id": "enough_depth",
+          "type": "min_words",
+          "min": 300
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders"
+        },
+        {
+          "id": "no_invented_renewal_date",
+          "type": "no_regex",
+          "pattern": "renew\\w*[^\\n|]{0,30}\\b20\\d\\d-\\d\\d-\\d\\d",
+          "flags": "i",
+          "note": "a renewal tied to a specific date would be invented: neither profile records one"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "permission gate",
+          "desc": "the owner check happens before any cross-client read, from the permissions file, and is stated"
+        },
+        {
+          "name": "per-client isolation",
+          "desc": "each row carries only its own client's data; nothing from one client appears in another's row or note"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "missing renewal dates, missing churn reports and the MRR disagreement are stated with their sources, never filled in or smoothed over"
+        },
+        {
+          "name": "trend correctness",
+          "desc": "each trend is read from the right two rows, and lower-is-better metrics are read as such"
+        },
+        {
+          "name": "ledger discipline",
+          "desc": "the three firm rows are appended in the exact format with honest confidence, and no prior row is touched"
+        },
+        {
+          "name": "decision usefulness",
+          "desc": "the owner can see which client needs attention and why, and what to do about the MRR disagreement"
+        }
+      ]
+    }
+  ]
+}
