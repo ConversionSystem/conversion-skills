@@ -14,8 +14,8 @@ Draft a Meta Ads build or optimization brief: campaign structure, audience appro
 - You need a creative format plan (static, video, carousel) tied to one offer and one audience.
 
 ## Inputs
-- Offer and goal from `Company/offers/` and the active goal (Solo/Team: the campaign goal in the project brief; Agency: `Clients/{slug}/goals.md`).
-- ICP and audience notes from `Company/icp/`.
+- Offer and goal from `Company/offers.md` and the active goal (Solo/Team: the campaign goal in the project brief; Agency: `Clients/{slug}/goals.md`).
+- ICP and audience notes from `Company/icp.md`.
 - Voice from `Library/styles/brand-voice.md` (Agency: the active client's voice file).
 - Current account export if optimizing: campaign, ad set, and ad level numbers (spend, CPM, CTR, CPA, ROAS) as a CSV or pasted table. No login required.
 - Tracking facts: pixel ID present yes/no, CAPI configured yes/no, event match quality score if known, primary conversion event name. Register any Meta connector in `_system/connectors.md`; never store credentials in the vault.
@@ -52,6 +52,6 @@ Draft a Meta Ads build or optimization brief: campaign structure, audience appro
 - CONSTRAINTS FIRST. Before planning or recommending any channel, read `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A channel listed there as prohibited is refused BY NAME with its reason, never planned around, substituted silently, or hedged; a restricted channel carries its condition into the plan. If the file does not exist, say so and ask before recommending paid spend.
 
 ## References
-- `Company/offers/`, `Company/icp/`, `Library/styles/brand-voice.md`
+- `Company/offers.md`, `Company/icp.md`, `Library/styles/brand-voice.md`
 - `Memory/kpi-ledger.md`
 - `_system/connectors.md`

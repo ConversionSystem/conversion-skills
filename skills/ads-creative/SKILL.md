@@ -14,7 +14,7 @@ Drafts ad creative in the brand voice across platforms and formats, with hooks, 
 - You ran /ads-plan or /ads-audit and now need the creative those flagged.
 
 ## Inputs
-- The offer and the audience: Company/offers/, Company/icp/, Company/profile.md.
+- The offer and the audience: Company/offers.md, Company/icp.md, Company/profile.md.
 - The voice: Library/styles/brand-voice.md (Agency: the active client's voice file under Clients/{slug}/).
 - Target platform and format (Meta, Google, LinkedIn, TikTok, YouTube, Microsoft), supplied by you or read from the campaign brief.
 - Any proof to cite: case studies in Operations/case-studies/, metrics in Memory/kpi-ledger.md, testimonials in Operations/.

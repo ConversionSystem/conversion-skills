@@ -20,5 +20,12 @@ if grep -rnE 'Clients/\{slug\}/Library/' skills/; then
   echo "  ^ client voice is Clients/{slug}/context/brand.md, not a per-client Library/"; bad=1
 fi
 
+# The company context files /setup scaffolds are single files. Five skills read Company/offers/
+# and two more wrote to Company/brand/ or Company/stack/, folders no vault has (found 2026-09-25
+# staging the Design batch: /stitch read its offer from a path that never exists).
+if grep -rnE 'Company/(offers|icp|stack|brand|profile|strategy|constraints)/' skills/; then
+  echo "  ^ these are single files /setup scaffolds: Company/{offers,icp,stack,brand,profile,strategy,constraints}.md"; bad=1
+fi
+
 if [ "$bad" = 1 ]; then echo "check-paths: FAIL"; exit 1; fi
-echo "check-paths: OK (deliverables under work/, ledger goals.md, context under context/)"
+echo "check-paths: OK (deliverables under work/, ledger goals.md, context under context/, company files are files)"

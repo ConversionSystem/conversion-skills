@@ -42,7 +42,7 @@ Turns a website go-live into a tracked, repeatable checklist so nothing ships br
 - `Projects/{slug}/final/launch-steps.md`: the numbered cutover sequence.
 - `Projects/{slug}/final/post-launch.md`: the first-hour, first-day, first-week checks.
 - `Projects/{slug}/brief.md`: created if it was missing.
-- One appended row in `Memory/kpi-ledger.md`: `| {date} | launch-readiness | 0/N | M/N | N/N | Projects/{slug}/final/launch-checklist.md | medium | pre-launch pass rate |`.
+- One appended row in `Memory/kpi-ledger.md`: `| {date} | launch-readiness | 0/N | M/N | N/N | Projects/{slug}/final/launch-checklist.md | inferred | pre-launch pass rate |`.
 
 ## Guardrails
 - DRAFT-ONLY on anything that goes live: the kit prepares the launch, a human runs the cutover.

@@ -29,7 +29,7 @@ Turn a described automation into an importable n8n workflow JSON, with the trigg
 8. Build the importable JSON. Produce a valid n8n workflow object: `name`, `nodes` (each with `id`, `name`, `type`, `typeVersion`, `position`, `parameters`), `connections`, and `settings`. Use placeholder credential names, no IDs, no tokens.
 9. Write the files (see Outputs). Mark the workflow draft and outbound nodes disabled.
 10. Write the run notes: how to import (`n8n` then Import from File), which credentials to attach, which nodes to enable, and how to test with a sample payload.
-11. Append the ledger row only once the workflow is actually enabled, for example `| {date} | runs/week (n8n {slug}) | 0 | 0 | {target} | n8n executions | low | drafted, not yet enabled |`. While it is still a draft import, append no row and say so.
+11. Append the ledger row only once the workflow is actually enabled, for example `| {date} | runs/week (n8n {slug}) | 0 | 0 | {target} | n8n executions | confirmed | enabled {date}, no runs yet |`. While it is still a draft import, append no row and say so.
 12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check.
 
 ## Outputs
@@ -37,7 +37,7 @@ Turn a described automation into an importable n8n workflow JSON, with the trigg
 - `Projects/{slug}/workflow-map.md` · the node list in run order with one data-mapping table per node.
 - `Projects/{slug}/run-notes.md` · import steps, credentials to attach, nodes to enable, sample test payload.
 - `_system/connectors.md` · appended row naming each required connector and its auth type (no secrets).
-- `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) · one APPEND-ONLY row when the workflow goes live, e.g. `| {date} | runs/week (n8n {slug}) | 0 | 0 | {target} | n8n executions | low | drafted, not yet enabled |`.
+- `Memory/kpi-ledger.md` (Agency: the active client's `Clients/{slug}/goals.md`) · one APPEND-ONLY row when the workflow goes live, e.g. `| {date} | runs/week (n8n {slug}) | 0 | 0 | {target} | n8n executions | confirmed | enabled {date}, no runs yet |`.
 
 ## Guardrails
 - DRAFT-ONLY. The JSON is a draft. Outbound and publishing nodes ship disabled so an import cannot send or post on its own.

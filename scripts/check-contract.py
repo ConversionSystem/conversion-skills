@@ -104,6 +104,30 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
         if not re.search(proof, process):
             guardrail_gaps.append((slug, "a universal rule", label))
 
+# A ledger row template's confidence cell is one of the ledger's four words, or a placeholder.
+# The engine passes the cell through unchecked, so "high" or "medium" reaches every reader of
+# the ledger as a value nobody can weigh. Found 2026-09-25 in five skills.
+LEDGER_CONFIDENCE = {"confirmed", "reported", "inferred", "stale"}
+vocab_gaps = []
+for path in sorted(glob.glob("skills/*/SKILL.md")):
+    slug = path.split("/")[1]
+    for n, line in enumerate(open(path), 1):
+        for m in re.finditer(r"\|([^|\n]*\|){8}", line):
+            cells = [c.strip().strip("`") for c in m.group(0).strip("|").split("|")]
+            if len(cells) != 8 or cells[0].lower() == "date" or set(cells[0]) <= set("-: "):
+                continue
+            conf = cells[6]
+            if re.fullmatch(r"[<{][^<>{}]*[>}]", conf) and not (set(re.findall(r"[a-z]+", conf.lower())) - LEDGER_CONFIDENCE - {"confidence", "or"}):
+                continue
+            if conf.lower() in LEDGER_CONFIDENCE:
+                continue
+            vocab_gaps.append((slug, n, conf))
+if vocab_gaps:
+    print("FAIL: a ledger row template uses a confidence the ledger does not define\n")
+    for slug, n, conf in vocab_gaps:
+        print(f"  {slug}:{n}: confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}")
+    sys.exit(1)
+
 if gaps or guardrail_gaps:
     print("FAIL: a skill promises something its own Process never reaches\n")
     for slug, label in gaps:
