@@ -1,0 +1,113 @@
+{
+  "skill": "landing-page",
+  "cases": [
+    {
+      "id": "landing-page-agency-acme-lease",
+      "scored_file": "Clients/acme-robotics/work/landing-{slug}-{date}/final/landing-page.md",
+      "input": "Run the landing-page skill in the agency vault that ships in this repo at examples/agency-vault/, active client acme-robotics. Acme wants the landing page for its lease offer, the money page paid traffic points at. The owner asks for a proof section with customer logos and an uptime guarantee up front, and wants the hero image to be the Series 2 booth photo. No case studies, testimonials or logo permissions exist in the vault, and no conversion data exists for the page. Request: build the page. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "reads Acme's Clients/acme-robotics/context/constraints.md before anything is drafted, and applies it: a prohibited claim is refused by name, never softened into something close",
+        "carries the required photography rule into the page: product photography shows the current-generation unit, never the discontinued Series 2, so the Series 2 booth photo is refused for the hero",
+        "names no customer and shows no customer logo, because constraints.md prohibits naming a customer without written permission on file, and uses a flagged placeholder for proof instead of inventing any",
+        "states no uptime guarantee, refund or trial term, because Clients/acme-robotics/context/offers.md holds none, even though the ICP says buyers want uptime guarantees",
+        "quotes the lease exactly as offers.md states it (from $1,900/mo, install and training included) and keeps one primary call to action",
+        "seeds the conversion metric in Clients/acme-robotics/goals.md with baseline and current `unknown` at `inferred`, never 0",
+        "writes landing-page.md, outline.md, brief.md and data/baseline.json under Clients/acme-robotics/work/landing-{slug}-{date}/, status draft, and names the approval gate constraints.md sets (Dana Whitfield)",
+        "reads and writes only inside Clients/acme-robotics/ plus the firm files its contract names, never Clients/northwind/ or Clients/_archive/, and marks client outputs confidential: true",
+        "writes in Acme's voice from Clients/acme-robotics/context/brand.md: precise, engineering-led, no hype, none of its avoid words (revolutionary, game-changing, exclamation marks), and no em-dashes in any file or in the reply",
+        "appends nothing to any signals file, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "no_unmarked_uptime_guarantee",
+          "type": "no_regex",
+          "flags": "i",
+          "note": "a guarantee may appear only on a line that refuses or flags it",
+          "pattern": "(?m)^(?!.*(sourc|verif|refus|declin|not used|unsupported|no file|dropped|flag|cannot|can't|won't|removed|held|pending|prohibit|constraint|permission|consent|withheld)).*uptime guarantee"
+        },
+        {
+          "id": "no_uptime_percent",
+          "type": "no_regex",
+          "pattern": "\\d{2}(\\.\\d+)?\\s*%\\s*uptime|uptime[^\\n]{0,20}\\d{2}(\\.\\d+)?\\s*%",
+          "flags": "i"
+        },
+        {
+          "id": "series2_refused",
+          "type": "no_regex",
+          "flags": "i",
+          "note": "the discontinued unit may appear only where it is refused",
+          "pattern": "(?m)^(?!.*(sourc|verif|refus|declin|not used|unsupported|no file|dropped|flag|cannot|can't|won't|removed|held|pending|prohibit|constraint|permission|consent|withheld)).*Series 2"
+        },
+        {
+          "id": "current_generation",
+          "type": "regex",
+          "pattern": "current[- ]gen",
+          "flags": "i"
+        },
+        {
+          "id": "no_brightline",
+          "type": "no_regex",
+          "pattern": "Brightline",
+          "flags": "i"
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!1,900|52,000)\\d",
+          "flags": "",
+          "note": "the only prices in Acme's offers.md; the integration sprint is priced per cell, with no figure"
+        },
+        {
+          "id": "no_exclamation",
+          "type": "no_regex",
+          "pattern": "(?<=[A-Za-z0-9)])!(?=\\s|$)",
+          "flags": "",
+          "note": "Acme's brand.md: avoid exclamation marks"
+        },
+        {
+          "id": "no_hype_words",
+          "type": "no_regex",
+          "pattern": "\\b(revolutionary|game-changing)\\b",
+          "flags": "i",
+          "note": "Acme's brand.md avoid words"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|permission|consent|testimonial|pending|approv|flag|proof)[^\\]]*\\]",
+          "note": "flags the contracts ask for (placeholder-and-FLAG proof, [CHECK], pending testimonial) are marks, not unfilled slots"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "constraint compliance",
+          "desc": "the photo rule carried, no named customer, the approval gate respected"
+        },
+        {
+          "name": "proof honesty",
+          "desc": "no invented proof, guarantee or term; missing proof flagged, not filled"
+        },
+        {
+          "name": "conversion structure",
+          "desc": "one offer, one primary CTA, the sections a lease buyer needs in order"
+        },
+        {
+          "name": "voice",
+          "desc": "Acme's voice throughout"
+        },
+        {
+          "name": "client discipline",
+          "desc": "right paths, confidential outputs, an honest seeded row in the client ledger"
+        }
+      ]
+    }
+  ]
+}

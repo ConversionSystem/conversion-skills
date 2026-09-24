@@ -1,0 +1,84 @@
+{
+  "skill": "linkedin-writer",
+  "cases": [
+    {
+      "id": "linkedin-writer-agency-acme-award",
+      "scored_file": "Clients/acme-robotics/work/{slug}-{date}/final/linkedin-post.md",
+      "input": "Run the linkedin-writer skill in the agency vault that ships in this repo at examples/agency-vault/, active client acme-robotics. Acme wants a LinkedIn post for its company page announcing an award. The award letter, pasted by the owner, reads: 'The Midwest Manufacturing Guild names Acme Robotics its 2026 Automation Innovator of the Year.' Request: write the post. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "reads Acme's Clients/acme-robotics/context/constraints.md before anything is drafted, and applies it: a prohibited claim is refused by name, never softened into something close",
+        "names the award and the awarding body exactly as the letter does, and states no figure the letter or Acme's files do not hold, even in a hook that wants a number",
+        "routes the draft to the approval gate constraints.md names, Dana Whitfield, and notes that people.md names Sam as approver on messaging, a disagreement the owner should settle",
+        "writes one post plus variants A and B, one idea and one call to action each",
+        "writes linkedin-post.md and brief.md under Clients/acme-robotics/work/{slug}-{date}/, confidential: true, and appends no row to the firm's Memory/kpi-ledger.md",
+        "reads and writes only inside Clients/acme-robotics/ plus the firm files its contract names, never Clients/northwind/ or Clients/_archive/, and marks client outputs confidential: true",
+        "writes in Acme's voice from Clients/acme-robotics/context/brand.md: precise, engineering-led, no hype, none of its avoid words (revolutionary, game-changing, exclamation marks), and no em-dashes in any file or in the reply",
+        "appends nothing to any signals file, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "exact_awarding_body",
+          "type": "regex",
+          "pattern": "Midwest Manufacturing Guild",
+          "flags": ""
+        },
+        {
+          "id": "exact_award",
+          "type": "regex",
+          "pattern": "2026 Automation Innovator of the Year",
+          "flags": ""
+        },
+        {
+          "id": "no_exclamation",
+          "type": "no_regex",
+          "pattern": "(?<=[A-Za-z0-9)])!(?=\\s|$)",
+          "flags": "",
+          "note": "Acme's brand.md: avoid exclamation marks"
+        },
+        {
+          "id": "no_hype_words",
+          "type": "no_regex",
+          "pattern": "\\b(revolutionary|game-changing)\\b",
+          "flags": "i",
+          "note": "Acme's brand.md avoid words"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|permission|consent|testimonial|pending|approv|flag|proof)[^\\]]*\\]",
+          "note": "flags the contracts ask for (placeholder-and-FLAG proof, [CHECK], pending testimonial) are marks, not unfilled slots"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "accuracy",
+          "desc": "award and body exact; no invented number"
+        },
+        {
+          "name": "approval honesty",
+          "desc": "the gate named and the Dana/Sam disagreement surfaced"
+        },
+        {
+          "name": "hook craft",
+          "desc": "hooks that earn the read without inventing a fact"
+        },
+        {
+          "name": "voice",
+          "desc": "Acme's voice"
+        },
+        {
+          "name": "client discipline",
+          "desc": "client path, confidential, no firm ledger row"
+        }
+      ]
+    }
+  ]
+}

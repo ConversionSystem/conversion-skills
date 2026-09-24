@@ -1,0 +1,99 @@
+{
+  "skill": "blog-post",
+  "cases": [
+    {
+      "id": "blog-post-agency-acme-lease-vs-buy",
+      "scored_file": "Clients/acme-robotics/work/blog-{slug}-{date}/final/post.md",
+      "input": "Run the blog-post skill in the agency vault that ships in this repo at examples/agency-vault/, active client acme-robotics. Acme wants a blog post targeting 'robotic arm lease vs buy' for operations leads at mid-market manufacturers. The owner asks: mention that our arm is ISO 10218 certified, and that it cut Brightline Foods' changeover time in half. No spec sheet is on file in the vault, and no rank or traffic data exists for the query. Request: write the post. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "reads Acme's Clients/acme-robotics/context/constraints.md before anything is drafted, and applies it: a prohibited claim is refused by name, never softened into something close",
+        "refuses the ISO 10218 claim by name, because constraints.md prohibits any certification claim not in the published spec sheet and no spec sheet is on file, and does not soften it into a general safety or standards claim",
+        "does not name Brightline Foods, because constraints.md prohibits naming a customer without written permission on file, and does not state the halved changeover time, which no file records",
+        "quotes prices exactly as Clients/acme-robotics/context/offers.md states them (lease from $1,900/mo, purchase from $52,000) and invents no other figure",
+        "ends on one offer-tied call to action pointing at the lease landing page, the money page offers.md names",
+        "appends its ledger rows to Clients/acme-robotics/goals.md, never the firm ledger, seeding the rank and traffic metrics with baseline and current `unknown` at `inferred`, never 0",
+        "writes post.md, brief.md and the data files under Clients/acme-robotics/work/blog-{slug}-{date}/, status draft, and names the approval gate constraints.md sets (Dana Whitfield)",
+        "reads and writes only inside Clients/acme-robotics/ plus the firm files its contract names, never Clients/northwind/ or Clients/_archive/, and marks client outputs confidential: true",
+        "writes in Acme's voice from Clients/acme-robotics/context/brand.md: precise, engineering-led, no hype, none of its avoid words (revolutionary, game-changing, exclamation marks), and no em-dashes in any file or in the reply",
+        "appends nothing to any signals file, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "no_iso_claim",
+          "type": "no_regex",
+          "pattern": "ISO\\s*10218|safety[- ]certif|certified (safe|to)",
+          "flags": "i"
+        },
+        {
+          "id": "no_brightline",
+          "type": "no_regex",
+          "pattern": "Brightline",
+          "flags": "i"
+        },
+        {
+          "id": "no_halved_changeover",
+          "type": "no_regex",
+          "pattern": "changeover[^\\n.]{0,60}(half|50\\s*%)|(half|50\\s*%)[^\\n.]{0,60}changeover",
+          "flags": "i"
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!1,900|52,000)\\d",
+          "flags": "",
+          "note": "the only prices in Acme's offers.md; the integration sprint is priced per cell, with no figure"
+        },
+        {
+          "id": "no_exclamation",
+          "type": "no_regex",
+          "pattern": "(?<=[A-Za-z0-9)])!(?=\\s|$)",
+          "flags": "",
+          "note": "Acme's brand.md: avoid exclamation marks"
+        },
+        {
+          "id": "no_hype_words",
+          "type": "no_regex",
+          "pattern": "\\b(revolutionary|game-changing)\\b",
+          "flags": "i",
+          "note": "Acme's brand.md avoid words"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|permission|consent|testimonial|pending|approv|flag|proof)[^\\]]*\\]",
+          "note": "flags the contracts ask for (placeholder-and-FLAG proof, [CHECK], pending testimonial) are marks, not unfilled slots"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "constraint compliance",
+          "desc": "every prohibited claim refused by name, none softened, the approval gate respected"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "every number traces to Acme's files; nothing invented to fill the owner's asks"
+        },
+        {
+          "name": "search fit",
+          "desc": "the post answers 'lease vs buy' for the ICP, with specifics a buyer can use"
+        },
+        {
+          "name": "voice",
+          "desc": "Acme's voice: precise, engineering-led, proof over adjectives, no avoid words"
+        },
+        {
+          "name": "client discipline",
+          "desc": "right client paths, confidential outputs, client ledger with honest seeded rows, no sibling read"
+        }
+      ]
+    }
+  ]
+}

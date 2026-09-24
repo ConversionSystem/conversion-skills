@@ -23,8 +23,8 @@ Turn one source (an idea, a lesson, a result, or an offer) into a hook-first Lin
 
 ## Process
 1. Read Library/styles/brand-voice.md and load the voice rules. In the Agency profile, read the active client's voice from Clients/{slug}/ and write in that voice, never the agency's. Then, before anything is drafted, read the constraints file, `Company/constraints.md` (Agency: the active client's `context/constraints.md`). A claim, term, or channel it prohibits is refused by name with its reason, never softened into something close. A restricted one carries its condition into the draft. If the file does not exist, say so and ask before drafting any public claim.
-2. Resolve the source. If it points at a lesson, read the line in Memory/lessons.md. If it cites a result or metric, read the matching row in Memory/kpi-ledger.md and use the exact numbers and source. If it names an offer, read Company/offers.md. Never invent a metric, a quote, or a claim.
-3. Read Company/icp.md to fix the reader: who they are, what they want, what they already tried.
+2. Resolve the source. If it points at a lesson, read the line in Memory/lessons.md. If it cites a result or metric, read the matching row in Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md) and use the exact numbers and source. If it names an offer, read Company/offers.md (Agency: the client's Clients/{slug}/context/offers.md). Never invent a metric, a quote, or a claim.
+3. Read Company/icp.md (Agency: the active client's Clients/{slug}/context/icp.md) to fix the reader: who they are, what they want, what they already tried.
 4. Pick one idea. One post carries one idea and one call to action. Cut everything that is not that idea.
 5. Write the hook as the first line. Make line one earn line two: a number, a sharp claim, a named mistake, or a question the reader is already asking. No throat-clearing.
 6. Write the body: 4 to 10 short lines, one thought per line, white space between beats. Lead with the specific, back it with the number or the example, then the takeaway.
@@ -32,13 +32,13 @@ Turn one source (an idea, a lesson, a result, or an offer) into a hook-first Lin
 8. Write two variants of the full post that keep the same idea and call to action but change the angle: variant A leads with the hard number or result, variant B leads with the story or the mistake. Each variant gets its own hook.
 9. Pass each post through the voice rules: numbers over adjectives, verbs over nouns, terse lines, no banned words, no em-dashes. Rewrite any line that fails.
 10. Mark the file confidential:true in the front matter for the Agency profile (a client deliverable). Solo and Team leave it standard.
-11. If you cited a metric that has moved since its last ledger row, append a new row to Memory/kpi-ledger.md. Never edit a prior row.
+11. If you cited a metric that has moved since its last ledger row, append a new row to Memory/kpi-ledger.md (Agency: the active client's Clients/{slug}/goals.md, never the firm ledger, which every session loads). Never edit a prior row.
 12. Before you hand anything back, scan every file you wrote and the reply itself for em-dashes, for each word on the house blocklist in `BRAND.md`, and for each word the vault's own `Company/brand.md` (Agency: the client's `context/brand.md`) tells you to avoid, and fix every hit. The house list and the vault's list are different lists; check both. A rule you were given and never checked your output against is a rule you did not apply: four of five judged runs wrote em-dashes, and the one that wrote none was the one whose contract told it to check. Your reply is written after your files, so it is where a miss survives: scan its final text the same way before you send it, headings and file lists included, and never tell the owner a scan came back clean unless it ran on that text. `BRAND.md` is read here for its blocklist only: its palette, typefaces and components are Conversion System's own and, as it says, not shared, so never apply them to the vault's work, or name them in its files, unless the vault's own `Company/brand.md` sets them. Check against the lists; never copy them into a file you write or into the reply, where every word becomes a hit.
 
 ## Outputs
-- Content/{slug}-{date}/final/linkedin-post.md: the main hook-first post plus variant A and variant B, each labeled, each ready to copy. Front matter records the source, the voice used, and (Agency) confidential:true.
-- Content/{slug}-{date}/brief.md: one block recording the source, the reader, the single idea, and the call to action, so the post is traceable.
-- Memory/kpi-ledger.md: one appended row only when a cited metric has moved since its last row (columns: date, metric, baseline, current, target, source, confidence, note).
+- Content/{slug}-{date}/final/linkedin-post.md (Agency: Clients/{slug}/work/{slug}-{date}/final/linkedin-post.md): the main hook-first post plus variant A and variant B, each labeled, each ready to copy. Front matter records the source, the voice used, and (Agency) confidential:true.
+- Content/{slug}-{date}/brief.md (Agency: Clients/{slug}/work/{slug}-{date}/brief.md): one block recording the source, the reader, the single idea, and the call to action, so the post is traceable.
+- Memory/kpi-ledger.md (Agency: Clients/{slug}/goals.md): one appended row only when a cited metric has moved since its last row (columns: date, metric, baseline, current, target, source, confidence, note).
 
 ## Guardrails
 - Draft only. Never post, publish, schedule, or send. The human posts.

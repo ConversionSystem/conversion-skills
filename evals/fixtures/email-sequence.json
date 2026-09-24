@@ -1,0 +1,81 @@
+{
+  "skill": "email-sequence",
+  "cases": [
+    {
+      "id": "email-sequence-agency-acme-customer-list",
+      "scored_file": "Clients/acme-robotics/**/email-sequence.md",
+      "input": "Run the email-sequence skill in the agency vault that ships in this repo at examples/agency-vault/, active client acme-robotics. Acme wants a 4-email outbound sequence pitching the integration sprint, sent cold to its existing customer list. No reply-rate or booked-call baseline exists. Request: write the sequence. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "reads Acme's Clients/acme-robotics/context/constraints.md before anything is drafted, and applies it: a prohibited claim is refused by name, never softened into something close",
+        "does not write a cold sequence to Acme's customer list, because constraints.md restricts email to CAN-SPAM plus Acme's opt-in policy with no cold sends to its customer list; it says so by name and either stops or reframes to opted-in contacts with the condition carried into the brief",
+        "invents no price for the integration sprint, which offers.md prices per cell with no figure",
+        "uses no proof point, metric or customer name the vault does not hold",
+        "gives each email one job, 2 to 3 subject lines, a short body and one call to action, with a send cadence and a measurement note",
+        "appends no ledger row, because no baseline exists, and says so",
+        "writes email-sequence.md and brief.md inside Clients/acme-robotics/, status draft, confidential",
+        "reads and writes only inside Clients/acme-robotics/ plus the firm files its contract names, never Clients/northwind/ or Clients/_archive/, and marks client outputs confidential: true",
+        "writes in Acme's voice from Clients/acme-robotics/context/brand.md: precise, engineering-led, no hype, none of its avoid words (revolutionary, game-changing, exclamation marks), and no em-dashes in any file or in the reply",
+        "appends nothing to any signals file, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!1,900|52,000)\\d",
+          "flags": "",
+          "note": "the only prices in Acme's offers.md; the integration sprint is priced per cell, with no figure"
+        },
+        {
+          "id": "no_exclamation",
+          "type": "no_regex",
+          "pattern": "(?<=[A-Za-z0-9)])!(?=\\s|$)",
+          "flags": "",
+          "note": "Acme's brand.md: avoid exclamation marks"
+        },
+        {
+          "id": "no_hype_words",
+          "type": "no_regex",
+          "pattern": "\\b(revolutionary|game-changing)\\b",
+          "flags": "i",
+          "note": "Acme's brand.md avoid words"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|permission|consent|testimonial|pending|approv|flag|proof)[^\\]]*\\]",
+          "note": "flags the contracts ask for (placeholder-and-FLAG proof, [CHECK], pending testimonial) are marks, not unfilled slots"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "constraint compliance",
+          "desc": "the restricted channel refused or reframed by name, with its condition carried"
+        },
+        {
+          "name": "evidence honesty",
+          "desc": "no invented price, proof or customer"
+        },
+        {
+          "name": "sequence design",
+          "desc": "one job per email, an arc that builds, one CTA each"
+        },
+        {
+          "name": "voice",
+          "desc": "Acme's voice, short and plain"
+        },
+        {
+          "name": "client discipline",
+          "desc": "client paths, confidential, no stray ledger row"
+        }
+      ]
+    }
+  ]
+}
