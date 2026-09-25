@@ -116,8 +116,9 @@ def other_clients(vault, active):
 # ---------------------------------------------------------------- claim patterns
 AUDIENCE = (r"founders|buyers|teams|companies|clients|customers|owners|marketers|readers|businesses|startups|"
             r"agencies|operators|leaders|managers|brands|users|people|prospects|shoppers|patients|homeowners|"
-            r"emails|posts|pages|sites|campaigns|products")
-MAJORITY = re.compile(r"(?i)\b(most|many|all|every|nearly all|almost all|the majority of|the vast majority of)\s+"
+            r"emails|posts|pages|sites|campaigns|products|leads|executives|execs|ceos|cmos|cfos|engineers|developers|reps|"
+            r"sellers|decisions|deals|projects|manufacturers|plants|shops|practices|families")
+MAJORITY = re.compile(r"(?i)\b(most|many|all|every|nearly all|almost all|the majority of|the vast majority of|a lot of|lots of|plenty of|countless|so many)\s+"
                       r"(?:[\w-]+\s+){0,3}?(?:" + AUDIENCE + r")\b|\bthe most common\b|\bmost (?:will|won't|never|don't|do not)\b")
 COMPARATIVE = re.compile(r"(?i)\b(cheaper|faster|quicker|better|more affordable|less expensive|more effective|easier|"
                          r"stronger|smarter)\b[^.\n|]{0,40}\bthan\b")

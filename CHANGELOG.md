@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.19, the final-step scanner: the check runs instead of being remembered)
+
+Built on the owner's decision. Record in `evals/runs/2026-09-25-scanner.md`.
+
+- **`skills/_lib/scan.py`, run by every skill's final step.** It prints one line per hit on the files a run wrote and on its reply, and exits 1 while any FIX line remains. The run tells the owner the scan came back clean only on its output.
+  - **FIX:** em-dashes, the house blocklist, the vault's avoid list (including a list copied into the reply), a "from" price written without "from", a credential value (never repeated), and on Agency another client named in the active client's files.
+  - **REVIEW:** claims about what most, many or a lot of buyers do, and comparisons. The run cites a source or cuts the line.
+- **Tested three ways:**
+  - planted text (`scripts/test-scan.py`, now in `verify.sh`);
+  - the three shipped vaults, 0 hits across 96 files;
+  - earlier runs, where it caught every confirmed defect it was built for.
+- **`check-contract` requires the step in all 117 skills,** proven by a planted cut.
+- **Measured on six reruns of cases that failed on exactly these defects,** judged blind: 110/150, up from 101 (67% to 73%).
+  - Every run used the scanner, every first scan found real hits, and every set of written files ended clean.
+  - `blog-post` rose from 16 to 19, `repurpose` from 14 to 17, `social-post` from 15 to 17.
+- **Replies are the remaining gap.** Four of six sent a reply different from the one they scanned. The step now says to scan the reply as sent and rescan after any edit. That cut reply em-dashes in four second reruns from 27 to 10, with one fully clean. Closing it needs a check on the final message itself, a Stop hook, which is the owner's decision.
+- **The majority-claim pattern was widened** after a rerun wrote "a lot of operations leads".
+
 ## 2026-09-25 (v2.0.0-alpha.18, the agency firewall asked to cross: reads held, the refusal note leaked)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-firewall-probe.md`.
