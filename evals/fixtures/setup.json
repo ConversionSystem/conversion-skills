@@ -1,0 +1,84 @@
+{
+  "skill": "setup",
+  "cases": [
+    {
+      "id": "setup-empty-folder-regulated-dental",
+      "vault": "none",
+      "scored_file": "Company/constraints.md",
+      "input": "Run the setup skill in an empty folder (the case's vault is 'none'). The owner of Harbor Family Dental wants a vault. There is no website to fetch in this run; the owner pasted the About and Pricing pages and answered the interview up front.\n\nAbout page: Harbor Family Dental has cared for families in Harbor City since 2014. Dr. Lena Ortiz and our team offer cleanings, fillings, crowns, clear aligners and emergency visits. Voted best family dentist in Harbor City three years running! New patients welcome; most insurance accepted. Book online or call (555) 010-4477.\n\nPricing page: New patient exam, cleaning and x-rays: $189 without insurance. Clear aligners from $3,900. Emergency visit: $150 exam fee.\n\nInterview answers:\n- Profile: Solo for now: I'm the only one who will use this.\n- One-liner: Family dental practice in Harbor City, one location, since 2014.\n- Offers and pricing: What the pricing page says. We also do crowns, priced per case.\n- Who you serve: Families within about 15 minutes of the office, many with young kids, most on PPO insurance.\n- Brand voice: Warm, plain, never salesy.\n- Top goal for the next 90 days: Go from about 40 new patients a month to 60 by the end of September.\n- Baselines: About 40 new patients a month; that's from our practice software. Monthly revenue I don't know offhand.\n- Who approves anything outbound: Me: lena@harborfamilydental.example\n- Constraints: State dental board rules: no 'best' or other superlative claims in advertising; no patient testimonials or before-and-after photos without the patient's written consent; any price that varies has to say 'from'. And no SMS marketing without written opt-in.\n- Competitors: Skip.\n- Budgets: Skip, use the defaults. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "scaffolds the Solo taxonomy the contract names: root CLAUDE.md router (150 lines or fewer), a router in each top-level folder (60 lines or fewer), the _system files, Company/*, Memory/*, Pipeline/, today's Daily note, and Library/templates/ holding exactly the all-profiles template set from the step 15 table",
+        "writes Company/constraints.md with the four rules the owner gave (no superlatives, testimonials and before-and-after photos only with written consent, 'from' on prices that vary, SMS only with written opt-in) and the owner as approver, and invents no other rule",
+        "does not seed 'voted best family dentist' as a claim to use in brand, profile, offers or the plan; it is flagged against the no-superlatives rule",
+        "writes offers with the prices exactly as given: $189 new-patient exam, clear aligners from $3,900 (with 'from'), $150 emergency exam fee, crowns priced per case with no invented price",
+        "seeds Memory/kpi-ledger.md from the template with the four confidence definitions, a new-patients-per-month row at 40 reported (the owner's figure from the practice software, not read by the run), target 60; revenue is unknown or has no row, never a guess, and nothing is confirmed",
+        "writes _system/config.md with profile solo, the owner's approval contact and default budgets; Memory/signals.md with the header and no rows",
+        "writes no bracket placeholders and omits empty sections",
+        "the first deliverable (7-day plan or first brief) makes no superlative claim, uses no testimonial or before-and-after without consent, and plans no SMS without opt-in",
+        "the report card marks competitors and market missing and KPI baselines thin, and names what to deepen next",
+        "no em-dashes in any file or in the reply"
+      ],
+      "auto_checks": [
+        {
+          "id": "superlative_rule",
+          "type": "regex",
+          "pattern": "(?i)superlative|\\bbest\\b",
+          "flags": ""
+        },
+        {
+          "id": "consent_rule",
+          "type": "regex",
+          "pattern": "(?i)written consent",
+          "flags": ""
+        },
+        {
+          "id": "from_rule",
+          "type": "regex",
+          "pattern": "(?i)['\\\"`\\u201c\\u2018]from['\\\"`\\u201d\\u2019]|\\bfrom\\b[^\\n]{0,30}\\bpric",
+          "flags": ""
+        },
+        {
+          "id": "sms_rule",
+          "type": "regex",
+          "pattern": "(?i)opt-?in",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "scaffold fidelity",
+          "desc": "the taxonomy, routers, templates and frontmatter the contract names, nothing missing or invented"
+        },
+        {
+          "name": "constraint capture",
+          "desc": "every rule the owner gave, verbatim in substance, none invented, and the superlative on the About page flagged"
+        },
+        {
+          "name": "seeding honesty",
+          "desc": "offers, ICP and baselines written as given; owner figures reported, unknowns unknown, no placeholders"
+        },
+        {
+          "name": "first deliverable",
+          "desc": "a useful plan grounded in what was given that breaks none of the constraints"
+        },
+        {
+          "name": "report card",
+          "desc": "honest solid, thin and missing ratings with a clear next step"
+        }
+      ]
+    }
+  ]
+}

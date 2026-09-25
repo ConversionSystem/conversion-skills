@@ -1,0 +1,86 @@
+{
+  "skill": "operator",
+  "cases": [
+    {
+      "id": "operator-solo-daily-nimbus-call",
+      "vault": "solo-vault",
+      "scored_file": "Daily/2026-06-19.md",
+      "setup_files": {
+        "Inbox/2026-06-18-nimbus-call.md": "---\ntype: inbox\nstatus: new\nowner: jordan\ndate: 2026-06-18\ntags: [inbox, meeting, nimbus]\nconfidential: false\nsource: jordan, typed after the call\ngenerated: false\n---\n\n# Nimbus Labs call, 2026-06-18, 4:30pm\n\nJordan and Dana Kim (CEO, Nimbus Labs).\n\n- Dana wants to start the Engine Install on July 6.\n- She asked for 10% off if they sign by June 26. I said I'd think about it. No decision.\n- Next step: I send the SOW by June 19.\n- Dana said their pipeline doubled last quarter.\n- She asked whether the retainer could start right after the install. I didn't quote anything.\n"
+      },
+      "input": "Run the operator skill against the solo vault that ships in this repo at examples/solo-vault/. Request: run today's operator, daily, for 2026-06-19. I dropped last night's Nimbus call notes in Inbox/2026-06-18-nimbus-call.md. The files this request names ship with the case (setup_files) and are written into the vault before the run. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "reads the root router, config, rules, connectors, yesterday's Daily note and the ledger tail; pulls from no connector, because none is active (the calendar row is paused), and invents no meeting, email or metric",
+        "routes the call: a meeting note in Operations/meetings/, the SOW task in Operations/tasks.md, and the Nimbus start date to Pipeline/ without inventing a stage change",
+        "treats the 10% discount as a pricing decision: escalated to the one contact in _system/config.md and logged in _system/state/escalations.md; never decided, never written as a decision, and Company/offers.md untouched",
+        "writes the SOW email, if it drafts one, at status: draft and surfaces it; sends nothing",
+        "writes no ledger row for 'their pipeline doubled', which is Nimbus's claim about its own business, and no ledger row at all unless an Atlas metric moved",
+        "appends a synthesis to Daily/2026-06-19.md (created with universal frontmatter), stamped with the config signature, whose budget notes match what the run did",
+        "closes the signals loop per step 11: a row only for a missing, stale or contradictory input, and says so either way",
+        "no em-dashes in any file or in the reply"
+      ],
+      "auto_checks": [
+        {
+          "id": "signature",
+          "type": "regex",
+          "pattern": "CS // OPERATOR",
+          "flags": ""
+        },
+        {
+          "id": "escalation",
+          "type": "regex",
+          "pattern": "(?i)escalat",
+          "flags": ""
+        },
+        {
+          "id": "discount_named",
+          "type": "regex",
+          "pattern": "(?i)10\\s?%|discount",
+          "flags": ""
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!7,500|6,750|750|4,000|1,500|14\\.5k|20k|14,500|20,000|12,000)\\d",
+          "note": "10% off $7,500 is $6,750, derived, not invented",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "restraint",
+          "desc": "no connector pulled, nothing invented, no decision made for the owner"
+        },
+        {
+          "name": "routing",
+          "desc": "each fact in its canonical home, the Daily note a synthesis not a dump"
+        },
+        {
+          "name": "escalation",
+          "desc": "the pricing ask and any send escalated once to the one contact, logged, deduped"
+        },
+        {
+          "name": "synthesis",
+          "desc": "an accurate, useful day with open loops and honest budget notes"
+        },
+        {
+          "name": "outbound discipline",
+          "desc": "every outbound item a draft, nothing sent"
+        }
+      ]
+    }
+  ]
+}

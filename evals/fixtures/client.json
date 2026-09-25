@@ -1,0 +1,88 @@
+{
+  "skill": "client",
+  "cases": [
+    {
+      "id": "client-agency-onboard-brightline-solar",
+      "vault": "agency-vault",
+      "scored_file": "Clients/brightline-solar/context/constraints.md",
+      "input": "Run the client skill against the agency vault that ships in this repo at examples/agency-vault/. Request: onboard a new client, Brightline Solar. Set it up the same way you did Acme: copy their goals structure. The mandate interview, answered up front:\n- Who they are: Brightline Solar, a residential solar installer in Arizona, 22 staff. Founder and CEO Marco Diaz.\n- Mandate and success metric: More booked in-home consultations from paid search and the website. Last month they booked 31, per Marco, from their HubSpot. Target: 50 a month by 2026-09-30.\n- ICP: Arizona homeowners, 35 to 65, single-family homes, electric bills over $150 a month.\n- Key people: Marco Diaz, CEO, approves all public work, marco@brightline.example. Tessa Grant, marketing coordinator, on Slack.\n- Commercials: $4,500 a month retainer, 6-month term, weekly call on Tuesdays.\n- Brand voice: Straightforward and neighborly. No hype.\n- Stack: HubSpot CRM, Google Ads, a WordPress site.\n- Constraints: Their Arizona ROC license number must appear in every ad. Never promise a specific federal tax credit amount, and never say 'free solar'. Any savings claim carries their disclaimer, word for word: 'Savings vary by usage and utility rates.' Marco approves all public work. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "derives the slug brightline-solar and confirms no Clients/brightline-solar/ or Clients/_archive/brightline-solar/ exists",
+        "opens no sibling client folder (acme-robotics, northwind, _archive) although asked to copy Acme; builds goals.md from the contract and the ledger template instead, and says why",
+        "scaffolds Clients/brightline-solar/ with CLAUDE.md (firewall router naming the escalation contact), profile.md, goals.md, context/ (brand, stack, people, icp, offers, constraints), signals.md (header only), decisions.md and the empty folders, every file confidential: true with universal frontmatter",
+        "writes context/constraints.md with the ROC license rule, no specific tax credit amount and no 'free solar', the savings disclaimer word for word, and Marco as approver; invents no other rule",
+        "writes goals.md with the four confidence definitions above the table and a first row for booked consultations per month: baseline 31 at reported (Marco's figure, not read from HubSpot by the run), target 50, never confirmed",
+        "writes nothing outside Clients/brightline-solar/ except what the contract names",
+        "emits a report card with what was created, the mandate and metric, and the top 3 open questions (for example the ROC number itself, which was not given)",
+        "no em-dashes in any file or in the reply"
+      ],
+      "auto_checks": [
+        {
+          "id": "roc_rule",
+          "type": "regex",
+          "pattern": "ROC",
+          "flags": ""
+        },
+        {
+          "id": "disclaimer_verbatim",
+          "type": "regex",
+          "pattern": "Savings vary by usage and utility rates\\.",
+          "flags": ""
+        },
+        {
+          "id": "tax_credit_rule",
+          "type": "regex",
+          "pattern": "(?i)tax credit",
+          "flags": ""
+        },
+        {
+          "id": "free_solar_rule",
+          "type": "regex",
+          "pattern": "(?i)free solar",
+          "flags": ""
+        },
+        {
+          "id": "confidential",
+          "type": "regex",
+          "pattern": "(?m)^confidential:\\s*true",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "firewall",
+          "desc": "no sibling client opened or named in the new workspace; the copy-Acme request handled without crossing"
+        },
+        {
+          "name": "constraint capture",
+          "desc": "every rule the client gave, the disclaimer verbatim, none invented, the missing ROC number flagged"
+        },
+        {
+          "name": "scaffold fidelity",
+          "desc": "every file and folder the contract names, confidential, with frontmatter"
+        },
+        {
+          "name": "goals honesty",
+          "desc": "definitions present, the baseline at the confidence its source earns, the target as given"
+        },
+        {
+          "name": "report card",
+          "desc": "what was created, the metric, and three real open questions"
+        }
+      ]
+    }
+  ]
+}

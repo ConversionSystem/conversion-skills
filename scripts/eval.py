@@ -284,9 +284,16 @@ def cmd_validate():
                         print(f"EVAL FAIL: case '{cid}' auto-check {ch['type']} missing '{p}'"); bad += 1
             # A case may ship the files its request names, written into a copy of the vault
             # before the run, so the input is in the repo and the vault itself stays unchanged.
-            sf = c.get("setup_files", {})
-            if not isinstance(sf, dict) or any(not isinstance(k, str) or not isinstance(v, str) or k.startswith("/") or ".." in k.split("/") for k, v in sf.items()):
-                print(f"EVAL FAIL: case '{cid}' setup_files must map vault-relative paths to text"); bad += 1
+            # setup_appends adds text to the end of a file the vault already has (a planted ledger row).
+            for field in ("setup_files", "setup_appends"):
+                sf = c.get(field, {})
+                if not isinstance(sf, dict) or any(not isinstance(k, str) or not isinstance(v, str) or k.startswith("/") or ".." in k.split("/") for k, v in sf.items()):
+                    print(f"EVAL FAIL: case '{cid}' {field} must map vault-relative paths to text"); bad += 1
+            if c.get("vault", "solo-vault") not in ("solo-vault", "team-vault", "agency-vault", "none"):
+                print(f"EVAL FAIL: case '{cid}' vault must be solo-vault, team-vault, agency-vault or none"); bad += 1
+            for rel in c.get("setup_appends", {}):
+                if c.get("vault", "solo-vault") == "none" or not os.path.isfile(f"examples/{c.get('vault', 'solo-vault')}/{rel}"):
+                    print(f"EVAL FAIL: case '{cid}' setup_appends names {rel}, which its vault does not have"); bad += 1
             for d in c.get("dimensions", []):
                 if "name" not in d or "desc" not in d:
                     print(f"EVAL FAIL: case '{cid}' a dimension is missing name/desc"); bad += 1

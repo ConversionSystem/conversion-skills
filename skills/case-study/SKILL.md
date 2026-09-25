@@ -42,7 +42,7 @@ Turn a confirmed result into a draft case study, sourcing every number from the 
 - **Ledger row appended** (APPEND-ONLY, exact columns) to the same KPI source the numbers came from:
   - Solo/Team -> `Memory/kpi-ledger.md`
   - Agency -> `Clients/{slug}/goals.md`
-  - Example: `| {ISO date} | case-study-draft:{slug} | · | drafted | published | {path to case-study file} | inferred | Packaged the {confidence of the source row} outcome from the {source row date} row into a case-study draft; awaiting human sign-off |`
+  - Example: `| {ISO date} | case-study-draft:{slug} | none | drafted | published | {path to case-study file} | inferred | Packaged the {confidence of the source row} outcome from the {source row date} row into a case-study draft; awaiting human sign-off |`
 
 ## Guardrails
 - DRAFT-ONLY: every output carries `status:draft`. Never publish, post, send, or email the case study. A human ships it; Agency also requires client consent.

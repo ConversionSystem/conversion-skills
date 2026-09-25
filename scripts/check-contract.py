@@ -139,6 +139,9 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
             if len(cells) != 8 or cells[0].lower() == "date" or set(cells[0]) <= set("-: "):
                 continue
             conf = cells[6]
+            if cells[2] in ("·", "-") or cells[3] in ("·", "-"):
+                vocab_gaps.append((slug, n, "confirmed for a middot baseline: an unknown value is written `unknown`"))
+                continue
             if re.fullmatch(r"[<{][^<>{}]*[>}]", conf) and not (set(re.findall(r"[a-z]+", conf.lower())) - LEDGER_CONFIDENCE - {"confidence", "or"}):
                 continue
             if conf.lower() == "confirmed" and (cells[5] == slug or re.match(r"(Content|Projects|Operations|Clients)/", cells[5])):
@@ -150,7 +153,7 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
 if vocab_gaps:
     print("FAIL: a ledger row template uses a confidence the ledger does not define\n")
     for slug, n, conf in vocab_gaps:
-        print(f"  {slug}:{n}: " + (conf if conf.startswith("confirmed for") else f"confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}"))
+        print(f"  {slug}:{n}: " + (conf.replace("confirmed for a middot", "a middot") if conf.startswith("confirmed for") else f"confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}"))
     sys.exit(1)
 
 # The ledger a run appends to says what each confidence word means. Until 2026-09-25 it only
@@ -168,8 +171,27 @@ if def_gaps:
         print(f"  {path}: missing /{d}/")
     sys.exit(1)
 
+# A vault's ledger is only as clear as the file a new vault starts from: setup and client seed
+# their ledgers with the four confidence definitions, and every shipped connector registry uses
+# the status words connect and operator read. The solo vault said "disabled", which neither knows.
+seed_gaps = [(s, "seeds its ledger without the four confidence definitions") for s in ("setup", "client")
+             if "four confidence definitions" not in open(f"skills/{s}/SKILL.md").read()]
+CONNECTOR_STATUS = {"active", "paused", "draft", "unavailable", "revoked"}
+for path in sorted(glob.glob("examples/*/_system/connectors.md")):
+    for line in open(path):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 5 and cells[0] not in ("connector",) and not set(cells[0]) <= set("-: "):
+            if cells[4].lower() not in CONNECTOR_STATUS:
+                seed_gaps.append((path, f"connector status '{cells[4]}', use one of {sorted(CONNECTOR_STATUS)}"))
+if seed_gaps:
+    print("FAIL: a vault starts with words its own skills do not define\n")
+    for where, why in seed_gaps:
+        print(f"  {where}: {why}")
+    sys.exit(1)
+
 # Retired wording: the seeding sentence that put a 0 into the ledger for things that did not exist yet.
-RETIRED = [(r"baseline = current = the user-confirmed \w+", "seed a missing baseline as `unknown`, never the user-confirmed number that does not exist")]
+RETIRED = [(r"baseline = current = the user-confirmed \w+", "seed a missing baseline as `unknown`, never the user-confirmed number that does not exist"),
+           (r"or ` · ` if not yet known", "an unknown baseline is `unknown`, never a middot, a 0 or a guess")]
 retired_hits = [(p.split("/")[1], why) for p in sorted(glob.glob("skills/*/SKILL.md"))
                 for rx, why in RETIRED if re.search(rx, open(p).read())]
 if retired_hits:

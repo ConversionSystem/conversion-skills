@@ -53,7 +53,10 @@ evals/
 - `dimensions` are the subjective axes the judge scores 0 to 5.
 - `setup_files` (optional) maps vault-relative paths to file text: the draft, email or issue the request
   names. They are written into a copy of the vault before the run, so the input ships in the repo and
-  the example vault itself stays unchanged.
+  the example vault itself stays unchanged. `setup_appends` (optional) adds text to the end of a file the
+  vault already has, such as a planted ledger row.
+- `vault` (optional) names the example vault the case runs against: `solo-vault` (the default),
+  `team-vault`, `agency-vault`, or `none` for an empty folder.
 
 ## Use
 
