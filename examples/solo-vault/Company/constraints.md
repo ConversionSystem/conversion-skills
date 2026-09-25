@@ -19,7 +19,7 @@ checked; an empty one means someone did.
 
 ## Approval gate
 Who signs off before anything goes public: owner
-Escalation contact: owner
+Escalation contact: steve@conversionsystem.com
 
 ## Source
 - Reviewed at onboarding, 2026-06-18. Recheck if the business enters a regulated vertical.

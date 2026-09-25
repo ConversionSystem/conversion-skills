@@ -29,6 +29,7 @@ A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-seo-ba
   - `seo-programmatic` never checked its samples against its own publish bar, and set its ledger target to the dataset's row count.
 - **The reply rule, a fifth measurement.** Six of seven replies carried em-dashes and claimed a clean scan. Three wrote a listed word back into the reply. The mechanical check remains the owner's decision.
 - **A check of mine failed open,** on the word "strategy" in the geo-optimize case. It is fixed and proven both ways, and every row is kept.
+- **One escalation contact across the example vaults, by the owner's decision:** `steve@conversionsystem.com`. The solo vault's `Company/constraints.md` said `owner` while its config named the address, which a judge read as an approver conflict; the team vault named a placeholder. Both now match.
 
 ## 2026-09-25 (v2.0.0-alpha.14, the Sales group measured: what goes into the ledger)
 

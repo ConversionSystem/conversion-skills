@@ -11,6 +11,6 @@ generated: false
 
 # _system/config.md
 profile: team
-escalation_contact: jordan@example.com
+escalation_contact: steve@conversionsystem.com
 signature: "CS // OPERATOR"
 budgets: { reads: 40, writes: 25, transcripts: 15, emails: 25, dms: 3 }
