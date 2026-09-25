@@ -91,6 +91,8 @@ Inbox/        drop anything here, triage daily.
 
 Agency adds `Clients/{name}/` (firewalled). Team adds `Team/{person}/`.
 
+The plugin install (B) also adds a reply check. When you work inside the vault, every run's final message is scanned before you see it. A message with an em-dash, a word from either blocklist, or a credential goes back to the run once to be fixed. Outside a vault it does nothing. The zero-infra install (A) has no hooks, so each skill's own final scan is the only check.
+
 ## 7. What to do next
 
 - Tomorrow morning, run `/daily` for your brief and Top 3.

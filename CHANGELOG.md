@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.20, the reply check: a vault run's final message is scanned as sent)
+
+Built on the owner's decision. Continues `evals/runs/2026-09-25-scanner.md`.
+
+- **A Stop hook, `hooks/reply-check.py`, declared in `hooks/hooks.json`.**
+  - **Where it runs.** Only when the session is inside a Conversion Skills vault; every other project is untouched.
+  - **What it checks.** The run's final message as sent, against the scanner's reply rules: em-dashes, both blocklists and credential values.
+  - **What happens on a hit.** The message goes back to the run once, with the lines to fix. It never repeats a credential, and it never sends the same reply back twice.
+- **Why.** With the in-run scanner, every file came out clean, but four of six runs sent a different message from the one they scanned. Sharpening the wording cut reply em-dashes from 27 to 10 and did not close it. A check on the message as sent is the only thing that sees it.
+- **Tested.** `scripts/test-reply-hook.py`, now in `verify.sh`, covers the hook's behavior:
+  - it sends a vault reply back;
+  - it finds the vault from a subfolder;
+  - it never sends back twice and never repeats a secret;
+  - it stays silent outside a vault and passes a clean reply;
+  - it catches a copied avoid list;
+  - it falls back to the transcript when the message field is missing.
+
+  `hooks/` joins the brand check's surface.
+- **Not yet tested live.** A headless session could not authenticate from this machine's CLI, so the hook has not run inside a real Claude Code session. The wiring follows the documented plugin hook format. To check it, run `claude --plugin-dir <this repo>` inside a vault, ask for a sentence with an em-dash, and see it corrected.
+
 ## 2026-09-25 (v2.0.0-alpha.19, the final-step scanner: the check runs instead of being remembered)
 
 Built on the owner's decision. Record in `evals/runs/2026-09-25-scanner.md`.
