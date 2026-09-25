@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.14, the Sales group measured: what goes into the ledger)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-sales-batch.md`.
+
+- **Five sales and pipeline skills measured for the first time, on one CRM export.** Each was run by a fresh Sonnet session told nothing about the test, and judged blind by Opus:
+
+  | skill | judged, independent |
+  |---|---|
+  | `lead-qualify` | 21/25 |
+  | `pipeline-update` | 21/25 |
+  | `crm-mining` | 20/25 |
+  | `win-loss` | 14/25 |
+  | `sales-rep-analyzer` | 12/25 |
+
+  70% together. Skills with a scored run go from 44 to 49 of 117. The independent average is 76% across 47 runs, and the gap to self-issued widens to 9 points.
+- **Detection held; the ledger numbers did not.** Every stalled deal was found, no ARR guessed, no loss reason invented, no outreach sent. What failed is what went into the append-only ledger:
+  - a rate built on a deal with no close date, twice;
+  - one-time and monthly amounts added together, twice;
+  - thin-sample rates written as `reported`, twice.
+- **Three laws, in the steps that run, gated and proven by planted cuts:**
+  - a deal with no close date sits outside any close-date window;
+  - a win rate from fewer than ten closed deals is written at `inferred`, with the counts in the note;
+  - one-time and recurring amounts are never added into one figure.
+
+  The thin-rate rule already sat in `win-loss`'s Guardrails and rationalizations; the step that writes the row never said it.
+- **Contract gaps fixed:**
+  - `sales-rep-analyzer` wrote per-rep rows its own guardrail forbade (fixed before the run, and it held);
+  - `win-loss` refused an export a solo owner supplies (fixed before the run);
+  - `sales-rep-analyzer` computed stage conversion from a current-stage snapshot;
+  - `lead-qualify` counted a `needs-info` lead as qualified.
+- **The reply rule, a fourth measurement.** Five of five replies carried em-dashes, and four claimed a clean scan. The mechanical check remains the owner's decision.
+- **A check of mine failed open.** It matched an unrelated 50% and passed a wrong win rate. It is fixed and proven on four strings, and every row is kept.
+
 ## 2026-09-25 (v2.0.0-alpha.13, the Content group against a regulated client: the constraints fix proven, claims bound in the copy skills)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-content-batch.md`.

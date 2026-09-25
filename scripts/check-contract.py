@@ -69,7 +69,16 @@ ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.
                        # the seeding rule said "baseline = current = the user-confirmed number" and none existed.
                        # The first marker matched only the words "SEED a first row" and missed four skills that
                        # say "SEED the metric with a first row"; it is a pattern now.
-                       (r"re:(?i)\bSEED\b[^.]{0,40}\bfirst row", r"__STEP__^(?=.*\bseed)(?=.*`unknown`)", "a step that seeds a metric with no recorded figure as `unknown`, not 0")]
+                       (r"re:(?i)\bSEED\b[^.]{0,40}\bfirst row", r"__STEP__^(?=.*\bseed)(?=.*`unknown`)", "a step that seeds a metric with no recorded figure as `unknown`, not 0"),
+                       # 2026-09-25: two Sales runs wrote a one-time-plus-monthly total into the append-only ledger
+                       # (pipeline-value 13000, revivable-value 20000), each explained only in the note
+                       (r"re:(?i)pipeline[- ]value|revivable[- ]value", r"__STEP__^(?=.*one-time)(?=.*recurring)(?=.*never added)", "a step that sums one-time and recurring amounts apart and never adds them into one figure"),
+                       # 2026-09-25: win-loss and sales-rep-analyzer both wrote a thin-sample win rate to the
+                       # ledger at reported; win-loss's own "label it inferred" lived in Guardrails only
+                       (r"re:(?i)\bwin[- ]?rate\b", r"__STEP__^(?=.*fewer than ten closed deals)(?=.*`inferred`)", "a ledger step that writes a win rate from fewer than ten closed deals at `inferred`"),
+                       # 2026-09-25: both placed a lost deal with a blank close date inside a close-date window by
+                       # its last activity date, and the wrong rate became the ledger's first baseline
+                       (r"re:(?i)closed set|by close date", r"__STEP__^(?=.*no close date)(?=.*outside any window)", "a step that keeps a deal with no close date outside any close-date window")]
 
 gaps = []
 guardrail_gaps = []
@@ -155,8 +164,8 @@ if gaps or guardrail_gaps:
         print(f"  {slug}: Outputs name {label}, no Process step writes or declines it")
     for slug, marker, label in guardrail_gaps:
         where = ("" if marker == "a universal rule" else
-                 " in Outputs only" if "SEED" in marker else " in Guardrails only")
-        marker = "the seeding rule" if marker.startswith("re:") else marker
+                 " in Outputs only" if "SEED" in marker else " in its text" if marker.startswith("re:") else " in Guardrails only")
+        marker = ("the seeding rule" if "SEED" in marker else "a value total" if "value" in marker else "a win rate" if "win" in marker else "a close-date window") if marker.startswith("re:") else marker
         print(f"  {slug}: carries {marker}{where}; no Process step performs {label}")
     print("\nAdd a numbered Process step that does it, or one that says plainly why this")
     print("run does not, so the model executing the steps actually reads it.")

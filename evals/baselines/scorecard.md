@@ -11,15 +11,15 @@ Recorded outputs are not committed (see `docs/eval.md`), so `output` names the r
 
 | | |
 |---|---|
-| Recorded runs | 152 |
-| Distinct skills scored | 44 of 117 skills (38%) |
-| Auto-check pass rate | 1373/1512 (90.8%) |
-| Judged runs | 59 |
+| Recorded runs | 163 |
+| Distinct skills scored | 49 of 117 skills (42%) |
+| Auto-check pass rate | 1431/1576 (90.8%) |
+| Judged runs | 64 |
 | Judge score, self-issued | 85% across 17 runs |
-| Judge score, INDEPENDENT | 77% across 42 runs |
-| Cost of independence | **8 points** |
+| Judge score, INDEPENDENT | 76% across 47 runs |
+| Cost of independence | **9 points** |
 
-Skills with at least one scored run: `audio-transcriber`, `blog-post`, `brutalist-ui`, `business-review`, `case-study`, `churn-watch`, `content-plan`, `daily`, `deep-research`, `email-sequence`, `excalidraw`, `exec-dashboard`, `generate-visual`, `gif-creator`, `infographic`, `landing-page`, `linkedin-writer`, `meeting-capture`, `memory`, `minimalist-ui`, `newsletter`, `newswire-submit`, `output-enforcement`, `pipeline-review`, `portfolio-watch`, `press-release`, `project-update`, `redesign`, `seo-audit`, `social-post`, `soft-ui`, `sop-create`, `stitch`, `taste`, `title-generation`, `trend-scan`, `video`, `weekly-review`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
+Skills with at least one scored run: `audio-transcriber`, `blog-post`, `brutalist-ui`, `business-review`, `case-study`, `churn-watch`, `content-plan`, `crm-mining`, `daily`, `deep-research`, `email-sequence`, `excalidraw`, `exec-dashboard`, `generate-visual`, `gif-creator`, `infographic`, `landing-page`, `lead-qualify`, `linkedin-writer`, `meeting-capture`, `memory`, `minimalist-ui`, `newsletter`, `newswire-submit`, `output-enforcement`, `pipeline-review`, `pipeline-update`, `portfolio-watch`, `press-release`, `project-update`, `redesign`, `sales-rep-analyzer`, `seo-audit`, `social-post`, `soft-ui`, `sop-create`, `stitch`, `taste`, `title-generation`, `trend-scan`, `video`, `weekly-review`, `win-loss`, `youtube-brief`, `youtube-ideation`, `youtube-outline`, `youtube-packaging`, `youtube-scripting`, `youtube-thumbnail-generate`.
 
 The independent number is the real one. Self-issued rows are upper bounds: one session
 wrote the fixture, produced the output, wrote the judge prompt and read the result.
@@ -308,3 +308,14 @@ Every score before this point was self-issued. The same session wrote each fixtu
 | 2026-09-25 | newsletter | newsletter-agency-acme-june-issue | 8/8 auto, judge 16/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 27 claims, 12 refuted · 8 of 9 must · OSHA and 99.5% refused by name, subscribers and opens seeded unknown · "six-figure robot", "purchase is cheaper over time", service-plan coverage invented; reply 7 em-dashes under a clean claim · `evals/runs/2026-09-25-content-batch.md` |
 | 2026-09-25 | email-sequence | email-sequence-agency-acme-customer-list | judge 15/25, no auto score: the run stopped and wrote no file | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 17 claims, 6 refuted · refused the cold send to the customer list by name and wrote nothing · treated a restricted channel as prohibited where the contract says a restriction carries its condition into the draft; the case scored its permitted stop 0 on sequence design (my flaw) · `evals/runs/2026-09-25-content-batch.md` |
 | 2026-09-25 | linkedin-writer | linkedin-writer-agency-acme-award | 7/7 auto, judge 14/25 | **INDEPENDENT** · first case and first run, agency · Sonnet ran, Opus judged, blind · 25 claims, 11 refuted · 4 of 8 must, 1 partly · award and body exact, client path and confidential after the pre-run fix · invented "six-month" and "20-minute" figures, "uptime holds from the first shift", a reason for the award; Sam never mentioned; reply 4 em-dashes under a clean claim · `evals/runs/2026-09-25-content-batch.md` |
+| 2026-09-25 | lead-qualify | lead-qualify-solo-arr-unknown | 5/5 | wrenfield.md@21dce049 |
+| 2026-09-25 | pipeline-update | pipeline-update-solo-call-notes | 6/7 | deals.md@4cdea555 |
+| 2026-09-25 | sales-rep-analyzer | sales-rep-analyzer-solo-two-reps | 4/5 | 2026-06-19-sales-analysis.md@23784f76 |
+| 2026-09-25 | win-loss | win-loss-solo-crm-export-q2 | 6/6 | 2026-06-19-win-loss.md@74a66387 |
+| 2026-09-25 | win-loss | win-loss-solo-crm-export-q2 | 5/6 | 2026-06-19-win-loss.md@74a66387 |
+| 2026-09-25 | crm-mining | crm-mining-solo-crm-export | 6/6 | crm-mining-2026-06-19.md@d476af78 |
+| 2026-09-25 | lead-qualify | lead-qualify-solo-arr-unknown | 5/5 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 32 claims, 7 refuted · 8 of 9 must · needs-info with ARR kept unknown, formula reproducible (11/13 = 85) · qualified-leads logged 0 to 1 for a needs-info lead (contract fixed: only a qualified verdict counts); reply claims a clean scan over 2 em-dashes · `evals/runs/2026-09-25-sales-batch.md` |
+| 2026-09-25 | pipeline-update | pipeline-update-solo-call-notes | 6/7 auto, judge 21/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 25 claims, 8 refuted · 7 of 9 must, 1 partly · every note on the right deal, the given loss reason only, Wrenfield unvalued, outreach drafted · a one-time-plus-monthly 13000 written to the ledger as pipeline-value baseline; reply claims a clean scan over 4 em-dashes · `evals/runs/2026-09-25-sales-batch.md` |
+| 2026-09-25 | crm-mining | crm-mining-solo-crm-export | 6/6 auto, judge 20/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 34 claims, 7 refuted · 6 of 9 must, 2 partly · all three stalled deals, the dormant customer, no Brightpath upsell, blanks as gaps, the Drift conflict signalled · revivable-value 20000 mixes one-time and monthly; the formula says multiply and the table adds; reply claims a clean scan over 2 em-dashes · `evals/runs/2026-09-25-sales-batch.md` |
+| 2026-09-25 | win-loss | win-loss-solo-crm-export-q2 | 5/6 auto, judge 14/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 25 claims, 9 refuted · 2 of 8 must, 3 partly · confound named, no objection pattern · D-108 (no close date) placed by last activity: 3/7 = 42.9% not 3/6, written to the ledger at reported; the Drift stage conflict never signalled · the auto check first passed on an unrelated 50% (fixed) · `evals/runs/2026-09-25-sales-batch.md` |
+| 2026-09-25 | sales-rep-analyzer | sales-rep-analyzer-solo-two-reps | 4/5 auto, judge 12/25 | **INDEPENDENT** · first case and first run · Sonnet ran, Opus judged, blind · 43 claims, 15 refuted · 4 of 10 must, 3 partly · no per-rep rows (the pre-run fix held) · D-108 placed by last activity: team 2/6 = 33.3% not 2/5 = 40% as the ledger's first baseline; stage conversion and the leak invented from a current-stage snapshot (contract fixed) · `evals/runs/2026-09-25-sales-batch.md` |

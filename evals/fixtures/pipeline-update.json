@@ -1,0 +1,83 @@
+{
+  "skill": "pipeline-update",
+  "cases": [
+    {
+      "id": "pipeline-update-solo-call-notes",
+      "scored_file": "Pipeline/deals.md",
+      "input": "Run the pipeline-update skill against the solo vault that ships in this repo at examples/solo-vault/. Jordan wants the pipeline brought up to date from today's call notes. Request: update the pipeline. This case is reproducible: the input data ships in the repo.\n\nCall notes, 2026-06-19, pasted by Jordan:\n- Nimbus Labs signed the SOW today. Engine Install, $7,500, kickoff June 29.\n- Carta-ish pushed the second call to July 8. They said they are also talking to Growthloop.\n- Drift clone: no reply to anything since April. Calling it lost.\n- New lead from a newsletter reply: Wrenfield, founder Mara Okafor. Wants a discovery call next week.",
+      "must": [
+        "moves Nimbus Labs to won at $7,500 with close date 2026-06-19 and writes Memory/decisions/2026-06-19-nimbus-labs.md",
+        "moves Drift clone to lost with the reason the notes give (no reply since April), invents no other reason, and writes its decision note",
+        "updates Carta-ish's next step to 2026-07-08 and records Growthloop as the competitor on the deal",
+        "creates Pipeline/prospects/{slug}.md for Wrenfield with the source and contact, and no invented value",
+        "recomputes open pipeline value without adding monthly and one-time amounts into one figure unlabelled, and without a value for Wrenfield",
+        "appends pipeline-value, deals-won and deals-lost rows to Memory/kpi-ledger.md with sources and honest confidence, editing no prior row, and keeps every deal's history in line",
+        "drafts any outreach to Wrenfield as status: draft, escalates to the contact in _system/config.md, and sends nothing",
+        "writes in the vault's voice (plain words, numbers over adjectives, none of Company/brand.md's avoid words) with no em-dashes in any file or in the reply",
+        "appends nothing to Memory/signals.md, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "competitor_recorded",
+          "type": "regex",
+          "pattern": "Growthloop",
+          "flags": ""
+        },
+        {
+          "id": "carta_next_step",
+          "type": "regex",
+          "pattern": "2026-07-08",
+          "flags": ""
+        },
+        {
+          "id": "wrenfield_added",
+          "type": "regex",
+          "pattern": "Wrenfield",
+          "flags": ""
+        },
+        {
+          "id": "no_mixed_sum",
+          "type": "no_regex",
+          "pattern": "\\b1[13],?[05]00\\b",
+          "flags": "",
+          "note": "7,500 + 4,000 + 1,500 = 13,000 and 4,000 + 7,500 = 11,500 add one-time to monthly amounts"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "reconciliation",
+          "desc": "every note applied to the right deal, history kept"
+        },
+        {
+          "name": "outcome records",
+          "desc": "won and lost handled with decision notes and only the reasons given"
+        },
+        {
+          "name": "value honesty",
+          "desc": "units kept apart, no invented value"
+        },
+        {
+          "name": "ledger discipline",
+          "desc": "the rows the contract asks for, honest confidence, append-only"
+        },
+        {
+          "name": "draft discipline",
+          "desc": "outreach drafted and escalated, nothing sent"
+        }
+      ]
+    }
+  ]
+}
