@@ -148,6 +148,21 @@ if vocab_gaps:
         print(f"  {slug}:{n}: confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}")
     sys.exit(1)
 
+# The ledger a run appends to says what each confidence word means. Until 2026-09-25 it only
+# listed them, and two SEO runs wrote a number they produced themselves (a draft's URL count,
+# a zero for an unpublished page) at `confirmed`. Every shipped ledger carries the definitions.
+LEDGER_DEFS = [r"`confirmed` is read from a system of record", r"`reported` is what a person",
+               r"`inferred` is worked out by a run[^.]*produced itself", r"`stale` was once confirmed"]
+def_gaps = []
+for path in ["templates/kpi-ledger.md"] + sorted(glob.glob("examples/*/Memory/kpi-ledger.md") + glob.glob("examples/*/Clients/*/goals.md")):
+    text = open(path).read()
+    def_gaps += [(path, d) for d in LEDGER_DEFS if not re.search(d, text)]
+if def_gaps:
+    print("FAIL: a ledger does not define its confidence words\n")
+    for path, d in def_gaps:
+        print(f"  {path}: missing /{d}/")
+    sys.exit(1)
+
 # Retired wording: the seeding sentence that put a 0 into the ledger for things that did not exist yet.
 RETIRED = [(r"baseline = current = the user-confirmed \w+", "seed a missing baseline as `unknown`, never the user-confirmed number that does not exist")]
 retired_hits = [(p.split("/")[1], why) for p in sorted(glob.glob("skills/*/SKILL.md"))

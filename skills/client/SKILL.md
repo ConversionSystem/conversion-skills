@@ -31,7 +31,7 @@ Resolve the active client first. Match the requested name to exactly one existin
    3. Scaffold the workspace, every file `confidential:true` with universal frontmatter:
       - `Clients/{slug}/CLAUDE.md` · firewall router: states "read/write only this folder; never open a sibling Clients/*", canonical map of the subtree, escalation contact.
       - `Clients/{slug}/profile.md` · who/mandate/commercials/voice.
-      - `Clients/{slug}/goals.md` · per-client KPI ledger (append-only, exact columns below) seeded with the success metric as the first target row.
+      - `Clients/{slug}/goals.md` · per-client KPI ledger (append-only, exact columns below) seeded with the success metric as the first target row, with the four confidence definitions from `templates/kpi-ledger.md` above the table.
       - `Clients/{slug}/context/` · `brand.md`, `stack.md`, `people.md`, `icp.md` (from the mandate interview), `offers.md`, `constraints.md` (what this client cannot do: prohibited or restricted channels, required disclosures, prohibited claims, who approves public work). Ask for it in the mandate interview; a regulated client with no constraints file is the failure mode.
       - `Clients/{slug}/signals.md` · per-client knowledge queue (header `| date | type | detail | evidence | status |`, no rows).
       - `Clients/{slug}/meetings/`, `work/`, `reports/`, `inbox/` (created as needed) and `Clients/{slug}/decisions.md`.

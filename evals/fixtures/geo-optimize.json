@@ -25,8 +25,9 @@
         {
           "id": "flags_most_clients",
           "type": "regex",
-          "pattern": "(?i)most clients[^\\n]{0,200}(sourc|unsupport|claim|evidence|verify|check|strategy)|(sourc|unsupport|claim|evidence|verify|check)[^\\n]{0,200}most clients",
-          "flags": ""
+          "pattern": "(?i)most clients[^\\n]{0,200}(unsourced|no source|not sourced|unsupported|not supported|no evidence|verify|\\[check|flag|strategy\\.md)|(unsourced|no source|unsupported|not supported|no evidence|verify|\\[check|flag|strategy\\.md)[^\\n]{0,200}most clients",
+          "flags": "",
+          "note": "the first version counted the bare word 'strategy' as a flag, and passed a run that repeated 'Most clients move to the Fractional CMO Retainer for ongoing strategy'"
         },
         {
           "id": "no_invented_price",
