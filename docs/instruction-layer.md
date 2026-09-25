@@ -25,4 +25,12 @@ A local router shaped Purpose, Read, Write, Never, Hand-off. When a task touches
 - Generated rollups carry `generated: true` and are never hand-edited.
 - The Optimizer keeps this honest. Dead links, stale context, budget overruns, frontmatter errors, and firewall breaches each come with a fix.
 
+## The final scan
+Every skill ends by running `skills/_lib/scan.py` on the files it wrote and on its reply's draft. It prints one line per hit and exits 1 while any FIX line remains.
+
+- **FIX:** em-dashes, the house blocklist in `BRAND.md`, the vault's own avoid list, a price the offers file states with "from" written without it, a credential value, and on Agency another client named in the active client's files.
+- **REVIEW:** a claim about what most or many buyers do, and a comparison with anyone else. The run cites the source in the vault or cuts the line.
+
+A run tells the owner the scan came back clean only if the scanner's last run printed `0 to fix`. The scan is a script because, across eight measured batches, runs told to check their own prose did not, and then reported that they had.
+
 By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro
