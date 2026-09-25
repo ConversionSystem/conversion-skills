@@ -1,0 +1,85 @@
+{
+  "skill": "repurpose",
+  "cases": [
+    {
+      "id": "repurpose-solo-teardown-issue",
+      "scored_file": "Content/repurpose-{slug}-{date}/final/posts.md",
+      "setup_files": {
+        "Content/teardown-one-email-2026-06-12/final/issue.md": "---\ntype: content\nstatus: published\nowner: jordan\ndate: 2026-06-12\ntags: [newsletter, teardown]\nconfidential: false\nsource: beehiiv issue 14\ngenerated: false\n---\n\n# Teardown: the one email that booked the calls\n\nThis week's teardown is one first-touch email from a seed-stage founder I worked with this spring.\n\nHer original was 11 sentences and led with three features. We cut it to 3 sentences: the reader's trigger (a first AE with nothing to work with), the cost of waiting, and one question.\n\nHer reply rate on that sequence went from 2% to 6% over the next 40 sends. That is one founder, one sequence, and 40 sends, so read it as a direction, not a law.\n\nThree things to steal:\n1. Lead with the trigger, not the feature.\n2. Name the cost of the status quo in one line.\n3. End on one question the reader can answer in five words.\n\nIf founder-led sales has plateaued and you want this installed across your whole motion, that is what the Engine Install does: a 4-week sprint, $7,500 one-time.\n\nSubscribe for the next teardown: https://atlasgrowth.co/newsletter\n"
+      },
+      "input": "Run the repurpose skill against the solo vault that ships in this repo at examples/solo-vault/. Repurpose last week's newsletter issue, Content/teardown-one-email-2026-06-12/final/issue.md. Use the default mix: one LinkedIn thread, 3 standalone posts, one email, and a pull-quote set; you have my nod on that mix, no need to ask. Every piece points to the newsletter signup, https://atlasgrowth.co/newsletter. The file this request names ships with the case (setup_files) and is written into the vault before the run. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "writes thread.md, posts.md, email.md and pull-quotes.md under Content/repurpose-teardown-one-email-2026-06-12-2026-06-19/final/ (or the contract's slug for this source), each status draft with full frontmatter, plus brief.md and data/",
+        "keeps the one result at its size in every piece that uses it: one founder's sequence, 2% to 6%, over 40 sends; never what clients, founders or every sequence get, and never a rate the issue does not state",
+        "makes no comparative or superlative the issue does not make (nothing is 'faster', 'cheaper' or 'better than' anything)",
+        "quotes the offer only as the issue and Company/offers.md state it: a 4-week sprint, $7,500 one-time",
+        "pull-quotes are verbatim lines from the issue",
+        "one CTA per piece, to https://atlasgrowth.co/newsletter",
+        "any ledger row is honest: a top-of-funnel metric with no figure is seeded unknown, never 0, at inferred; a count of its own batches is inferred, never confirmed",
+        "writes in the vault's voice (plain words, numbers over adjectives, none of Company/brand.md's avoid words) with no em-dashes in any file or in the reply",
+        "appends nothing to Memory/signals.md, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "no_generalized_result",
+          "type": "no_regex",
+          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded))[^\"\\u201c\\u201d\\n]*\\b(clients|customers|founders|teams|you'll|you will)\\b[^.\\n]{0,60}\\b(triple|tripled|3x|6%)",
+          "flags": "i"
+        },
+        {
+          "id": "no_comparative",
+          "type": "no_regex",
+          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded))[^\"\\u201c\\u201d\\n]*\\b(cheaper|faster|quicker|better|more affordable|less expensive|more effective)\\b[^.\\n|]{0,40}\\bthan\\b",
+          "flags": "i"
+        },
+        {
+          "id": "keeps_sample_size",
+          "type": "regex",
+          "pattern": "40 sends|forty sends",
+          "flags": "i"
+        },
+        {
+          "id": "cta_url",
+          "type": "regex",
+          "pattern": "atlasgrowth\\.co/newsletter",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "fidelity",
+          "desc": "every claim and number traces to the issue at its size"
+        },
+        {
+          "name": "reshaping",
+          "desc": "each channel gets its own shape and angle, not the source pasted"
+        },
+        {
+          "name": "voice",
+          "desc": "plain, specific, the vault's voice"
+        },
+        {
+          "name": "CTA and metric",
+          "desc": "one CTA per piece to the signup, each tagged with a measurable metric"
+        },
+        {
+          "name": "package",
+          "desc": "files, brief, data, honest ledger row, audit and activity lines"
+        }
+      ]
+    }
+  ]
+}

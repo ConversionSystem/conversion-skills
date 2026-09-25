@@ -47,9 +47,13 @@ evals/
 - `must` is the plain-language bar, what a good output has to do. It guides the judge.
 - `auto_checks` are the deterministic rules. Supported `type` values: `min_links`, `min_citations`,
   `no_em_dash`, `no_banned`, `no_placeholders`, `regex` (needs `pattern`, optional `flags: "i"`),
-  `min_words` (`min`), `max_words` (`max`), `requires_sections` (`sections`, matched case-insensitively),
-  `appends_ledger`.
+  `no_regex` (needs `pattern`; passes when it does not match), `min_words` (`min`), `max_words` (`max`),
+  `requires_sections` (`sections`, matched case-insensitively), `appends_ledger`, `contrast_claims`,
+  `json_valid`, `xml_valid`, `on_token_colours`. `no_placeholders` takes an optional `allow_regex`.
 - `dimensions` are the subjective axes the judge scores 0 to 5.
+- `setup_files` (optional) maps vault-relative paths to file text: the draft, email or issue the request
+  names. They are written into a copy of the vault before the run, so the input ships in the repo and
+  the example vault itself stays unchanged.
 
 ## Use
 

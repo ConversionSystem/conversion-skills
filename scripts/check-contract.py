@@ -64,7 +64,7 @@ ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blockli
 ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.*contradict)(?=.*premise)", "a single step that appends to the signals file, covers contradiction, and checks the premise first"),
                        # 2026-09-25: six of six judged YouTube-group runs stretched a claim past its source
                        # ("one issue booked calls" became "every call"; an unread issue got a five-part structure)
-                       ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)", "a single step that checks each claim against its source, refuses every/all from one result, and states nothing about an asset not read"),
+                       ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)(?=.*most or many buyers)(?=.*compares this business with anyone else)", "a single step that checks each claim against its source, refuses every/all/most from one result, treats a claim about most buyers or a comparison with anyone else as needing a source, and states nothing about an asset not read"),
                        # 2026-09-25: two runs seeded a pre-launch metric at 0, one of them at confirmed, because
                        # the seeding rule said "baseline = current = the user-confirmed number" and none existed.
                        # The first marker matched only the words "SEED a first row" and missed four skills that
@@ -126,7 +126,9 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
 
 # A ledger row template's confidence cell is one of the ledger's four words, or a placeholder.
 # The engine passes the cell through unchecked, so "high" or "medium" reaches every reader of
-# the ledger as a value nobody can weigh. Found 2026-09-25 in five skills.
+# the ledger as a value nobody can weigh. Found 2026-09-25 in five skills. And an example row
+# whose source is the skill itself or a file the run wrote is `inferred`, never `confirmed`:
+# five skills taught a count of their own drafts at confirmed, which runs copy.
 LEDGER_CONFIDENCE = {"confirmed", "reported", "inferred", "stale"}
 vocab_gaps = []
 for path in sorted(glob.glob("skills/*/SKILL.md")):
@@ -139,13 +141,16 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
             conf = cells[6]
             if re.fullmatch(r"[<{][^<>{}]*[>}]", conf) and not (set(re.findall(r"[a-z]+", conf.lower())) - LEDGER_CONFIDENCE - {"confidence", "or"}):
                 continue
+            if conf.lower() == "confirmed" and (cells[5] == slug or re.match(r"(Content|Projects|Operations|Clients)/", cells[5])):
+                vocab_gaps.append((slug, n, f"confirmed for a number the run produced itself (source {cells[5]}); that is inferred"))
+                continue
             if conf.lower() in LEDGER_CONFIDENCE:
                 continue
             vocab_gaps.append((slug, n, conf))
 if vocab_gaps:
     print("FAIL: a ledger row template uses a confidence the ledger does not define\n")
     for slug, n, conf in vocab_gaps:
-        print(f"  {slug}:{n}: confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}")
+        print(f"  {slug}:{n}: " + (conf if conf.startswith("confirmed for") else f"confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}"))
     sys.exit(1)
 
 # The ledger a run appends to says what each confidence word means. Until 2026-09-25 it only

@@ -23,7 +23,7 @@ Take text that reads like a machine wrote it and rewrite it in the business's vo
 2. Read CLAUDE.md and _system/rules for the hard brand rules, no em-dashes, no blocklist words, numbers not adjectives, verbs not nouns.
 3. Read the input text. Mark the facts, the numbers, the claims, and the calls to action. These stay.
 4. Mark the tells: padding, hedging, throat-clearing intros, stock transitions, repeated sentence shapes, vague adjectives, passive voice, words on the blocklist, em-dashes.
-5. Rewrite. Keep every fact and number from step 3. Cut every tell from step 4. Match the voice from step 1. Replace each banned word with a plain one. Replace em-dashes with commas, periods, parentheses, or the middot.
+5. Rewrite. Keep every fact and number from step 3. Cut every tell from step 4. Match the voice from step 1. Replace each banned word with a plain one. Replace em-dashes with commas, periods, parentheses, or the middot. Then check each claim in the rewrite against the source it rests on, the draft. A claim keeps its size: "many" stays "many", and one client stays one client. A result the source records once stays once: never every, all, most, always, or the only one. A line that says what most or many buyers do, think or need, or that compares this business with anyone else (cheaper, faster or better than an agency or a hire), is a claim too: it rests on a source in the vault or it is cut. A sentence you add to fix the voice carries no claim the draft did not make, and nothing is stated about an asset you have not read. If the voice needs a claim changed, flag it instead.
 6. Check sources. If the original cited a metric, keep the citation. Never invent a number to fill a gap.
 7. Self-check the rewrite against the brand rules: scan for em-dashes, scan for each blocklist word, confirm the facts survived. Fix any miss before you return it.
 8. Return the rewrite as a draft. Do not send it and do not publish it. If the input came from a file, write the rewrite next to it as a new draft and leave the original alone.
@@ -40,6 +40,7 @@ Take text that reads like a machine wrote it and rewrite it in the business's vo
 - VOICE comes from Library/styles/brand-voice.md, not from invention.
 - PROVENANCE: keep every cited source, never add a metric that was not in the input.
 - Zero em-dashes. Zero blocklist words. Run the self-check in step 7 every time.
+- **CLAIMS AT SOURCE SIZE.** No claim in the rewrite is bigger than the draft's, and a sentence added for voice adds no claim. Step 5 checks each one before it is kept.
 - Keep the facts. If a rewrite would change a claim or a number, stop and flag it instead.
 - FIREWALL: if the text belongs to a client, work only inside that client's folder and only when it is the active client.
 
