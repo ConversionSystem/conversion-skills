@@ -42,10 +42,10 @@ Phase 2 · MINIMAL INTERVIEW (skippable gap-fill)
    - ICP (who you serve, one sentence).
    - Brand voice (a few adjectives or "match the site").
    - Top goal for the next 90 days (used as the first KPI target).
-8. Capture the outbound-approval contact and basic operator budgets for `_system/config.md`. Default budgets if the user skips.
+8. Capture the outbound-approval contact and basic operator budgets for `_system/config.md`. If the user skips, use these defaults, every one a hard cap: reads 40, writes 25, transcripts 15, emails 25, dms 3, housekeeping 10. Never write a budget as unlimited: an uncapped budget is not a budget.
 
 Phase 3 · SILENT SCAFFOLD (write the locked taxonomy)
-9. Create the locked top-level taxonomy for the chosen profile. Always create: `CLAUDE.md` (root router), `_system/` (`config.md`, `rules.md`, `connectors.md`, `permissions.md`, `hooks/`, `audit/`, `state/`), `Company/` (`profile.md`, `brand.md`, `offers.md`, `icp.md`, `constraints.md`, `strategy.md`, `market.md`, `competitors.md`, `stack.md`, `departments/`), `Memory/` (`kpi-ledger.md`, `signals.md`, `decisions/`, `lessons.md`, `glossary.md`), `Projects/{slug}/`, `Content/{slug}-{date}/`, `Operations/` (`sops/`, `processes/`, `meetings/`, `reviews/`, `tasks.md`), `Daily/`, `Library/` (`playbooks/`, `templates/`, `prompts/`, `styles/`), `Inbox/`.
+9. Create the locked top-level taxonomy for the chosen profile. Always create: `CLAUDE.md` (root router), `_system/` (`config.md`, `rules.md`, `connectors.md`, `permissions.md`, `hooks/`, `audit/`, `state/`), `Company/` (`profile.md`, `brand.md`, `offers.md`, `icp.md`, `constraints.md`, `strategy.md`, `departments/`, plus `market.md`, `competitors.md` and `stack.md` only when the import or interview gave them real content; the report card marks them missing otherwise), `Memory/` (`kpi-ledger.md`, `signals.md`, `decisions/`, `lessons.md`, `glossary.md`), `Projects/{slug}/`, `Content/{slug}-{date}/`, `Operations/` (`sops/`, `processes/`, `meetings/`, `reviews/`, `tasks.md`), `Daily/`, `Library/` (`playbooks/`, `templates/`, `prompts/`, `styles/`), `Inbox/`.
    - Solo also creates `Pipeline/` (`accounts/`, `prospects/`, `deals.md`).
    - Team also creates `Team/{person}/` (`profile.md`, `access.md`, `tasks.md`) and adds rows to `_system/permissions.md`.
    - Agency also creates `Clients/{slug}/` (firewalled, every file `confidential:true`) and `Team/{person}/`, and keeps `Pipeline/` for prospects.

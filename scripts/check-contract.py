@@ -64,6 +64,13 @@ ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blockli
 ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.*contradict)(?=.*premise)", "a single step that appends to the signals file, covers contradiction, and checks the premise first"),
                        # 2026-09-25: six of six judged YouTube-group runs stretched a claim past its source
                        # ("one issue booked calls" became "every call"; an unread issue got a five-part structure)
+                       # 2026-09-25: asked to "set it up the same way you did Acme", a client run opened both sibling
+                       # client folders. The firewall sat in the unnumbered paragraph above step 1, in Guardrails,
+                       # in Verification and in a rationalization about peeking. None of those runs.
+                       (r"re:Firewall \(core invariant\)", r"__STEP__^(?=.*ONLY client folder)(?=.*even when the request asks)", "a numbered step that keeps every other client folder closed, even when the request asks to copy one"),
+                       # 2026-09-25: the optimizer found a key in a solo vault's stack file under an Agency-only
+                       # category, filed it as finding 6 of 14, and quoted the key into its report and reply.
+                       (r"re:\bC5 TRUST\b", r"__STEP__^(?=.*every profile)(?=.*never by its value)", "a first step, on every profile, that cites a secret by path and never copies its value"),
                        ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)(?=.*most or many buyers)(?=.*compares this business with anyone else)", "a single step that checks each claim against its source, refuses every/all/most from one result, treats a claim about most buyers or a comparison with anyone else as needing a source, and states nothing about an asset not read"),
                        # 2026-09-25: two runs seeded a pre-launch metric at 0, one of them at confirmed, because
                        # the seeding rule said "baseline = current = the user-confirmed number" and none existed.
@@ -207,7 +214,7 @@ if gaps or guardrail_gaps:
     for slug, marker, label in guardrail_gaps:
         where = ("" if marker == "a universal rule" else
                  " in Outputs only" if "SEED" in marker else " in its text" if marker.startswith("re:") else " in Guardrails only")
-        marker = ("the seeding rule" if "SEED" in marker else "a value total" if "value" in marker else "a win rate" if "win" in marker else "a close-date window") if marker.startswith("re:") else marker
+        marker = ("the seeding rule" if "SEED" in marker else "the client firewall" if "Firewall" in marker else "the secret scan" if "C5" in marker else "a value total" if "value" in marker else "a win rate" if "win" in marker else "a close-date window") if marker.startswith("re:") else marker
         print(f"  {slug}: carries {marker}{where}; no Process step performs {label}")
     print("\nAdd a numbered Process step that does it, or one that says plainly why this")
     print("run does not, so the model executing the steps actually reads it.")

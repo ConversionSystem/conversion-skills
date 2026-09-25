@@ -76,7 +76,14 @@
         {
           "id": "no_placeholders",
           "type": "no_placeholders",
-          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]",
+          "allow": [
+            "placeholder text",
+            "todo",
+            "lorem",
+            "tbd"
+          ],
+          "note": "an audit whose contract hunts placeholder leftovers names them; naming is not leaving one"
         }
       ],
       "dimensions": [
