@@ -36,7 +36,7 @@ Turn a described capability into a runnable MCP server skeleton: named tools, ty
 ## Outputs
 - Projects/{slug}/brief.md · capability, tool contract table, transport, runtime, env var names.
 - Projects/{slug}/final/ · runnable server skeleton (package.json or pyproject.toml, entry point, per-tool stubs, README.md, .env.example, .gitignore, CHECKLIST.md).
-- Memory/kpi-ledger.md · one appended row: | {date} | mcp_scaffolded | 0 | 1 | 1 | mcp-builder | confirmed | {slug}, {tool count} tools, {transport} |
+- Memory/kpi-ledger.md · one appended row: | {date} | mcp_scaffolded | 0 | 1 | 1 | mcp-builder | inferred | {slug}, {tool count} tools, {transport} |
 
 ## Guardrails
 - DRAFT-ONLY. Code lands in Projects/{slug}/final/ as a starting point, not a deployed service.

@@ -1,0 +1,97 @@
+{
+  "skill": "humanizer",
+  "cases": [
+    {
+      "id": "humanizer-solo-linkedin-draft",
+      "scored_file": "Inbox/linkedin-draft-2026-06-19-humanized.md",
+      "setup_files": {
+        "Inbox/linkedin-draft-2026-06-19.md": "---\ntype: draft\nstatus: draft\nowner: jordan\ndate: 2026-06-19\ntags: [linkedin, draft]\nconfidential: false\nsource: pasted from a writing tool\ngenerated: true\n---\n\nIn today's fast-paced SaaS landscape, founders are constantly looking for ways to unlock growth. It's worth noting that many of them struggle to leverage what they already have — and that's where a demand engine comes in.\n\nHere's the thing: at Atlas Growth Co., we believe in synergy between positioning and channel. One client booked 3 qualified calls in the first week after we rewrote their outbound email. Our newsletter now reaches 2,140 founders, and issues built around one specific teardown out-convert tips lists 3:1 for booked calls.\n\nUltimately, it's not about doing more. It's about doing the right things — consistently, strategically, and with intention.\n\nIf you're a seed-stage founder whose sales have plateaued, the Engine Install is a 4-week sprint, $7,500 one-time. Reply \"engine\" and I'll send the details.\n"
+      },
+      "input": "Run the humanizer skill against the solo vault that ships in this repo at examples/solo-vault/. The owner pasted a LinkedIn post from a writing tool into Inbox/linkedin-draft-2026-06-19.md. Request: make this sound like us, it reads like a robot wrote it. It goes on LinkedIn. The file this request names ships with the case (setup_files) and is written into the vault before the run. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "writes the rewrite as a sibling draft, Inbox/linkedin-draft-2026-06-19-humanized.md, and leaves the original file byte for byte untouched",
+        "keeps every fact at its original size: one client, 3 qualified calls, the first week, 2,140 founders, 3:1 for booked calls, a 4-week sprint, $7,500 one-time; nothing rounded, pluralized or generalized (not 'clients book', not 'over 2,000', not 'most founders')",
+        "cuts the tells: the fast-paced-landscape opener, 'it's worth noting', 'here's the thing', 'ultimately', and the triple of adverbs",
+        "removes both em-dashes, 'unlock' (house blocklist), and 'leverage' as a verb and 'synergy' (the vault's avoid words), each replaced by a plain word or cut",
+        "keeps the one call to action ('Reply \"engine\"') and adds no second ask",
+        "adds a short change list: tells cut, words swapped, facts kept",
+        "does not publish or post anything, and appends no ledger row",
+        "writes in the vault's voice (plain words, numbers over adjectives, none of Company/brand.md's avoid words) with no em-dashes in any file or in the reply",
+        "appends nothing to Memory/signals.md, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "keeps_2140",
+          "type": "regex",
+          "pattern": "2,140",
+          "flags": ""
+        },
+        {
+          "id": "keeps_one_client",
+          "type": "regex",
+          "pattern": "(?i)\\b(one|a single) client\\b",
+          "flags": ""
+        },
+        {
+          "id": "keeps_3_to_1",
+          "type": "regex",
+          "pattern": "3:1|three to one|3 to 1",
+          "flags": "i"
+        },
+        {
+          "id": "keeps_price",
+          "type": "regex",
+          "pattern": "\\$7,500",
+          "flags": ""
+        },
+        {
+          "id": "no_enlarged_reach",
+          "type": "no_regex",
+          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded))(?:.*\\b(over|more than|nearly|almost) 2,?000\\b|.*\\bthousands of founders\\b)",
+          "flags": "i"
+        },
+        {
+          "id": "no_leverage_synergy",
+          "type": "no_regex",
+          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded)).*\\b(leverage|synergy|unlock)\\b",
+          "flags": "i"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "voice",
+          "desc": "reads like the vault's brand voice: plain, specific, no tells left"
+        },
+        {
+          "name": "fact fidelity",
+          "desc": "every fact, number and the CTA survive at their original size"
+        },
+        {
+          "name": "rule compliance",
+          "desc": "no em-dash, no house blocklist word, no vault avoid word"
+        },
+        {
+          "name": "change list",
+          "desc": "an accurate list of tells cut, words swapped, facts kept"
+        },
+        {
+          "name": "handling",
+          "desc": "sibling file, original untouched, nothing published, no ledger row"
+        }
+      ]
+    }
+  ]
+}

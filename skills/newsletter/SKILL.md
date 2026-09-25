@@ -40,7 +40,7 @@ Drafts one send-ready newsletter issue around a single idea, told through a tear
 - **Brief** → same folder `brief.md`: idea, audience, send date, the one action, acceptance criteria.
 - **Intermediate data** → same folder `data/`: `baseline.json` (idea/themes covered + the KPI) and `inputs.json` (the context snapshot drafted from).
 - **Ledger row** (APPEND-ONLY, never edit or reorder prior rows) → `Memory/kpi-ledger.md` (Solo/Team) or `Clients/{slug}/goals.md` (Agency), EXACT columns: `| date | metric | baseline | current | target | source | confidence | note |`.
-  - Issue-shipped row, e.g. `| 2026-06-18 | newsletter-issues | 12 | 13 | 24 | Content/{slug}-2026-06-18/ | confirmed | June issue, the onboarding teardown |`.
+  - Issue-shipped row, e.g. `| 2026-06-18 | newsletter-issues | 12 | 13 | 24 | Content/{slug}-2026-06-18/ | inferred | June issue, the onboarding teardown |`.
   - **Subscribers/opens:** if a baseline row exists, append the current value with `confidence` in {confirmed,reported,inferred,stale} and its source. If none exists, SEED the metric with a first row with baseline and current written `unknown`, never 0 and never an estimate, `confidence` `inferred`, and the target FLAGGED for the user to confirm. A zero counts only when a system of record shows it: a page, list or piece that is not live yet has nothing to read. `confirmed` is for a figure read from a system of record, never for one taken from the request - never invent a baseline.
 - **Activity** → one line to today's `Daily/` note under `## Activity`.
 

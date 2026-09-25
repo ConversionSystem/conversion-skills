@@ -126,7 +126,9 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
 
 # A ledger row template's confidence cell is one of the ledger's four words, or a placeholder.
 # The engine passes the cell through unchecked, so "high" or "medium" reaches every reader of
-# the ledger as a value nobody can weigh. Found 2026-09-25 in five skills.
+# the ledger as a value nobody can weigh. Found 2026-09-25 in five skills. And an example row
+# whose source is the skill itself or a file the run wrote is `inferred`, never `confirmed`:
+# five skills taught a count of their own drafts at confirmed, which runs copy.
 LEDGER_CONFIDENCE = {"confirmed", "reported", "inferred", "stale"}
 vocab_gaps = []
 for path in sorted(glob.glob("skills/*/SKILL.md")):
@@ -139,13 +141,16 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
             conf = cells[6]
             if re.fullmatch(r"[<{][^<>{}]*[>}]", conf) and not (set(re.findall(r"[a-z]+", conf.lower())) - LEDGER_CONFIDENCE - {"confidence", "or"}):
                 continue
+            if conf.lower() == "confirmed" and (cells[5] == slug or re.match(r"(Content|Projects|Operations|Clients)/", cells[5])):
+                vocab_gaps.append((slug, n, f"confirmed for a number the run produced itself (source {cells[5]}); that is inferred"))
+                continue
             if conf.lower() in LEDGER_CONFIDENCE:
                 continue
             vocab_gaps.append((slug, n, conf))
 if vocab_gaps:
     print("FAIL: a ledger row template uses a confidence the ledger does not define\n")
     for slug, n, conf in vocab_gaps:
-        print(f"  {slug}:{n}: confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}")
+        print(f"  {slug}:{n}: " + (conf if conf.startswith("confirmed for") else f"confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}"))
     sys.exit(1)
 
 # The ledger a run appends to says what each confidence word means. Until 2026-09-25 it only

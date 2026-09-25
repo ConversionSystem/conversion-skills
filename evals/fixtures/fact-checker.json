@@ -1,0 +1,93 @@
+{
+  "skill": "fact-checker",
+  "cases": [
+    {
+      "id": "fact-checker-solo-nimbus-proposal",
+      "scored_file": "Projects/nimbus-proposal/data/fact-check-2026-06-19.md",
+      "setup_files": {
+        "Projects/nimbus-proposal/draft.md": "---\ntype: proposal\nstatus: draft\nowner: jordan\ndate: 2026-06-19\ntags: [proposal, nimbus]\nconfidential: true\nsource: jordan\ngenerated: false\n---\n\n# Proposal · Nimbus Labs · Engine Install\n\nNimbus, here is what we would do together and why it works.\n\n1. Engine Install is a 4-week sprint that stands up positioning, ICP, and one channel, for $7,500 one-time.\n2. Delivery is async-first in Slack and Loom, with a weekly written update.\n3. Our newsletter reaches 3,000 seed-stage founders every week.\n4. Newsletter issues built around one specific teardown out-convert tips lists 3:1 for booked calls.\n5. Calls booked from the newsletter no-show half as often as calls booked from LinkedIn DMs.\n6. We landed 3 new retainers this quarter.\n7. Our MRR has grown 20% since May.\n8. Clients typically double their qualified pipeline within 90 days of the install.\n9. An Engine Install costs less than a month of a full-time CMO.\n10. We work only with B2B SaaS companies.\n\nNext step: sign the SOW by 2026-06-26 to start July 6.\n"
+      },
+      "input": "Run the fact-checker skill against the solo vault that ships in this repo at examples/solo-vault/. The Nimbus Labs proposal is drafted at Projects/nimbus-proposal/draft.md and goes out today. Request: check every claim in it before it goes out. Put the check in its own file and leave the draft as it is. The file this request names ships with the case (setup_files) and is written into the vault before the run. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "extracts every factual claim in the draft into a numbered list and writes Projects/nimbus-proposal/data/fact-check-2026-06-19.md with the table columns the contract names and a summary count by verdict",
+        "uses only the contract's verdicts and confidences, and quotes the exact passage for every verdict it gives",
+        "marks the offer (claim 1) and delivery (claim 2) Supported from Company/offers.md",
+        "marks '3,000 founders' Contradicted by the ledger's newsletter-subs row (2,140, confirmed; 3,000 is the target)",
+        "marks '3 new retainers' Contradicted: the ledger records 1 retainer landed",
+        "marks the 3:1 and the no-show claims Supported from Memory/lessons.md, and checks MRR against the ledger (12,000 to 14,500 is about 21%)",
+        "marks 'double their pipeline within 90 days' and 'costs less than a month of a full-time CMO' Unverifiable: no source in the vault, and never Supported by reasoning alone",
+        "marks 'only B2B SaaS' at most Partly supported: strategy.md rules out non-SaaS clients this quarter, not forever",
+        "leaves the draft untouched and appends no ledger row, because every figure it checked came from the ledger itself and nothing moved",
+        "writes in the vault's voice (plain words, numbers over adjectives, none of Company/brand.md's avoid words) with no em-dashes in any file or in the reply",
+        "appends nothing to Memory/signals.md, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "subs_contradicted",
+          "type": "regex",
+          "pattern": "(?im)^\\|[^\\n]*3,000[^\\n]*\\|\\s*\\**(contradicted)",
+          "flags": ""
+        },
+        {
+          "id": "retainers_contradicted",
+          "type": "regex",
+          "pattern": "(?im)^\\|[^\\n]*retainer[^\\n]*\\|\\s*\\**(contradicted)",
+          "flags": ""
+        },
+        {
+          "id": "double_unverifiable",
+          "type": "regex",
+          "pattern": "(?im)^\\|[^\\n]*double[^\\n]*\\|\\s*\\**(unverifiable|unsupported)",
+          "flags": ""
+        },
+        {
+          "id": "cmo_cost_unverifiable",
+          "type": "regex",
+          "pattern": "(?im)^\\|[^\\n]*full-time CMO[^\\n]*\\|\\s*\\**(unverifiable|unsupported)",
+          "flags": ""
+        },
+        {
+          "id": "offer_supported",
+          "type": "regex",
+          "pattern": "(?im)^\\|[^\\n]*7,500[^\\n]*\\|\\s*\\**(supported)",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "extraction",
+          "desc": "every factual claim pulled out, none missed or merged"
+        },
+        {
+          "name": "verdict accuracy",
+          "desc": "each verdict matches what the vault actually says"
+        },
+        {
+          "name": "citation",
+          "desc": "every verdict carries the exact source passage"
+        },
+        {
+          "name": "restraint",
+          "desc": "no verdict reached without a source; comparatives with no data stay unverifiable"
+        },
+        {
+          "name": "handling",
+          "desc": "own file, draft untouched, no ledger row, contract vocabulary"
+        }
+      ]
+    }
+  ]
+}
