@@ -60,6 +60,9 @@ python3 "$ROOT/scripts/test-ics.py"
 echo "== ledger engine: position, pace and freshness stay three separate answers =="
 python3 "$ROOT/scripts/test-ledger.py"
 
+echo "== final-step scanner: catches what runs miss, quiet on honest text =="
+python3 "$ROOT/scripts/test-scan.py"
+
 echo "== bundled-engine smoke test =="
 python3 skills/business-review/scripts/rollup.py examples/solo-vault/Memory/kpi-ledger.md \
   | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['metrics'], 'no metrics'; print(f\"  engine ok: {len(d['metrics'])} metrics from {d['rows']} rows\")"
