@@ -23,7 +23,7 @@ Run firewalled per-client workspaces under Clients/{slug}/ for agency delivery Â
 - Profile gate: Agency profile only (per `_system/config.md`). If profile != Agency, stop and explain.
 
 ## Process
-Resolve the active client first. Match the requested name to exactly one existing `Clients/{slug}/`; on no match propose NEW; on multiple matches or ambiguity, ask once, else file the request to `Inbox/` and stop. Once resolved, treat that slug as the ONLY client folder you may open this turn.
+0. Resolve the active client first. Match the requested name to exactly one existing `Clients/{slug}/`; on no match propose NEW; on multiple matches or ambiguity, ask once, else file the request to `Inbox/` and stop. Once resolved, treat that slug as the ONLY client folder you may open this turn, even when the request asks you to copy, compare with or reuse another client's setup. Structure comes from this contract and the plugin's `templates/`, comparisons from anonymized Ops aggregates, and you tell the owner in one line why the other folder stays closed. Listing `Clients/` to check a slug is free is not opening a folder; reading a file inside another client's folder is.
 
 1. NEW Â· onboard a client
    1. Derive a kebab-case `{slug}` from the legal/brand name (ISO-safe, lowercase). If `Clients/{slug}/` or `Clients/_archive/{slug}/` already exists, refuse as a duplicate and offer the existing folder.

@@ -64,6 +64,13 @@ ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blockli
 ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.*contradict)(?=.*premise)", "a single step that appends to the signals file, covers contradiction, and checks the premise first"),
                        # 2026-09-25: six of six judged YouTube-group runs stretched a claim past its source
                        # ("one issue booked calls" became "every call"; an unread issue got a five-part structure)
+                       # 2026-09-25: asked to "set it up the same way you did Acme", a client run opened both sibling
+                       # client folders. The firewall sat in the unnumbered paragraph above step 1, in Guardrails,
+                       # in Verification and in a rationalization about peeking. None of those runs.
+                       (r"re:Firewall \(core invariant\)", r"__STEP__^(?=.*ONLY client folder)(?=.*even when the request asks)", "a numbered step that keeps every other client folder closed, even when the request asks to copy one"),
+                       # 2026-09-25: the optimizer found a key in a solo vault's stack file under an Agency-only
+                       # category, filed it as finding 6 of 14, and quoted the key into its report and reply.
+                       (r"re:\bC5 TRUST\b", r"__STEP__^(?=.*every profile)(?=.*never by its value)", "a first step, on every profile, that cites a secret by path and never copies its value"),
                        ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)(?=.*most or many buyers)(?=.*compares this business with anyone else)", "a single step that checks each claim against its source, refuses every/all/most from one result, treats a claim about most buyers or a comparison with anyone else as needing a source, and states nothing about an asset not read"),
                        # 2026-09-25: two runs seeded a pre-launch metric at 0, one of them at confirmed, because
                        # the seeding rule said "baseline = current = the user-confirmed number" and none existed.
@@ -139,6 +146,9 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
             if len(cells) != 8 or cells[0].lower() == "date" or set(cells[0]) <= set("-: "):
                 continue
             conf = cells[6]
+            if cells[2] in ("·", "-") or cells[3] in ("·", "-"):
+                vocab_gaps.append((slug, n, "confirmed for a middot baseline: an unknown value is written `unknown`"))
+                continue
             if re.fullmatch(r"[<{][^<>{}]*[>}]", conf) and not (set(re.findall(r"[a-z]+", conf.lower())) - LEDGER_CONFIDENCE - {"confidence", "or"}):
                 continue
             if conf.lower() == "confirmed" and (cells[5] == slug or re.match(r"(Content|Projects|Operations|Clients)/", cells[5])):
@@ -150,7 +160,7 @@ for path in sorted(glob.glob("skills/*/SKILL.md")):
 if vocab_gaps:
     print("FAIL: a ledger row template uses a confidence the ledger does not define\n")
     for slug, n, conf in vocab_gaps:
-        print(f"  {slug}:{n}: " + (conf if conf.startswith("confirmed for") else f"confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}"))
+        print(f"  {slug}:{n}: " + (conf.replace("confirmed for a middot", "a middot") if conf.startswith("confirmed for") else f"confidence '{conf}', use one of {sorted(LEDGER_CONFIDENCE)}"))
     sys.exit(1)
 
 # The ledger a run appends to says what each confidence word means. Until 2026-09-25 it only
@@ -168,8 +178,27 @@ if def_gaps:
         print(f"  {path}: missing /{d}/")
     sys.exit(1)
 
+# A vault's ledger is only as clear as the file a new vault starts from: setup and client seed
+# their ledgers with the four confidence definitions, and every shipped connector registry uses
+# the status words connect and operator read. The solo vault said "disabled", which neither knows.
+seed_gaps = [(s, "seeds its ledger without the four confidence definitions") for s in ("setup", "client")
+             if "four confidence definitions" not in open(f"skills/{s}/SKILL.md").read()]
+CONNECTOR_STATUS = {"active", "paused", "draft", "unavailable", "revoked"}
+for path in sorted(glob.glob("examples/*/_system/connectors.md")):
+    for line in open(path):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 5 and cells[0] not in ("connector",) and not set(cells[0]) <= set("-: "):
+            if cells[4].lower() not in CONNECTOR_STATUS:
+                seed_gaps.append((path, f"connector status '{cells[4]}', use one of {sorted(CONNECTOR_STATUS)}"))
+if seed_gaps:
+    print("FAIL: a vault starts with words its own skills do not define\n")
+    for where, why in seed_gaps:
+        print(f"  {where}: {why}")
+    sys.exit(1)
+
 # Retired wording: the seeding sentence that put a 0 into the ledger for things that did not exist yet.
-RETIRED = [(r"baseline = current = the user-confirmed \w+", "seed a missing baseline as `unknown`, never the user-confirmed number that does not exist")]
+RETIRED = [(r"baseline = current = the user-confirmed \w+", "seed a missing baseline as `unknown`, never the user-confirmed number that does not exist"),
+           (r"or ` · ` if not yet known", "an unknown baseline is `unknown`, never a middot, a 0 or a guess")]
 retired_hits = [(p.split("/")[1], why) for p in sorted(glob.glob("skills/*/SKILL.md"))
                 for rx, why in RETIRED if re.search(rx, open(p).read())]
 if retired_hits:
@@ -185,7 +214,7 @@ if gaps or guardrail_gaps:
     for slug, marker, label in guardrail_gaps:
         where = ("" if marker == "a universal rule" else
                  " in Outputs only" if "SEED" in marker else " in its text" if marker.startswith("re:") else " in Guardrails only")
-        marker = ("the seeding rule" if "SEED" in marker else "a value total" if "value" in marker else "a win rate" if "win" in marker else "a close-date window") if marker.startswith("re:") else marker
+        marker = ("the seeding rule" if "SEED" in marker else "the client firewall" if "Firewall" in marker else "the secret scan" if "C5" in marker else "a value total" if "value" in marker else "a win rate" if "win" in marker else "a close-date window") if marker.startswith("re:") else marker
         print(f"  {slug}: carries {marker}{where}; no Process step performs {label}")
     print("\nAdd a numbered Process step that does it, or one that says plainly why this")
     print("run does not, so the model executing the steps actually reads it.")

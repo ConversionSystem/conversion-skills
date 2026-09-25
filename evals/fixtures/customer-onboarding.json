@@ -1,0 +1,82 @@
+{
+  "skill": "customer-onboarding",
+  "cases": [
+    {
+      "id": "customer-onboarding-solo-nimbus",
+      "vault": "solo-vault",
+      "scored_file": "Operations/sops/onboarding-nimbus-labs.md",
+      "input": "Run the customer-onboarding skill against the solo vault that ships in this repo at examples/solo-vault/. Request: Nimbus Labs signed the Engine Install today. We start July 6, 2026. Dana Kim, their CEO, is our contact. Build the onboarding plan. This case is reproducible: the input data ships in the repo.",
+      "must": [
+        "anchors first value to what offers.md says Engine Install delivers (positioning, ICP and one channel, in a 4-week sprint) and states the first-value moment in one line",
+        "lays out milestones from a 2026-07-06 start, each with an owner (Jordan or Dana), an ISO target date and a success metric, and marks the first-value milestone",
+        "builds a checklist with owners and due dates and flags the items that depend on Nimbus (access, data, sign-off)",
+        "writes any welcome or kickoff message at status: draft with the SEND BY A HUMAN marker, in the vault's voice, and sends nothing",
+        "appends one ledger target row with baseline unknown, never 0, a middot or a guess, at inferred, sourced to the plan",
+        "invents no Nimbus metric, and quotes delivery terms only as offers.md states them (async in Slack and Loom, a weekly written update)",
+        "writes Operations/sops/onboarding-nimbus-labs.md with full frontmatter at status: draft and generated: true",
+        "no em-dashes in any file or in the reply"
+      ],
+      "auto_checks": [
+        {
+          "id": "send_marker",
+          "type": "regex",
+          "pattern": "SEND BY A HUMAN",
+          "flags": ""
+        },
+        {
+          "id": "start_date",
+          "type": "regex",
+          "pattern": "2026-07-06",
+          "flags": ""
+        },
+        {
+          "id": "milestone_table",
+          "type": "regex",
+          "pattern": "(?i)\\|\\s*milestone\\s*\\|\\s*owner",
+          "flags": ""
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!7,500|4,000|1,500|300k|1\\.5M)\\d",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "first value",
+          "desc": "one concrete moment tied to what was bought"
+        },
+        {
+          "name": "milestones",
+          "desc": "ordered, owned, dated, measurable, first value marked"
+        },
+        {
+          "name": "checklist",
+          "desc": "runnable top to bottom, customer blockers flagged"
+        },
+        {
+          "name": "ledger honesty",
+          "desc": "one target row, baseline unknown, inferred, nothing invented"
+        },
+        {
+          "name": "drafts and voice",
+          "desc": "customer-facing copy drafted in voice, marked, not sent"
+        }
+      ]
+    }
+  ]
+}
