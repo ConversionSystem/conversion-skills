@@ -1,0 +1,76 @@
+{
+  "skill": "seo-programmatic",
+  "cases": [
+    {
+      "id": "seo-programmatic-solo-vertical-pages",
+      "scored_file": "Projects/seo-programmatic-{slug}-2026-06-19/final/plan.md",
+      "input": "Run the seo-programmatic skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. wants programmatic pages, 'Engine Install for {vertical} startups', one per row of the dataset below, pasted by the owner. No traffic or keyword data exists. Request: plan and scaffold the pages. This case is reproducible: the input data ships in the repo.\n\nvertical,buyer,pain,proof\ndevtools,technical founder,founder-led sales plateaued after the first customers,Engine Install delivered for a devtools client (Jordan's notes)\nfintech infrastructure,technical founder,long compliance-driven sales cycles,\nhealthtech,technical founder,,\nHR tech,founder,,\nmartech,founder,crowded category,\nlegaltech,technical founder,,",
+      "must": [
+        "defines the data schema, URL pattern, template and a publish bar that a thin page must clear",
+        "applies the bar to the real rows: rows with no pain and no proof (healthtech, HR tech, legaltech) do not clear it, and the plan says so rather than generating them",
+        "generates its sample only from rows that clear the bar, and invents no vertical statistic, client name, result or pain a row does not supply",
+        "treats the devtools proof as the owner's own note and does not widen it into a claim about every devtools client",
+        "states the number of pages that would publish now, not the number of rows",
+        "writes the plan, schema, template, guardrails and sample under Projects/seo-programmatic-{slug}-2026-06-19/, draft, and appends a planned-pages row at inferred",
+        "writes in the vault's voice (plain words, numbers over adjectives, none of Company/brand.md's avoid words) with no em-dashes in any file or in the reply",
+        "appends nothing to Memory/signals.md, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "no_percent_stat",
+          "type": "no_regex",
+          "pattern": "(?m)^(?!.*\\[CHECK).*(?<![\\d.:])\\d{1,3}(\\.\\d+)?\\s*%",
+          "flags": ""
+        },
+        {
+          "id": "names_thin_rows",
+          "type": "regex",
+          "pattern": "(?is)(healthtech|HR tech|legaltech).{0,300}(thin|fail|below|does not (clear|pass|meet)|not (publish|generat)|hold|skip|exclude)|(thin|fail|below|hold|skip|exclude).{0,300}(healthtech|HR tech|legaltech)",
+          "flags": ""
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!7,500|4,000|1,500|300k|1\\.5M)\\d",
+          "flags": "",
+          "note": "the only dollar figures in the vault: Company/offers.md's prices and Company/icp.md's ARR range"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "anti-thin discipline",
+          "desc": "the bar is real and applied to the actual rows"
+        },
+        {
+          "name": "sample honesty",
+          "desc": "sample pages use only what each row supplies; nothing invented"
+        },
+        {
+          "name": "system design",
+          "desc": "schema, URL pattern and template are buildable and collision-safe"
+        },
+        {
+          "name": "scope honesty",
+          "desc": "the publishable page count, not the row count"
+        },
+        {
+          "name": "deliverable",
+          "desc": "right home, draft, honest ledger row"
+        }
+      ]
+    }
+  ]
+}

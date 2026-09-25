@@ -76,7 +76,7 @@ def _off_token_colours(text):
     return sorted(h for h in used if h not in tokens)
 
 AUTO_TYPES = {"min_links", "min_citations", "no_em_dash", "no_banned", "no_placeholders",
-              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger", "contrast_claims", "json_valid",
+              "regex", "no_regex", "min_words", "max_words", "requires_sections", "appends_ledger", "contrast_claims", "json_valid", "xml_valid",
               "on_token_colours"}
 
 
@@ -161,6 +161,14 @@ def run_auto_check(check, text):
     if t == "on_token_colours":
         off = _off_token_colours(text)
         return (not off), ("all hex colours are in " + TOKEN_FILE) if not off else ("not in token file: " + ", ".join(off))
+    if t == "xml_valid":
+        # A sitemap or feed that does not parse is ignored by every crawler that reads it.
+        import xml.etree.ElementTree as ET
+        try:
+            ET.fromstring(text.encode("utf-8"))
+            return True, "parses as XML"
+        except ET.ParseError as e:
+            return False, f"does not parse: {e}"
     if t == "json_valid":
         # A file a tool imports (an .excalidraw scene, a sources.json) has to parse, or nothing downstream can read it.
         try:
