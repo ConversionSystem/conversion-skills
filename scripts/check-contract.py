@@ -54,8 +54,10 @@ ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blockli
                    (r"no file written for the active client names, quotes or describes another client[^.]*declined[^.]*reply",
                     "an Agency check that no file written for the active client names another client, not even to record a refusal"),
                    # 2026-09-25: eight measurements of the reply rule and three of the claims law said a check the
-                   # run is told to remember does not happen. The scan step now runs a script, and says so.
-                   (r"(?i)skills/_lib/scan\.py --vault[^\n]*?--reply -[^\n]*?Fix every FIX line[^\n]*?REVIEW line[^\n]*?Tell the owner the scan came back clean only if its last run printed `0 to fix`",
+                   # run is told to remember does not happen. The scan step now runs a script, and says so. The first
+                   # reruns showed runs scanning a draft reply and then sending a different one, so the step names
+                   # the text that must be scanned: the one that is sent.
+                   (r"(?i)skills/_lib/scan\.py --vault[^\n]*?--reply -[^\n]*?Fix every FIX line[^\n]*?REVIEW line[^\n]*?send the reply exactly as it was scanned[^\n]*?Tell the owner the scan came back clean only if its last run printed `0 to fix` on the text you send",
                     "a final step that runs the bundled scanner on every written file and the reply, and reports clean only on its output"),
                    # 2026-09-25: four of seven Design runs sent a reply with em-dashes after scanning their files,
                    # three of them telling the owner the scan was clean

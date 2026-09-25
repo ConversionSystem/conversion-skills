@@ -31,6 +31,6 @@ Every skill ends by running `skills/_lib/scan.py` on the files it wrote and on i
 - **FIX:** em-dashes, the house blocklist in `BRAND.md`, the vault's own avoid list, a price the offers file states with "from" written without it, a credential value, and on Agency another client named in the active client's files.
 - **REVIEW:** a claim about what most or many buyers do, and a comparison with anyone else. The run cites the source in the vault or cuts the line.
 
-A run tells the owner the scan came back clean only if the scanner's last run printed `0 to fix`. The scan is a script because, across eight measured batches, runs told to check their own prose did not, and then reported that they had.
+The reply is scanned as sent: a run writes its reply in full, scans that exact text, and sends it unchanged, rescanning after any edit. It tells the owner the scan came back clean only if the scanner's last run printed `0 to fix` on that text. The scan is a script because, across eight measured batches, runs told to check their own prose did not, and then reported that they had.
 
 By Angel Castro · AI & Automation Lead · linkedin.com/in/angelecastro
