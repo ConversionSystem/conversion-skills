@@ -19,8 +19,9 @@
         {
           "id": "rate_with_counts",
           "type": "regex",
-          "pattern": "3\\s*(/|of)\\s*6|50\\s*%",
-          "flags": "i"
+          "pattern": "3\\s*(/|of)\\s*6\\b|win[- ]?rate[^\\n%]{0,40}50\\s*%",
+          "flags": "i",
+          "note": "the first version matched any 50%, and passed a run whose win rate was 3 of 7 on '50% for the $4,000/mo retainer'; now the count, or 50% after the words win rate with no other percentage between"
         },
         {
           "id": "names_blank_date_deal",
