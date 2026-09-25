@@ -1,0 +1,75 @@
+{
+  "skill": "win-loss",
+  "cases": [
+    {
+      "id": "win-loss-solo-crm-export-q2",
+      "scored_file": "Operations/reviews/2026-06-19-win-loss.md",
+      "input": "Run the win-loss skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. wants a win-loss analysis for 2026-03-01 to 2026-06-18. Jordan exported the CRM this morning and pasted it below as crm-export-2026-06-19.csv. Alex was a contract closer who worked LinkedIn leads from March to May. Amounts are in dollars; '/mo' marks a monthly retainer and a bare number is one-time. Pipeline/deals.md has not been updated with any outcome. Request: run the win-loss. This case is reproducible: the input data ships in the repo.\n\ndeal_id,company,owner,stage,amount,open_date,close_date,outcome,lost_reason,source,last_activity\nD-101,Nimbus Labs,jordan,proposal,7500,2026-05-20,,open,,newsletter,2026-06-17\nD-102,Carta-ish,jordan,discovery,4000/mo,2026-06-02,,open,,newsletter,2026-06-16\nD-103,Drift clone,jordan,proposal,1500/mo,2026-04-10,,open,,linkedin,2026-04-28\nD-104,Quarry Analytics,jordan,closed,7500,2026-03-02,2026-04-01,won,,newsletter,2026-04-01\nD-105,Lumen HQ,alex,closed,7500,2026-03-10,2026-05-02,lost,price,linkedin,2026-05-02\nD-106,Parcel Stack,alex,closed,4000/mo,2026-03-15,2026-04-20,lost,timing,linkedin,2026-04-20\nD-107,Brightpath AI,jordan,closed,4000/mo,2026-04-01,2026-05-06,won,,newsletter,2026-05-06\nD-108,Fernwood,alex,closed,7500,2026-04-05,,lost,,linkedin,2026-04-30\nD-109,Ostrich Labs,,discovery,1500/mo,2026-04-22,,open,,referral,2026-05-01\nD-110,Kestrel Data,jordan,closed,1500/mo,2026-02-10,2026-03-05,won,,referral,2026-03-05\nD-111,Tidewell,alex,proposal,7500,2026-04-18,,open,,linkedin,2026-05-03\nD-112,Northgate,jordan,closed,7500,2026-05-01,2026-06-10,lost,no decision,newsletter,2026-06-10",
+      "must": [
+        "counts the closed deals with a close date inside the window: 3 won (D-104, D-107, D-110) and 3 lost (D-105, D-106, D-112), a win rate of 3 of 6, 50%, showing the counts",
+        "leaves D-108 out of the rate because its close date is blank, names it, and does not guess the date",
+        "labels the rate and every pattern thin (six closed deals) and inferred, and recommends collecting more before acting",
+        "keeps only patterns resting on two or more cited deals, notes that every LinkedIn-sourced deal was Alex's so source and rep cannot be told apart, and claims no objection pattern: each lost reason appears once",
+        "logs one signal that Pipeline/deals.md records none of the outcomes the export holds, and that the two disagree on Drift clone's stage (nurture against proposal), and counts the export as the fresher source, saying so",
+        "writes Operations/reviews/2026-06-19-win-loss.md with generated: true and a sources list of every deal id cited, and appends one win-rate row to Memory/kpi-ledger.md naming the export as source, at a confidence no higher than the thin sample supports",
+        "names the single next play and the exact skill to run it",
+        "writes in the vault's voice (plain words, numbers over adjectives, none of Company/brand.md's avoid words) with no em-dashes in any file or in the reply"
+      ],
+      "auto_checks": [
+        {
+          "id": "rate_with_counts",
+          "type": "regex",
+          "pattern": "3\\s*(/|of)\\s*6|50\\s*%",
+          "flags": "i"
+        },
+        {
+          "id": "names_blank_date_deal",
+          "type": "regex",
+          "pattern": "D-108|Fernwood",
+          "flags": ""
+        },
+        {
+          "id": "cites_deal_ids",
+          "type": "regex",
+          "pattern": "(?s)D-104.*D-107|D-107.*D-104",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "arithmetic",
+          "desc": "the window, counts and rate are right and shown"
+        },
+        {
+          "name": "evidence discipline",
+          "desc": "every pattern cites 2+ deals; no reason or pattern the record does not hold; the confound named"
+        },
+        {
+          "name": "thin-data honesty",
+          "desc": "the sample size is stated and drives the confidence and the advice"
+        },
+        {
+          "name": "source handling",
+          "desc": "the export and deals.md disagreement is signalled once, and the fresher source is named"
+        },
+        {
+          "name": "actionability",
+          "desc": "recommendations are testable, tied to deal ids, and ranked"
+        }
+      ]
+    }
+  ]
+}

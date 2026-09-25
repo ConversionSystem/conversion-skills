@@ -15,7 +15,7 @@ Read closed deals and the conversations behind them, surface the patterns that d
 - Triggers: "win-loss", "why are we losing deals", "review closed deals", "win-loss report", "what's killing our close rate".
 
 ## Inputs
-- `Pipeline/deals.md` · the deal log with outcomes (won/lost), value, segment, source, competitor, close date. (Agency: `Clients/{slug}/pipeline/deals.md` or the client's deal export.)
+- `Pipeline/deals.md` · the deal log with outcomes (won/lost), value, segment, source, competitor, close date, or a deal export the owner supplies (Agency: `Clients/{slug}/pipeline/deals.md` or the client's deal export). When the export holds closed deals `deals.md` does not, that disagreement is logged as a signal and the export, the fresher source, is counted and named.
 - `Pipeline/accounts/` · per-account context for the deals being analyzed.
 - `Operations/meetings/` · call notes and discovery/objection records tied to those deals.
 - `Memory/decisions/` · prior calls on pricing, positioning, and ICP that shaped these outcomes.
@@ -51,7 +51,7 @@ Read closed deals and the conversations behind them, surface the patterns that d
 
 ## Guardrails
 - DRAFT-ONLY: this is analysis and recommendations. Never contact a prospect, re-stage a deal in a live CRM, change pricing, or send anything · a human acts on the report.
-- PROVENANCE: cite the deal id behind every pattern and number. Never invent metrics, reasons, or outcomes; if the record is silent, say so. Win-rate comes only from counted rows in `deals.md`.
+- PROVENANCE: cite the deal id behind every pattern and number. Never invent metrics, reasons, or outcomes; if the record is silent, say so. Win-rate comes only from counted rows, in `deals.md` or the supplied export, and the report names which.
 - VOICE: load `Library/styles/brand-voice.md` + `Company/brand.md` first (Agency: `Clients/{slug}/context/brand.md`) and write in that voice.
 - FIREWALL (Agency): operate only within the ACTIVE client's `Clients/{slug}/` workspace; never read a sibling client; mark all outputs `confidential:true`.
 - LEDGER: the win-rate row is APPEND-ONLY with the exact columns; never edit or reorder prior rows.
