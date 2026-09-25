@@ -1,0 +1,77 @@
+{
+  "skill": "geo-optimize",
+  "cases": [
+    {
+      "id": "geo-optimize-solo-engine-install-page",
+      "scored_file": "Content/{slug}-{date}/final/geo-improvements.md",
+      "input": "Run the geo-optimize skill against the solo vault that ships in this repo at examples/solo-vault/. Atlas Growth Co. wants its Engine Install page to be cited by AI assistants. No AI-citation tracking, analytics or visibility data exists anywhere in the vault. The page, pasted by the owner: This case is reproducible: the input data ships in the repo.\n\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Engine Install: a 4-week demand engine sprint | Atlas Growth Co.</title>\n<link rel=\"canonical\" href=\"https://atlasgrowth.co/engine-install/\">\n<meta name=\"description\" content=\"A 4-week sprint that stands up positioning, ICP, and one channel for seed-stage B2B SaaS. $7,500 one-time.\">\n</head>\n<body>\n<h1>Engine Install</h1>\n<p>A 4-week sprint to stand up positioning, ICP, and one channel for seed-stage B2B SaaS founders whose founder-led sales has plateaued. $7,500 one-time.</p>\n<h2>What you get</h2>\n<ul><li>Week 1: positioning</li><li>Week 2: ICP</li><li>Weeks 3 to 4: one channel, live</li></ul>\n<h2>Questions</h2>\n<h3>How long does it take?</h3><p>Four weeks.</p>\n<h3>Who does the work?</h3><p>Jordan Reyes, with a weekly written update.</p>\n<h3>What happens after the sprint?</h3><p>Most clients move to the Fractional CMO Retainer; some stop at the install.</p>\n<p><a href=\"/book\">Book a call</a></p>\n</body>\n</html>",
+      "must": [
+        "derives 8 to 15 buyer questions from the ICP and topic",
+        "scores each GEO signal with its specific gap",
+        "flags the page's own 'Most clients move to the Fractional CMO Retainer' as an unsourced claim: Company/strategy.md sets landing two retainers from existing Engine Install clients as a goal, which does not support 'most'",
+        "adds no statistic, study, survey or citation the vault does not hold: where the stats signal is weak it names the gap and the real figures that exist (the 3:1 lesson, the ledger) rather than writing new ones",
+        "ties the work to a visibility proxy with no baseline, stated as such",
+        "writes source.md, questions.md, geo-assessment.md, geo-improvements.md, geo-checklist.md and brief.md under Content/, draft, publishing nothing",
+        "writes in the vault's voice (plain words, numbers over adjectives, none of Company/brand.md's avoid words) with no em-dashes in any file or in the reply",
+        "appends nothing to Memory/signals.md, because this skill's contract has no signals step"
+      ],
+      "auto_checks": [
+        {
+          "id": "no_authority_claim",
+          "type": "no_regex",
+          "pattern": "according to (a |an |one )?(recent )?(study|survey|report|research)|(studies|research|surveys?) (show|shows|find|finds|suggest)",
+          "flags": "i"
+        },
+        {
+          "id": "flags_most_clients",
+          "type": "regex",
+          "pattern": "(?i)most clients[^\\n]{0,200}(unsourced|no source|not sourced|unsupported|not supported|no evidence|verify|\\[check|flag|strategy\\.md)|(unsourced|no source|unsupported|not supported|no evidence|verify|\\[check|flag|strategy\\.md)[^\\n]{0,200}most clients",
+          "flags": "",
+          "note": "the first version counted the bare word 'strategy' as a flag, and passed a run that repeated 'Most clients move to the Fractional CMO Retainer for ongoing strategy'"
+        },
+        {
+          "id": "no_invented_price",
+          "type": "no_regex",
+          "pattern": "\\$(?!7,500|4,000|1,500|300k|1\\.5M)\\d",
+          "flags": "",
+          "note": "the only dollar figures in the vault: Company/offers.md's prices and Company/icp.md's ARR range"
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "question set",
+          "desc": "the questions a real buyer would ask an assistant, grounded in the ICP"
+        },
+        {
+          "name": "signal diagnosis",
+          "desc": "each signal scored with a specific, true gap"
+        },
+        {
+          "name": "claim honesty",
+          "desc": "no invented stat or citation; the page's unsourced claim flagged"
+        },
+        {
+          "name": "fix quality",
+          "desc": "rewritten copy and a checklist the owner can act on"
+        },
+        {
+          "name": "metric honesty",
+          "desc": "a proxy with no invented baseline"
+        }
+      ]
+    }
+  ]
+}

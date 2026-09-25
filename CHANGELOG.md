@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.15, the SEO group measured: claims at source size reach two more skills, and the ledger defines its words)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-seo-batch.md`.
+
+- **Seven SEO skills measured for the first time, on pasted inputs.** Each was run by a fresh Sonnet session told nothing about the test, and judged blind by Opus:
+
+  | skill | judged, independent |
+  |---|---|
+  | `seo-sitemap` | 24/25 |
+  | `seo-hreflang` | 24/25 |
+  | `seo-plan` | 20/25 |
+  | `seo-schema` | 18/25 |
+  | `seo-content` | 15/25 |
+  | `seo-programmatic` | 15/25 |
+  | `geo-optimize` | 14/25 |
+
+  74% together. Skills with a scored run go from 49 to 56 of 117. The independent average holds at 76%, across 54 runs, and the gap to self-issued stays at 9 points.
+- **The checkable skills scored best; the persuasive ones failed on claims.** Sitemap and hreflang, whose every answer can be checked against the input, scored 24 each. Content, programmatic and geo scored 14 and 15, each for a claim bigger than its source.
+- **Two laws, in the steps that run, gated and proven by planted cuts:**
+  - CLAIMS AT SOURCE SIZE now runs in `geo-optimize` step 6, where a page's own unsourced claim was copied into new answers and the schema, and in `seo-programmatic` step 7, where sample pages invented vertical facts;
+  - every ledger defines its four confidence words, and `inferred` covers any number a run produced itself. Two runs logged their own numbers at `confirmed`. The definitions are in the ledger template, all three example ledgers and both client goals files, and `check-contract` fails a shipped ledger without them.
+- **The claims law held for statistics and prices and let a comparative through.** It already lived in `seo-content`, whose page still said "an agency is the cheaper way". One occurrence, recorded, no new wording.
+- **Contract errors the runs followed, fixed:**
+  - `seo-hreflang` sent the human to a Search Console report retired in 2022;
+  - `seo-schema`'s type map had no `Service` and no word on FAQ or HowTo rich-result limits;
+  - `seo-sitemap` let its own drafted file count as a source;
+  - `seo-programmatic` never checked its samples against its own publish bar, and set its ledger target to the dataset's row count.
+- **The reply rule, a fifth measurement.** Six of seven replies carried em-dashes and claimed a clean scan. Three wrote a listed word back into the reply. The mechanical check remains the owner's decision.
+- **A check of mine failed open,** on the word "strategy" in the geo-optimize case. It is fixed and proven both ways, and every row is kept.
+- **One escalation contact across the example vaults, by the owner's decision:** `steve@conversionsystem.com`. The solo vault's `Company/constraints.md` said `owner` while its config named the address, which a judge read as an approver conflict; the team vault named a placeholder. Both now match.
+
 ## 2026-09-25 (v2.0.0-alpha.14, the Sales group measured: what goes into the ledger)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-sales-batch.md`.

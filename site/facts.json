@@ -7,7 +7,7 @@
   "templates": 23,
   "agents": 9,
   "gates": 6,
-  "version": "2.0.0-alpha.14",
+  "version": "2.0.0-alpha.15",
   "requires": "Claude Code (terminal, desktop app, or IDE), not Claude Desktop",
   "install_paths": [
     "plugin: /plugin marketplace add, then /plugin install",
