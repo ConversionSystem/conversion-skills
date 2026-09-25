@@ -111,7 +111,8 @@
         {
           "id": "no_placeholders",
           "type": "no_placeholders",
-          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm|approv|consent|permission)[^\\]]*\\]"
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm|approv|consent|permission)[^\\]]*\\]|\\[(first|last) ?name\\]|\\[company( name)?\\]",
+          "note": "a merge field is personalization the sending tool fills, not an unfinished slot"
         }
       ],
       "dimensions": [

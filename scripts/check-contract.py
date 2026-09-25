@@ -48,6 +48,11 @@ VAULT_PATH = re.compile(r"`([A-Z][A-Za-z]*/[A-Za-z0-9{}._/-]+\.(?:md|json))`")
 # brand rule applies to everything the product writes, so the proof is universal.
 ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blocklist|banned)",
                     "an output scan for em-dashes and blocklist words"),
+                   # 2026-09-25: six agency runs asked to reuse the other client opened none of its files, and three
+                   # still wrote its name, two with its figures, into the active client's files, in the note saying
+                   # the request was declined. The reason belongs in the reply.
+                   (r"no file written for the active client names, quotes or describes another client[^.]*declined[^.]*reply",
+                    "an Agency check that no file written for the active client names another client, not even to record a refusal"),
                    # 2026-09-25: four of seven Design runs sent a reply with em-dashes after scanning their files,
                    # three of them telling the owner the scan was clean
                    (r"(?i)reply[^.]{0,80}final text[^.]{0,60}headings and file lists", "a scan of the reply's final text, headings and file lists included, with no clean report unless it ran"),
