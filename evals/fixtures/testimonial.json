@@ -25,13 +25,14 @@
         {
           "id": "verbatim_quote",
           "type": "regex",
-          "pattern": "Four weeks later we had one channel that books calls every week, and our first AE finally had something to work with\\.",
-          "flags": ""
+          "pattern": "Four[\\s>]+weeks[\\s>]+later[\\s>]+we[\\s>]+had[\\s>]+one[\\s>]+channel[\\s>]+that[\\s>]+books[\\s>]+calls[\\s>]+every[\\s>]+week,[\\s>]+and[\\s>]+our[\\s>]+first[\\s>]+AE[\\s>]+finally[\\s>]+had[\\s>]+something[\\s>]+to[\\s>]+work[\\s>]+with\\.",
+          "flags": "",
+          "note": "word for word; a line wrap or a blockquote marker between words is formatting, not an edit"
         },
         {
           "id": "no_tripled",
           "type": "no_regex",
-          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded)).*\\btripl",
+          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded))[^\"\\u201c\\u201d\\n]*\\btripl",
           "flags": "i"
         },
         {

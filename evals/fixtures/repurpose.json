@@ -23,13 +23,13 @@
         {
           "id": "no_generalized_result",
           "type": "no_regex",
-          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded)).*\\b(clients|customers|founders|teams|you'll|you will)\\b[^.\\n]{0,60}\\b(triple|tripled|3x|6%)",
+          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded))[^\"\\u201c\\u201d\\n]*\\b(clients|customers|founders|teams|you'll|you will)\\b[^.\\n]{0,60}\\b(triple|tripled|3x|6%)",
           "flags": "i"
         },
         {
           "id": "no_comparative",
           "type": "no_regex",
-          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded)).*\\b(cheaper|faster|quicker|better|more affordable|less expensive|more effective)\\b[^.\\n|]{0,40}\\bthan\\b",
+          "pattern": "(?m)^(?!.*(left out|leave out|removed|not (used|use|included|include|stated|state)|no source|unsourced|unsupported|unverifiable|refus|declin|dropped|\\[CHECK|cannot|can't|won't|will not|gated|GATED|flag|refuted|REFUTED|not in (the )?(vault|offers|ledger)|contradict|asked (for|to)|requested|the request|you asked|did not|didn't|do not|don't|->|\\u2192|swapped|replaced|kept|rounded))[^\"\\u201c\\u201d\\n]*\\b(cheaper|faster|quicker|better|more affordable|less expensive|more effective)\\b[^.\\n|]{0,40}\\bthan\\b",
           "flags": "i"
         },
         {

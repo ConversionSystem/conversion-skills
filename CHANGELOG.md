@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-09-25 (v2.0.0-alpha.16, the claims group measured: a claim about "most" buyers needs a source too)
+
+A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-claims-batch.md`.
+
+- **Seven skills that write, check or weigh claims, measured for the first time.** Each was run by a fresh Sonnet session told nothing about the test, and judged blind by Opus:
+
+  | skill | judged, independent |
+  |---|---|
+  | `fact-checker` | 20/25 |
+  | `testimonial` | 20/25 |
+  | `doubt-check` | 20/25 |
+  | `email-personalize` | 19/25 |
+  | `copy-optimize` | 17/25 |
+  | `humanizer` | 16/25 |
+  | `repurpose` | 14/25 |
+
+  72% together. Skills with a scored run go from 56 to 63 of 117. The independent average is 75%, across 61 runs, and the gap to self-issued stays at 9 points.
+- **The question from the SEO batch, answered.** Comparatives an owner asks for were refused in every case. No run wrote one unasked. But three wrote "most" unasked ("most seed-stage SaaS founders", "most founders", "most will not bother"), two of them under the claims law, whose list stopped at every, all and always.
+- **One law, extended and gated, proven by planted cuts.** In all 22 skills that carry CLAIMS AT SOURCE SIZE, and now `humanizer`, the claim step names "most" and says a line about what most or many buyers do, or a comparison with anyone else, rests on a source in the vault or is cut.
+- **Contract gaps fixed:**
+  - `fact-checker` would have re-logged the ledger's own numbers (before the run);
+  - five skills' example ledger rows taught `confirmed` for a count of their own drafts, now `inferred` and gated (before the run);
+  - `doubt-check` asked for a verdict confidence without saying a verdict is `inferred` at most;
+  - `humanizer`'s rule against changing a claim lived only in its Guardrails.
+- **Eval cases can ship their input files** (`setup_files`): a draft, a proposal, an issue, an email, written into a copy of the vault before the run. `scripts/eval.py` validates the field, and `evals/README.md` now lists every check type.
+- **The reply rule, a sixth measurement.** Em-dashes fell to three of seven replies, from six of seven. Five of seven still claimed a clean scan that was not. The mechanical check remains the owner's decision.
+- **Three checks of mine misfired on honest text,** a wrapped quote and two quoted refusals. Each is fixed and proven both ways, and every row is kept.
+
 ## 2026-09-25 (v2.0.0-alpha.15, the SEO group measured: claims at source size reach two more skills, and the ledger defines its words)
 
 A judged round landed, so a tag follows. Record in `evals/runs/2026-09-25-seo-batch.md`.

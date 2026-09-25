@@ -64,7 +64,7 @@ ENFORCED_ALWAYS = [(r"(?i)(scan|check|sweep|grep).{0,80}(em-dash|em dash|blockli
 ENFORCED_GUARDRAILS = [("SIGNAL, DO NOT PATCH", r"__STEP__^(?=.*signals\.md)(?=.*contradict)(?=.*premise)", "a single step that appends to the signals file, covers contradiction, and checks the premise first"),
                        # 2026-09-25: six of six judged YouTube-group runs stretched a claim past its source
                        # ("one issue booked calls" became "every call"; an unread issue got a five-part structure)
-                       ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)", "a single step that checks each claim against its source, refuses every/all from one result, and states nothing about an asset not read"),
+                       ("CLAIMS AT SOURCE SIZE", r"__STEP__^(?=.*source it rests on)(?=.*\bevery\b)(?=.*have not read)(?=.*most or many buyers)(?=.*compares this business with anyone else)", "a single step that checks each claim against its source, refuses every/all/most from one result, treats a claim about most buyers or a comparison with anyone else as needing a source, and states nothing about an asset not read"),
                        # 2026-09-25: two runs seeded a pre-launch metric at 0, one of them at confirmed, because
                        # the seeding rule said "baseline = current = the user-confirmed number" and none existed.
                        # The first marker matched only the words "SEED a first row" and missed four skills that
