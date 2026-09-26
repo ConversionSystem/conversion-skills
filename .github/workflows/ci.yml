@@ -15,5 +15,5 @@ jobs:
           python-version: '3.12'
       - name: Install YAML parser
         run: pip install pyyaml
-      - name: Validate skills + run governance gates
-        run: ./scripts/verify.sh
+      - name: Validate the plugin package
+        run: ./scripts/verify-plugin.sh

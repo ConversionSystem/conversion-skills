@@ -1,0 +1,21 @@
+{
+  "name": "conversion-skills",
+  "displayName": "Conversion Skills",
+  "version": "2.0.0-alpha.19",
+  "description": "Conversion Skills by Conversion System. 117 skills for operators and agencies: persistent business memory, a daily operator, audits, and a firewalled client toolkit. Markdown and git, no database.",
+  "author": {
+    "name": "Conversion System",
+    "email": "steve@conversionsystem.com"
+  },
+  "homepage": "https://conversionsystem.github.io/conversion-skills/",
+  "repository": "https://github.com/ConversionSystem/conversion-skills",
+  "license": "SEE LICENSE (pending)",
+  "logo": "assets/logo.svg",
+  "category": "productivity",
+  "keywords": [
+    "conversion-skills",
+    "conversion system"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
