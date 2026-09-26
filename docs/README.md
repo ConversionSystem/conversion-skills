@@ -13,9 +13,8 @@ Start here.
 - **[quickstart.md](quickstart.md)** · The 60-second version.
 
 Selling it:
-- **[pricing.md](pricing.md)** · The tiers, named. Pricing is quoted in writing after the free plan.
-- **[sales-page.md](sales-page.md)** · The page build spec, in brand.
-- **[demo.md](demo.md)** · The 15-minute demo flow.
+- Pricing and the sales-page spec are not in this package. They stay in the library on `main` until a license is chosen.
+- **[demo.md](demo.md)** · The 15-minute demo flow. It still names `docs/pricing.md`, which is not in this tree.
 
 Brand and rules:
 - **[../BRAND.md](../BRAND.md)** · The Conversion System brand.
