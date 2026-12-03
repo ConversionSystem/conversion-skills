@@ -50,24 +50,34 @@ def blocked(out):
     return '"decision": "block"' in out
 
 
+def clear(session):
+    """A leftover counter from an earlier run must not change this run."""
+    path = Path(tempfile.gettempdir()) / ("cs-reply-scan-" + session + ".count")
+    path.unlink(missing_ok=True)
+
+
 tmp = Path(tempfile.mkdtemp())
 try:
     solo = ROOT / "examples" / "solo-vault"
     transcript = tmp / "t.jsonl"
 
     write_transcript(transcript, ["Clean draft.", "Done \u2014 shipped."])
+    clear("rewrite-dirty")
     code, out = invoke(solo, transcript, "rewrite-dirty")
     expect("scans the reply after the rewrite", code == 0 and blocked(out) and "em-dash" in out, out)
 
     write_transcript(transcript, ["Done \u2014 shipped.", "The draft is ready."])
+    clear("rewrite-clean")
     code, out = invoke(solo, transcript, "rewrite-clean")
     expect("a cleaned final reply is allowed", code == 0 and not blocked(out), out)
 
     write_transcript(transcript, ["Most teams lack a writer."])
+    clear("review-only")
     code, out = invoke(solo, transcript, "review-only")
     expect("a review alone does not block", code == 0 and not blocked(out), out)
 
     write_transcript(transcript, ["We unlock the draft."])
+    clear("blocklist")
     code, out = invoke(solo, transcript, "blocklist")
     expect("house blocklist in the sent reply blocks", code == 0 and blocked(out) and "unlock" in out, out)
 
@@ -87,6 +97,7 @@ try:
     (one / "Clients" / "onlyco" / "context").mkdir(parents=True)
     (one / "Clients" / "onlyco" / "context" / "offers.md").write_text("Lease from $1,900/mo.\n", encoding="utf-8")
     write_transcript(transcript, ["Lease for $1,900 a month."])
+    clear("one-client")
     code, out = invoke(one, transcript, "one-client")
     expect("one client applies from-price on the reply", code == 0 and blocked(out) and "price without" in out, out)
 
@@ -94,10 +105,12 @@ try:
     shutil.copytree(one, two)
     (two / "Clients" / "otherco" / "context").mkdir(parents=True)
     (two / "Clients" / "otherco" / "context" / "offers.md").write_text("Lease from $9,999/mo.\n", encoding="utf-8")
+    clear("two-clients")
     code, out = invoke(two, transcript, "two-clients")
     expect("two clients do not guess a from-price", code == 0 and not blocked(out), out)
 
     write_transcript(transcript, ["Done \u2014 one.", "Done \u2014 two.", "Done \u2014 three."])
+    clear("cap")
     c1, o1 = invoke(solo, transcript, "cap")
     c2, o2 = invoke(solo, transcript, "cap")
     c3, o3 = invoke(solo, transcript, "cap")
