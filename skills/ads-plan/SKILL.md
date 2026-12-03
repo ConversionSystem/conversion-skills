@@ -1,6 +1,6 @@
 ---
 name: ads-plan
-description: Plans a paid-ads campaign from your offers, ICP, and strategy with objective, channel, account structure, budget split, targeting, and three creative angles, triggered by /ads-plan, "plan an ad campaign", "build a paid media plan", or "set up ads"
+description: Plans a paid-ads campaign, set ads, from your offers, ICP, and strategy with objective, channel, account structure, budget split, targeting, and three creative angles, triggered by /ads-plan, "plan an ad campaign", "build a paid media plan", or "set up ads"
 ---
 
 # Ads Plan

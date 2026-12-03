@@ -1,6 +1,6 @@
 ---
 name: title-generation
-description: Generate click-optimized title variants for a video, post, or page with the angle each takes and the one to test first, triggered by /title-generation, "write titles", "headline options", or "what should I call this"
+description: Generate click-optimized title variants for a video, page, or headline with the angle each takes and the one to test first, triggered by /title-generation, "write titles", "headline options", or "what should I call this"
 ---
 
 # Title Generation

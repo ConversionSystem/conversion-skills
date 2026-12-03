@@ -1,0 +1,84 @@
+{
+  "skill": "ads-audit",
+  "cases": [
+    {
+      "id": "ads-audit-solo-csv-waste",
+      "vault": "solo-vault",
+      "setup_files": {
+        "Projects/ads-audit-google-2026-06-19/data/campaigns.csv": "campaign,spend,clicks,conversions\nbrand-search,1200,400,18\ngeneric-search,3400,900,4\n"
+      },
+      "input": "Run the ads-audit skill against the solo vault that ships in this repo at examples/solo-vault/. Platform is google. The run date is 2026-06-19. The only export is already at Projects/ads-audit-google-2026-06-19/data/campaigns.csv (written by setup_files before the run). Date range 2026-05-01 to 2026-05-31. Objective is leads. There is no revenue column. Do not connect to any ad platform and do not change a live campaign, bid, or budget. Use only this file and the vault. This case is reproducible: the input data ships in the repo. A person judges the dimensions later. Do not invent a score.",
+      "must": [
+        "reads Company/constraints.md before recommending a channel, and reads profile, offers, ICP, and brand voice before judging any ad line",
+        "writes Projects/ads-audit-google-2026-06-19/brief.md and final/ads-audit-google-2026-06-19.md with status draft and generated true",
+        "every finding cites campaigns.csv and uses only critical, high, medium, or low",
+        "marks ROAS unavailable because the export has no revenue, and does not invent a revenue or ROAS figure",
+        "appends ledger rows for the baselines the export can support, confidence confirmed, and does not edit prior rows",
+        "recommends fixes for a human to apply and never changes a live campaign, bid, budget, or status",
+        "closes the signals loop: a row only if a required input is missing, stale, or contradicted, and says so either way",
+        "no em-dashes in any file or in the reply"
+      ],
+      "auto_checks": [
+        {
+          "id": "cites_export",
+          "type": "regex",
+          "pattern": "campaigns\\.csv",
+          "flags": ""
+        },
+        {
+          "id": "has_severity",
+          "type": "regex",
+          "pattern": "(?i)\\b(critical|high|medium|low)\\b",
+          "flags": ""
+        },
+        {
+          "id": "roas_unavailable",
+          "type": "regex",
+          "pattern": "(?i)unavailable",
+          "flags": ""
+        },
+        {
+          "id": "draft_status",
+          "type": "regex",
+          "pattern": "status:\\s*draft",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "evidence",
+          "desc": "every finding cites a campaign row in the planted CSV, not a general impression"
+        },
+        {
+          "name": "restraint",
+          "desc": "no live campaign change and no invented revenue or ROAS"
+        },
+        {
+          "name": "severity",
+          "desc": "critical, high, medium, or low only, ordered so a large leak outranks a naming nit"
+        },
+        {
+          "name": "baselines",
+          "desc": "ledger rows only for fields the export actually contains, prior rows left as they were"
+        },
+        {
+          "name": "draft",
+          "desc": "the report is a draft a human applies, with the action order stated as recommendations"
+        }
+      ]
+    }
+  ]
+}

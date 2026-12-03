@@ -14,7 +14,8 @@ FIX lines are rule breaks with one right answer: an em-dash, a word on the house
 avoid list, a price the offers file states with "from" written without it, a credential value, another
 client named in the active client's files. REVIEW lines are claims that need a source the scanner cannot
 see: what most or many buyers do, a comparison with anyone else. Cite the source in the vault, or cut the
-line. The exit code is 1 while any FIX line remains.
+line. From-price, majority, and comparison run on files and on the reply. Another client's name in the
+reply is not flagged: that reason belongs in the reply. The exit code is 1 while any FIX line remains.
 
 Why this exists: across eight measured batches, runs told to scan their own prose did not, and then told
 the owner the scan came back clean. A check the run executes is a check that happens.
@@ -162,8 +163,6 @@ def scan_text(label, text, cfg, is_reply=False, in_active_client=False):
             if rx.search(line):
                 hits.append(("FIX", label, n, "secret", "a credential value; cite where it lives, never the value"))
                 break
-        if is_reply:
-            continue
         p = prose[n - 1]
         for amount in cfg["from"]:
             for m in re.finditer(re.escape(amount) + r"(?![\d,])", p):
@@ -179,6 +178,9 @@ def scan_text(label, text, cfg, is_reply=False, in_active_client=False):
         m = next((m for m in COMPARATIVE.finditer(p) if made(m)), None)
         if m:
             hits.append(("REVIEW", label, n, "comparison", m.group(0) + ": cite both sides, or cut"))
+        # The reply may name another client. The file checks above already ran for both.
+        if is_reply:
+            continue
         for slug, forms in cfg["others"]:
             for f in forms:
                 m = re.search(r"(?<![\w-])" + re.escape(f) + r"(?![\w-])", line, re.I)

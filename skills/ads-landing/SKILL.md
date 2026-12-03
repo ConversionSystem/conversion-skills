@@ -1,6 +1,6 @@
 ---
 name: ads-landing
-description: Critique or draft the page an ad points to for message match, one action, proof, and friction, tied to a conversion metric and written as a draft you ship yourself · triggers on /ads-landing, "review my ad landing page", "ad destination page", "does my landing page match the ad", "post-click page", "message match", "improve ad conversion rate"
+description: Critique, review, or draft the page an ad points to for message match, one action, proof, and friction, tied to a conversion metric and written as a draft you ship yourself · triggers on /ads-landing, "review my ad landing page", "ad destination page", "does my landing page match the ad", "post-click page", "message match", "improve ad conversion rate"
 ---
 
 # Ad Landing

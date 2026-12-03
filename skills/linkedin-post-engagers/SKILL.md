@@ -1,6 +1,6 @@
 ---
 name: linkedin-post-engagers
-description: Turn a LinkedIn post URL or an export of who reacted and commented into a prioritized outreach list scored against your ICP, each person carrying a personalized hook earned from a real signal · triggers on /linkedin-post-engagers, "who engaged with this post", "LinkedIn post engagers", "score the people who liked my post", "outreach list from a LinkedIn post", "warm leads from LinkedIn", "rank the commenters", "build prospects from engagement"
+description: Turn a LinkedIn post URL or an export of who reacted and commented, the engagers, into a prioritized outreach list scored against your ICP, each person carrying a personalized hook earned from a real signal · triggers on /linkedin-post-engagers, "who engaged with this post", "LinkedIn post engagers", "score the people who liked my post", "outreach list from a LinkedIn post", "warm leads from LinkedIn", "rank the commenters", "build prospects from engagement"
 ---
 
 # LinkedIn Post Engagers

@@ -1,6 +1,6 @@
 ---
 name: ads-microsoft
-description: Build or optimize Microsoft (Bing) Ads by importing from Google, structuring search campaigns, and setting audience targeting, when you say /ads-microsoft, import to Microsoft Ads, set up Bing Ads, or run Microsoft search
+description: Build or optimize Microsoft (Bing) Ads by importing from Google, structuring search campaigns, and setting audience targeting, when you say /ads-microsoft, import to Microsoft Ads, launch Bing Ads, or run Microsoft search
 ---
 
 # Microsoft Ads

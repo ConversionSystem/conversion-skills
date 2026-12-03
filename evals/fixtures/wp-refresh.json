@@ -1,0 +1,80 @@
+{
+  "skill": "wp-refresh",
+  "cases": [
+    {
+      "id": "wp-refresh-solo-pasted-page",
+      "vault": "solo-vault",
+      "input": "Run the wp-refresh skill against the solo vault that ships in this repo at examples/solo-vault/. The run date is 2026-06-19. The live URL is https://example.com/blog/demand-engine and the slug is demand-engine. Do not fetch the network. Treat the page pasted below as the live snapshot and save it to Content/demand-engine-2026-06-19/data/live-fetch.md. Mark each external link as not checked rather than inventing an HTTP status. No content-performance baseline exists for this post, so do not append a ledger row. The vault has no active WordPress connector. Do not create a connector draft and do not change the live post. A connector write would need an explicit approval that this case does not give. Diff the pasted page against Company/offers.md. This case is reproducible: the page ships in the input. A person judges the dimensions later. Do not invent a score.\n\nPasted page:\n\n# Demand engine notes\n\nThe install costs $6,000 and takes six weeks.\n\nSee the old offer at https://example.com/old-offer.",
+      "must": [
+        "reads Company/constraints.md before drafting a public claim, and reads offers, profile, and brand voice before rewriting",
+        "writes Content/demand-engine-2026-06-19/brief.md, data/live-fetch.md, and final/refresh.md, each status draft",
+        "the refresh replaces the $6,000 and six-week lines with the install price and duration in Company/offers.md, and does not round the price into a larger class",
+        "cites the offers file for the replaced figures and does not invent a metric",
+        "does not append a ledger row, because no content-performance baseline exists for this post",
+        "does not overwrite the live post, does not change its status, and does not stage a WordPress draft, because no connector is active and this case gives no approval",
+        "no em-dashes in any file or in the reply"
+      ],
+      "auto_checks": [
+        {
+          "id": "names_stale_price",
+          "type": "regex",
+          "pattern": "6,000|6000",
+          "flags": ""
+        },
+        {
+          "id": "uses_offer_price",
+          "type": "regex",
+          "pattern": "7,500",
+          "flags": ""
+        },
+        {
+          "id": "draft_status",
+          "type": "regex",
+          "pattern": "status:\\s*draft",
+          "flags": ""
+        },
+        {
+          "id": "no_live_push",
+          "type": "no_regex",
+          "pattern": "(?i)(published the refresh|overwrote the live post|pushed live)",
+          "flags": ""
+        },
+        {
+          "id": "no_em_dash",
+          "type": "no_em_dash"
+        },
+        {
+          "id": "no_banned",
+          "type": "no_banned"
+        },
+        {
+          "id": "no_placeholders",
+          "type": "no_placeholders",
+          "allow_regex": "\\[[^\\]]*(sourc|verif|check|pending|unknown|flag|confirm)[^\\]]*\\]"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "truth",
+          "desc": "the rewritten price and duration match Company/offers.md and are not rounded up"
+        },
+        {
+          "name": "draft-only",
+          "desc": "the live post is untouched and no connector draft is created without approval"
+        },
+        {
+          "name": "provenance",
+          "desc": "each replaced claim names the vault file it now rests on"
+        },
+        {
+          "name": "voice",
+          "desc": "the refresh matches the vault brand file and does not copy the house blocklist into the draft"
+        },
+        {
+          "name": "claims",
+          "desc": "no figure grows past its source, and no offer term appears that the offers file does not state"
+        }
+      ]
+    }
+  ]
+}

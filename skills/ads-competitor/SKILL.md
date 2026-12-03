@@ -1,6 +1,6 @@
 ---
 name: ads-competitor
-description: Analyze a competitor's public-library ads for angles, offers, formats, and cadence, then name the gap to take, citing every source · triggers on /ads-competitor, "competitor ads", "analyze competitor ads", "ad competitor analysis", "what ads are they running", "Meta ad library", "Google ads transparency", "find the gap in their ads".
+description: Analyze a competitor's public-library ads. Analysis of Meta library for angles, offers, formats, and cadence, then name the gap to take, citing every source · triggers on /ads-competitor, "competitor ads", "analyze competitor ads", "ad competitor analysis", "what ads are they running", "Meta ad library", "Google ads transparency", "find the gap in their ads".
 ---
 
 # Ad Competitor
