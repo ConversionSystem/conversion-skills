@@ -1,6 +1,6 @@
 ---
 name: youtube-brief
-description: Drafts one YouTube video brief locking the single idea, the audience, the hook, the goal metric, and the call to action, written to Content as a draft - triggers on /youtube-brief, "write a video brief", "brief this YouTube video", "what's the hook for this video", "plan a YouTube video", "video brief", "youtube brief"
+description: Drafts one YouTube video brief, YouTube only, on YouTube, locking the single idea, the audience, the hook, the goal metric, and the call to action, written to Content as a draft - triggers on /youtube-brief, "write a video brief", "brief this YouTube video", "what's the hook for this video", "plan a YouTube video", "video brief", "youtube brief"
 ---
 
 # YouTube Brief

@@ -89,6 +89,15 @@ try:
     expect("quoted comparison not flagged", "post.md:3  comparison" not in out, out)
     expect("reviews alone do not fail the scan", code == 0, out)
 
+    # 7b. the reply the owner reads gets the same claim checks. Another client's name stays allowed.
+    code, out = run(agency, [], reply="Lease for $1,900 a month.", client="acme-robotics")
+    expect("from-price in the reply is a fix", code == 1 and 'reply:1  price without "from"' in out, out)
+    code, out = run(agency, [], reply="Lease from $1,900 a month.", client="acme-robotics")
+    expect('from-price with "from" in the reply passes', "price without" not in out and code == 0, out)
+    code, out = run(solo, [], reply="Most teams lack a writer.\nWe are cheaper than an agency.\n")
+    expect("majority in the reply is a review", code == 0 and "reply:1  majority claim" in out, out)
+    expect("comparison in the reply is a review", "reply:2  comparison" in out, out)
+
     # 8. code is notation: a claim pattern in a fence or inline code is not prose
     f = write(solo, "Content/x/final/post.md", "```\nmost founders\n```\nUse `cheaper than` as a CSS class.\n")
     code, out = run(solo, [f])
@@ -105,4 +114,4 @@ finally:
 if failures:
     print(f"test-scan: {len(failures)} failed")
     sys.exit(1)
-print("test-scan: OK (em-dash, both blocklists, copied lists, from-prices, other clients, secrets, claims, code, clean vaults)")
+print("test-scan: OK (em-dash, both blocklists, copied lists, from-prices, reply claims, other clients, secrets, claims, code, clean vaults)")

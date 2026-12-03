@@ -63,6 +63,12 @@ python3 "$ROOT/scripts/test-ledger.py"
 echo "== final-step scanner: catches what runs miss, quiet on honest text =="
 python3 "$ROOT/scripts/test-scan.py"
 
+echo "== stop hook: scans the reply that is actually sent =="
+python3 "$ROOT/scripts/test-reply-scan.py"
+
+echo "== secret-file hook: writes are blocked the same way reads are =="
+python3 "$ROOT/scripts/test-security-hook.py"
+
 echo "== bundled-engine smoke test =="
 python3 skills/business-review/scripts/rollup.py examples/solo-vault/Memory/kpi-ledger.md \
   | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['metrics'], 'no metrics'; print(f\"  engine ok: {len(d['metrics'])} metrics from {d['rows']} rows\")"

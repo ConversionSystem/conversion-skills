@@ -12,7 +12,7 @@ Rules (added 2026-10-26 after the ConversionSystem security audit):
   gh-delete      gh api -X DELETE, gh repo delete
   supabase-reset supabase db reset, supabase projects delete
   d1-destructive wrangler d1 delete; wrangler d1 execute --remote with DROP/DELETE/TRUNCATE/ALTER/UPDATE
-  secret-read    reading .env*, .dev.vars or .envrc (Bash, Read, Grep); vercel env pull
+  secret-read    reading or writing .env*, .dev.vars or .envrc (Bash, Read, Grep, Edit, Write, NotebookEdit, MultiEdit); vercel env pull
   pipe-to-shell  curl/wget output piped or substituted into a shell or interpreter
 
 Blocked calls are logged (rule and first 200 characters) to ~/.claude/security-hook.log.
@@ -183,6 +183,32 @@ def check_bash(cmd, cwd):
         deny("secret-read", "Scripts may not load secret files through dotenv.", cmd)
 
 
+def iter_paths(ti):
+    """File paths a writing tool can name, including a batch of edits."""
+    if not isinstance(ti, dict):
+        return
+    for key in ("file_path", "notebook_path", "path"):
+        val = ti.get(key)
+        if isinstance(val, str) and val:
+            yield val
+    edits = ti.get("edits")
+    if isinstance(edits, list):
+        for edit in edits:
+            if not isinstance(edit, dict):
+                continue
+            for key in ("file_path", "notebook_path", "path"):
+                val = edit.get(key)
+                if isinstance(val, str) and val:
+                    yield val
+
+
+def check_secret_write(ti):
+    for path in iter_paths(ti):
+        hits = secret_paths(os.path.basename(path))
+        if hits:
+            deny("secret-read", "Writing secret files is blocked (%s)." % hits[0], path)
+
+
 def main():
     data = json.loads(sys.stdin.read())
     tool = data.get("tool_name", "")
@@ -199,6 +225,8 @@ def main():
         hits = secret_paths(target.replace("/", " "))
         if hits:
             deny("secret-read", "Searching inside secret files is blocked (%s)." % hits[0], target)
+    elif tool in ("Edit", "Write", "NotebookEdit", "MultiEdit"):
+        check_secret_write(ti)
     sys.exit(0)
 
 

@@ -1,6 +1,6 @@
 ---
 name: daily
-description: Runs your operating rhythm (resume, morning triage, evening, and save flows) reading and writing Daily notes, triggered by /daily, "start my day", "standup", "what next", "plan today", "empty the inbox", "wrap up", or "save this session"
+description: Runs your operating rhythm (resume, morning triage, evening, and save flows) reading and writing Daily notes, then wrap this session, triggered by /daily, "start my day", "standup", "what next", "plan today", "empty the inbox", "wrap up", or "save this session"
 ---
 
 # Daily

@@ -1,6 +1,6 @@
 ---
 name: ads-creative
-description: Drafts ad creative in brand voice with hooks, primary text, headlines, and variants per platform and format, triggered by /ads-creative, "write ad copy", "ad creative", or "draft ads"
+description: Drafts ad creative, draft ads, in brand voice with hooks, primary text, headlines, and variants per platform and format, triggered by /ads-creative, "write ad copy", "ad creative", or "draft ads"
 ---
 
 # Ad Creative
